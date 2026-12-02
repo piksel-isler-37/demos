@@ -1,0 +1,1389 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VetScience - Çayyolu/Ümitköy Veteriner Kliniği | Çankaya, Ankara</title>
+  <meta name="description" content="VetScience - Çayyolu/Ümitköy Veteriner Kliniği. Ümitköy, Çankaya'da genel muayene, laboratuvar teşhis, cerrahi operasyon ve acil veterinerlik hizmeti.">
+  <meta name="theme-color" content="#EEF2F6">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      interpolate-size: allow-keywords;
+
+      /* Palette: Ice Porcelain + Mineral Silver + Midnight Navy + Terracotta Copper + Semantic WA */
+      --bg: #EEF2F6;
+      --bg: oklch(0.95 0.006 245);
+      --surface: #E2E7EE;
+      --surface: oklch(0.91 0.008 245);
+      --surface-elevated: #F6F8FB;
+      --surface-elevated: oklch(0.975 0.004 245);
+
+      --ink: #121E33;
+      --ink: oklch(0.22 0.045 258);
+      --ink-muted: #475569;
+      --ink-muted: oklch(0.45 0.032 252);
+
+      --accent: #C85A32;
+      --accent: oklch(0.57 0.14 38);
+      --accent-hover: #AF4B26;
+      --accent-hover: oklch(0.51 0.14 38);
+
+      --wa: #15803D;
+      --wa: oklch(0.52 0.14 148);
+      --wa-hover: #116831;
+      --wa-hover: oklch(0.45 0.14 148);
+
+      --border: rgb(18 30 51 / 0.12);
+      --border: oklch(0.22 0.045 258 / 0.12);
+      --border-strong: rgb(18 30 51 / 0.22);
+      --border-strong: oklch(0.22 0.045 258 / 0.22);
+
+      --shadow-card: 0 1px 2px rgb(18 30 51 / 0.06), 0 12px 28px -6px rgb(18 30 51 / 0.08);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+      /* Strictly 2 font families */
+      --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+      /* Strictly 3 below-hero body scale steps */
+      --text-heading: clamp(1.625rem, 2.7vw, 2.375rem);
+      --text-body: 1rem;
+      --text-sm: 0.875rem;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      margin: 0;
+      overflow-x: clip;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: var(--text-body);
+      line-height: 1.6;
+      font-variant-numeric: tabular-nums;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      color: var(--ink);
+      margin: 0;
+      text-wrap: balance;
+    }
+
+    p {
+      margin: 0;
+      text-wrap: pretty;
+    }
+
+    [id] {
+      scroll-margin-top: 84px;
+    }
+
+    .container {
+      width: min(1240px, 100% - 48px);
+      margin-inline: auto;
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        width: min(1240px, 100% - 32px);
+      }
+    }
+
+    /* Keyframe entrances (QA safe: backwards fill, <=340ms, never stuck at opacity: 0) */
+    @keyframes riseIn {
+      from {
+        opacity: 0;
+        transform: scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes panelSlide {
+      from {
+        opacity: 0;
+        transform: translateX(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* Borderless single-line header bleeding over y=0 */
+    .site-header {
+      position: fixed;
+      top: 0;
+      inset-inline: 0;
+      z-index: 40;
+      border-bottom: 1px solid transparent;
+      background-color: transparent;
+      transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out), backdrop-filter 200ms var(--ease-out);
+    }
+
+    .site-header[data-scrolled="true"] {
+      background-color: rgb(238 242 246 / 0.88);
+      background-color: oklch(0.95 0.006 245 / 0.88);
+      border-bottom-color: var(--border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+      min-height: 72px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+    }
+
+    .brand-mark {
+      font-family: var(--font-display);
+      font-size: 1.375rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+    }
+
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .header-nav a {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+      padding-block: 10px;
+      transition: color 160ms var(--ease-out);
+    }
+
+    .header-nav a:hover {
+      color: var(--accent);
+    }
+
+    .header-call {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+      padding: 8px 0;
+      border-bottom: 1.5px solid var(--border-strong);
+      transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+    }
+
+    .header-call:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    @media (max-width: 899px) {
+      .header-inner {
+        min-height: 62px;
+      }
+      .header-nav {
+        display: none;
+      }
+      .header-call {
+        font-size: 0.9375rem;
+        padding: 10px 0;
+      }
+    }
+
+    /* Hero: Full-Bleed Daylight Clinical Examination Takeover */
+    .hero {
+      position: relative;
+      width: 100%;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      overflow-x: clip;
+      background-color: var(--bg);
+      padding-top: 84px;
+      padding-bottom: 56px;
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 72% center;
+    }
+
+    /* Subtle porcelain edge feather on intermediate screens only, zero dark scrim */
+    .hero-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgb(238 242 246 / 0.72) 0%, rgb(238 242 246 / 0.28) 38%, transparent 52%);
+      background: linear-gradient(90deg in oklch, oklch(0.95 0.006 245 / 0.72) 0%, oklch(0.95 0.006 245 / 0.28) 38%, transparent 52%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    .hero-copy {
+      max-width: 540px;
+    }
+
+    .hero-trust {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      letter-spacing: -0.01em;
+      margin-bottom: 14px;
+      animation: riseIn 320ms var(--ease-out) backwards;
+    }
+
+    .hero-trust .star {
+      color: var(--accent);
+    }
+
+    .hero-title {
+      font-size: clamp(2.375rem, 4.4vw, 3.875rem);
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+      margin-bottom: 18px;
+      animation: riseIn 340ms var(--ease-out) 40ms backwards;
+    }
+
+    .hero-sub {
+      font-size: 1.0625rem;
+      line-height: 1.6;
+      color: var(--ink-muted);
+      max-width: 46ch;
+      margin-bottom: 28px;
+      animation: riseIn 340ms var(--ease-out) 80ms backwards;
+    }
+
+    /* Tactile Primary WhatsApp CTA */
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 13px 24px;
+      border-radius: 10px;
+      background-color: var(--wa);
+      color: #F6FAF7;
+      font-family: var(--font-display);
+      font-size: var(--text-body);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      border: 1px solid rgb(255 255 255 / 0.14);
+      touch-action: manipulation;
+      cursor: pointer;
+      transition: scale 150ms ease-out, background-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+
+    .btn-wa:hover {
+      background-color: var(--wa-hover);
+    }
+
+    .btn-wa:active {
+      scale: 0.97;
+    }
+
+    .hero-cta {
+      animation: riseIn 340ms var(--ease-out) 110ms backwards;
+    }
+
+    /* Responsive Mobile Hero: clean porcelain top stack + full-bleed bottom clinic frame */
+    @media (max-width: 899px) {
+      .hero {
+        flex-direction: column;
+        justify-content: flex-start;
+        align-items: stretch;
+        padding-top: 72px;
+        padding-bottom: calc(74px + env(safe-area-inset-bottom));
+        min-height: 100dvh;
+      }
+
+      .hero-content {
+        padding-top: 8px;
+        padding-bottom: 18px;
+      }
+
+      .hero-copy {
+        max-width: 100%;
+      }
+
+      .hero-trust {
+        margin-bottom: 10px;
+      }
+
+      .hero-title {
+        font-size: clamp(1.9rem, 8.2vw, 2.55rem);
+        line-height: 1.07;
+        margin-bottom: 12px;
+      }
+
+      .hero-sub {
+        font-size: 1rem;
+        margin-bottom: 20px;
+      }
+
+      .hero-media {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        flex: 1 1 auto;
+        aspect-ratio: 16 / 10;
+        min-height: 230px;
+        overflow: hidden;
+      }
+
+      .hero-media img {
+        object-position: 78% 22%;
+      }
+
+      .hero-media::after {
+        background: linear-gradient(180deg, var(--bg) 0%, transparent 24%);
+        background: linear-gradient(180deg in oklch, oklch(0.95 0.006 245) 0%, transparent 24%);
+      }
+    }
+
+    /* Section Rhythm (Below Hero: strictly --text-heading, --text-body, --text-sm) */
+    .section {
+      padding-block: 80px;
+      overflow-x: clip;
+    }
+
+    .section-mineral {
+      background-color: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (max-width: 720px) {
+      .section {
+        padding-block: 56px;
+      }
+    }
+
+    .section-head {
+      max-width: 65ch;
+      margin-bottom: 36px;
+    }
+
+    .section-head h2 {
+      font-size: var(--text-heading);
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      font-size: var(--text-body);
+      color: var(--ink-muted);
+    }
+
+    /* Interactive Centerpiece: Connected Segmented Triage & Service Guide */
+    .seg-shell {
+      --r-outer: 14px;
+      --pad: 5px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-outer);
+      padding: var(--pad);
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      margin-bottom: 28px;
+    }
+
+    .seg-tab {
+      appearance: none;
+      border: 1px solid transparent;
+      background-color: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-display);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      line-height: 1.25;
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: calc(var(--r-outer) - var(--pad));
+      cursor: pointer;
+      touch-action: manipulation;
+      text-align: center;
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), border-color 180ms var(--ease-out), scale 150ms ease-out;
+    }
+
+    .seg-tab:hover {
+      color: var(--ink);
+    }
+
+    .seg-tab:active {
+      scale: 0.97;
+    }
+
+    .seg-tab[aria-selected="true"] {
+      background-color: var(--surface-elevated);
+      color: var(--ink);
+      border-color: var(--border);
+      box-shadow: 0 1px 2px rgb(18 30 51 / 0.06);
+    }
+
+    @media (max-width: 760px) {
+      .seg-shell {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    /* Flat Editorial Protocol Panel over 1px Hairlines */
+    .triage-panel {
+      border-top: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border);
+      padding-block: 32px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    .triage-panel.is-switching {
+      animation: panelSlide 220ms var(--ease-out);
+    }
+
+    .triage-summary h3 {
+      font-size: var(--text-heading);
+      font-weight: 700;
+      line-height: 1.2;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+    }
+
+    .triage-desc {
+      font-size: var(--text-body);
+      color: var(--ink-muted);
+      max-width: 56ch;
+      margin-bottom: 20px;
+    }
+
+    .triage-hours-note {
+      font-size: var(--text-sm);
+      color: var(--ink);
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      margin-bottom: 24px;
+      max-width: 54ch;
+    }
+
+    .triage-hours-note strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .protocol-col h3 {
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--ink);
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .protocol-steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .protocol-steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding-block: 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: var(--text-body);
+      color: var(--ink);
+    }
+
+    .step-check {
+      flex-shrink: 0;
+      margin-top: 3px;
+      color: var(--accent);
+    }
+
+    @media (max-width: 860px) {
+      .triage-panel {
+        grid-template-columns: 1fr;
+        gap: 28px;
+        padding-block: 24px;
+      }
+    }
+
+    /* Hairline Editorial Pillars Grid */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--border-strong);
+    }
+
+    .pillar-col {
+      padding: 28px 28px 28px 0;
+      border-right: 1px solid var(--border);
+      padding-left: 28px;
+    }
+
+    .pillar-col:first-child {
+      padding-left: 0;
+    }
+
+    .pillar-col:last-child {
+      border-right: 0;
+      padding-right: 0;
+    }
+
+    .pillar-col h3 {
+      font-size: var(--text-body);
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--ink);
+    }
+
+    .pillar-col p,
+    .pillar-list {
+      font-size: var(--text-body);
+      color: var(--ink-muted);
+    }
+
+    .pillar-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .pillar-list a {
+      color: var(--ink);
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 1px solid var(--border-strong);
+      transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+    }
+
+    .pillar-list a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    @media (max-width: 860px) {
+      .pillars-grid {
+        grid-template-columns: 1fr;
+      }
+      .pillar-col {
+        padding: 22px 0;
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .pillar-col:last-child {
+        border-bottom: 0;
+      }
+    }
+
+    /* Smooth FAQ Accordions (interpolate-size: allow-keywords) */
+    .faq-list {
+      border-top: 1px solid var(--border-strong);
+      max-width: 820px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 56px;
+      padding-block: 14px;
+      font-family: var(--font-display);
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: color 160ms var(--ease-out);
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary:hover {
+      color: var(--accent);
+    }
+
+    .faq-icon {
+      flex-shrink: 0;
+      color: var(--ink-muted);
+      transition: transform 220ms var(--ease-out), color 160ms var(--ease-out);
+    }
+
+    .faq-item[open] .faq-icon {
+      transform: rotate(45deg);
+      color: var(--accent);
+    }
+
+    .faq-item::details-content {
+      block-size: 0;
+      opacity: 0;
+      overflow: hidden;
+      content-visibility: allow-discrete;
+      transition: block-size 240ms var(--ease-out), opacity 220ms var(--ease-out), content-visibility 240ms allow-discrete;
+    }
+
+    .faq-item[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+
+    .faq-answer {
+      font-size: var(--text-body);
+      color: var(--ink-muted);
+      padding-bottom: 20px;
+      max-width: 65ch;
+    }
+
+    /* Location & 1-Tap Copy Address Section */
+    .location-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 40px;
+      align-items: center;
+      border-top: 1px solid var(--border-strong);
+      padding-top: 32px;
+    }
+
+    .address-lines {
+      display: grid;
+      gap: 10px;
+    }
+
+    .address-lines h3 {
+      font-size: var(--text-body);
+      font-weight: 700;
+    }
+
+    .address-text {
+      font-size: var(--text-body);
+      color: var(--ink);
+      max-width: 44ch;
+    }
+
+    .address-hours {
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+
+    .location-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: flex-end;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 12px 20px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface-elevated);
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: scale 150ms ease-out, background-color 180ms var(--ease-out), border-color 180ms var(--ease-out);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--ink);
+      background-color: var(--bg);
+    }
+
+    .btn-ghost:active {
+      scale: 0.97;
+    }
+
+    .btn-accent {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background-color: var(--accent);
+      color: #FBF7F5;
+      font-family: var(--font-display);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: scale 150ms ease-out, background-color 180ms var(--ease-out);
+    }
+
+    .btn-accent:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-accent:active {
+      scale: 0.97;
+    }
+
+    /* Blurred Icon Swap for Adresi Kopyala */
+    .icon-swap {
+      position: relative;
+      display: inline-flex;
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .icon-swap svg {
+      position: absolute;
+      inset: 0;
+      transition: opacity 200ms ease, transform 200ms ease, filter 200ms ease;
+    }
+
+    .icon-swap .icon-active {
+      opacity: 0;
+      transform: scale(0.85);
+      filter: blur(4px);
+    }
+
+    [data-copied="true"] .icon-swap .icon-default {
+      opacity: 0;
+      transform: scale(0.85);
+      filter: blur(4px);
+    }
+
+    [data-copied="true"] .icon-swap .icon-active {
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0);
+    }
+
+    [data-copied="true"] {
+      border-color: var(--wa);
+      color: var(--wa);
+    }
+
+    @media (max-width: 860px) {
+      .location-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .location-actions {
+        justify-content: flex-start;
+      }
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding-block: 36px;
+      background-color: var(--bg);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px 28px;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+
+    .footer-brand {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a {
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+
+    /* Sticky Mobile Thumb-Zone Action Bar */
+    .mobile-bar {
+      display: none;
+    }
+
+    @media (max-width: 899px) {
+      .site-footer {
+        padding-bottom: calc(92px + env(safe-area-inset-bottom));
+      }
+
+      .mobile-bar {
+        position: fixed;
+        bottom: 0;
+        inset-inline: 0;
+        z-index: 45;
+        display: grid;
+        grid-template-columns: 1fr 1.35fr;
+        gap: 10px;
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+        background-color: rgb(238 242 246 / 0.94);
+        background-color: oklch(0.95 0.006 245 / 0.94);
+        border-top: 1px solid var(--border);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+
+      .mobile-bar a {
+        min-height: 48px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border-radius: 10px;
+        font-family: var(--font-display);
+        font-size: var(--text-sm);
+        font-weight: 700;
+        text-decoration: none;
+        touch-action: manipulation;
+        transition: scale 150ms ease-out, background-color 160ms var(--ease-out);
+      }
+
+      .mobile-bar a:active {
+        scale: 0.97;
+      }
+
+      .mobile-bar-call {
+        background-color: var(--surface-elevated);
+        color: var(--ink);
+        border: 1px solid var(--border-strong);
+      }
+
+      .mobile-bar-wa {
+        background-color: var(--wa);
+        color: #F6FAF7;
+      }
+    }
+
+    /* Accessibility: Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <div class="header-left">
+        <a href="#top" class="brand-mark" aria-label="VetScience Ana Sayfa">
+          <span class="brand-dot" aria-hidden="true"></span>
+          <span>VetScience</span>
+        </a>
+        <nav class="header-nav" aria-label="Ana gezinme">
+          <a href="#hizmetler">Hizmetler</a>
+          <a href="#klinik-duzeni">Klinik Düzeni</a>
+          <a href="#sss">Sorular</a>
+          <a href="#konum">Konum</a>
+        </nav>
+      </div>
+      <a href="tel:+905332370649" class="header-call">+90 533 237 06 49</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="VetScience Tanıtım">
+      <div class="hero-content">
+        <div class="container">
+          <div class="hero-copy">
+            <p class="hero-trust" data-anim="hero-trust">Ümitköy, Çankaya · 5.0<span class="star">★</span> (138 Yorum)</p>
+            <h1 class="hero-title" data-anim="hero-headline">Çayyolu'nda Evcil Dostlarınız İçin Güvenilir Veteriner Hekimlik</h1>
+            <p class="hero-sub" data-anim="hero-subtitle">Ümitköy'deki kliniğimizde koruyucu hekimlik, teşhis ve cerrahi süreçlerde şeffaf bilgi ve sakin klinik yaklaşım.</p>
+            <a href="https://wa.me/905332370649?text=Merhaba%20VetScience%20ekibi%2C%20randevu%20ve%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="btn-wa hero-cta" data-anim="hero-cta">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+              <span>Randevu ve Acil Danışma</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-media" data-anim="hero-media">
+        <img src="assets/vetscience-clinic.jpg" alt="VetScience Veteriner Kliniğinde sakin bir muayene masası üzerinde golden retriever ve veteriner hekim" width="1376" height="768" fetchpriority="high">
+      </div>
+    </section>
+
+    <section class="section" id="hizmetler">
+      <div class="container">
+        <div class="section-head">
+          <h2>Klinik Hizmet ve Triyaj Rehberi</h2>
+          <p>Dostunuzun ihtiyacına uygun başlığı seçerek muayene hazırlık adımlarını görebilir, tek dokunuşla ilgili birim için WhatsApp mesajı başlatabilirsiniz.</p>
+        </div>
+
+        <div class="seg-shell" role="tablist" aria-label="Veteriner hizmet alanları" data-anim="triage-tabs">
+          <button class="seg-tab" type="button" role="tab" id="tab-muayene" aria-selected="true" aria-controls="panel-triage" data-service="muayene">Genel Muayene</button>
+          <button class="seg-tab" type="button" role="tab" id="tab-lab" aria-selected="false" aria-controls="panel-triage" data-service="lab">Laboratuvar &amp; Teşhis</button>
+          <button class="seg-tab" type="button" role="tab" id="tab-cerrahi" aria-selected="false" aria-controls="panel-triage" data-service="cerrahi">Cerrahi Operasyon</button>
+          <button class="seg-tab" type="button" role="tab" id="tab-acil" aria-selected="false" aria-controls="panel-triage" data-service="acil">Acil Müdahale</button>
+        </div>
+
+        <div class="triage-panel" id="panel-triage" role="tabpanel" aria-labelledby="tab-muayene" data-anim="triage-panel">
+          <div class="triage-summary">
+            <h3 id="triageTitle">Genel Muayene ve Koruyucu Hekimlik</h3>
+            <p class="triage-desc" id="triageDesc">Kedi ve köpeklerde rutin sağlık kontrolleri, aşı takvimi planlaması, parazit koruması ve yaşa özel koruyucu hekimlik takibi.</p>
+            <p class="triage-hours-note" id="triageHours"><strong>Çalışma Saatleri:</strong> Pazartesi–Cumartesi: 10:00–19:00 · Pazar: 11:00–17:00</p>
+            <a id="triageCta" href="https://wa.me/905332370649?text=Merhaba%20VetScience%20ekibi%2C%20Genel%20Muayene%20ve%20Koruyucu%20Hekimlik%20i%C3%A7in%20randevu%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="btn-wa">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+              <span id="triageCtaText">Genel Muayene İçin WhatsApp</span>
+            </a>
+          </div>
+
+          <div class="protocol-col">
+            <h3>Klinik Süreç ve Ön Hazırlık</h3>
+            <ol class="protocol-steps" id="triageSteps">
+              <li>
+                <svg class="step-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Varsa aşı karnesini ve son dönemde kullanılan ilaç bilgilerini yanınızda getirin.</span>
+              </li>
+              <li>
+                <svg class="step-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Klinik öncesi beslenme, iştah ve davranış değişikliklerini kısaca not alın.</span>
+              </li>
+              <li>
+                <svg class="step-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+                <span>Randevu saatinizi WhatsApp üzerinden teyit ederek bekleme süresini en aza indirin.</span>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-mineral" id="klinik-duzeni">
+      <div class="container">
+        <div class="section-head">
+          <h2>Ümitköy'de Planlı Takip ve Şeffaf İletişim</h2>
+          <p>VetScience - Çayyolu/Ümitköy Veteriner Kliniği bünyesinde her muayene ve işlem öncesi dostunuzun durumu anlaşılır biçimde paylaşılır.</p>
+        </div>
+
+        <div class="pillars-grid" data-anim="clinic-pillars">
+          <div class="pillar-col">
+            <h3>Hasta Sahibi Güveni</h3>
+            <p>Ümitköy / Çayyolu, Çankaya, Ankara bölgesinde 5.0★ (138 Yorum) değerlendirmesiyle sürdürülen özenli ve sakin muayene standartları.</p>
+          </div>
+
+          <div class="pillar-col">
+            <h3>Çalışma Saatleri</h3>
+            <ul class="pillar-list">
+              <li>Pazartesi–Cumartesi: 10:00–19:00</li>
+              <li>Pazar: 11:00–17:00</li>
+              <li>Acil durumlarda yola çıkmadan önce telefonla ön bilgi iletmeniz önerilir.</li>
+            </ul>
+          </div>
+
+          <div class="pillar-col">
+            <h3>Doğrudan İletişim</h3>
+            <ul class="pillar-list">
+              <li>Telefon / WhatsApp: <a href="tel:+905332370649">+90 533 237 06 49</a></li>
+              <li>E-posta: <a href="mailto:vetscienceclinic@gmail.com">vetscienceclinic@gmail.com</a></li>
+              <li>Instagram: <a href="https://www.instagram.com/vetscienceclinic/" target="_blank" rel="noopener noreferrer">@vetscienceclinic</a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sss">
+      <div class="container">
+        <div class="section-head">
+          <h2>Sıkça Sorulan Sorular</h2>
+          <p>Kliniğimizi ziyaret etmeden önce randevu, saatler ve hazırlık hakkında sık sorulan başlıklar.</p>
+        </div>
+
+        <div class="faq-list" data-anim="faq-accordion">
+          <details class="faq-item">
+            <summary>
+              <span>Randevu almadan gelebilir miyiz?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Planlı muayene ve laboratuvar işlemleri için önceden WhatsApp üzerinden saat netleştirmeniz bekleme süresini azaltır. Acil veterinerlik hizmeti gereken durumlarda ise yola çıkmadan önce +90 533 237 06 49 hattından bilgi vermeniz ekibimizin ön hazırlık yapmasını sağlar.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Pazar günleri ve hafta sonları açık mısınız?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Evet. Kliniğimiz Pazartesi–Cumartesi: 10:00–19:00, Pazar: 11:00–17:00 saatleri arasında hizmet vermektedir.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Muayeneye gelirken yanımızda neler getirmeliyiz?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Varsa önceki aşı karnesi, güncel kullandığı ilaç isimleri ve daha önce yapılmış laboratuvar sonuçlarını getirmeniz hekimimizin değerlendirmesini hızlandırır.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Kliniğiniz Ümitköy ve Çayyolu'nda nerede bulunuyor?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Kliniğimiz Ümit, 2539. Sk. No:34, 06810 Çankaya/Ankara, Türkiye adresindedir. Aşağıdaki Adresi Kopyala veya Haritada Aç butonlarıyla doğrudan yol tarifi başlatabilirsiniz.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-mineral" id="konum">
+      <div class="container">
+        <div class="section-head">
+          <h2>Klinik Konumu ve Yol Tarifi</h2>
+          <p>Ümitköy / Çayyolu, Çankaya, Ankara konumumuza kolay ulaşım için açık adresimizi tek dokunuşla kopyalayabilir veya harita üzerinden rota oluşturabilirsiniz.</p>
+        </div>
+
+        <div class="location-grid" data-anim="location-card">
+          <div class="address-lines">
+            <h3>VetScience - Çayyolu/Ümitköy Veteriner Kliniği</h3>
+            <p class="address-text" id="clinicAddress">Ümit, 2539. Sk. No:34, 06810 Çankaya/Ankara, Türkiye</p>
+            <p class="address-hours">Pazartesi–Cumartesi: 10:00–19:00 · Pazar: 11:00–17:00</p>
+          </div>
+
+          <div class="location-actions">
+            <button type="button" class="btn-ghost" id="copyAddressBtn" data-copied="false" aria-live="polite">
+              <span class="icon-swap" aria-hidden="true">
+                <svg class="icon-default" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <svg class="icon-active" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+              </span>
+              <span id="copyBtnLabel">Adresi Kopyala</span>
+            </button>
+
+            <a href="https://www.google.com/maps?cid=7729588656632940573" target="_blank" rel="noopener noreferrer" class="btn-accent">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>Haritada Aç</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">VetScience - Çayyolu/Ümitköy Veteriner Kliniği</span>
+      <div class="footer-links">
+        <a href="tel:+905332370649">+90 533 237 06 49</a>
+        <a href="mailto:vetscienceclinic@gmail.com">vetscienceclinic@gmail.com</a>
+        <a href="https://www.instagram.com/vetscienceclinic/" target="_blank" rel="noopener noreferrer">@vetscienceclinic</a>
+        <a href="https://www.google.com/maps?cid=7729588656632940573" target="_blank" rel="noopener noreferrer">Google Haritalar</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="region" aria-label="Hızlı iletişim">
+    <a href="tel:+905332370649" class="mobile-bar-call">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      <span>Hemen Ara</span>
+    </a>
+    <a href="https://wa.me/905332370649?text=Merhaba%20VetScience%20ekibi%2C%20randevu%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="mobile-bar-wa">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+      </svg>
+      <span>WhatsApp Randevu</span>
+    </a>
+  </div>
+
+  <!-- ANIMATION_PLAN: {
+    "stage": "preview_v1",
+    "reduced_motion_policy": "Honors prefers-reduced-motion: reduce; resets scroll-behavior to auto and removes transition/animation durations without hiding elements.",
+    "hooks": [
+      { "target": "hero-trust", "stage1": "CSS riseIn 320ms cubic-bezier(0.22, 1, 0.36, 1) backwards", "stage2": "Staggered entrance offset 0ms with subtle tracking settle" },
+      { "target": "hero-headline", "stage1": "CSS riseIn 340ms 40ms backwards", "stage2": "Line-by-line mask reveal via clip-path without layout repaint" },
+      { "target": "hero-subtitle", "stage1": "CSS riseIn 340ms 80ms backwards", "stage2": "Opacity and translateY follow-through settle" },
+      { "target": "hero-cta", "stage1": "CSS riseIn 340ms 110ms backwards + active scale(0.97)", "stage2": "Magnetic hover micro-offset within 4px bounds" },
+      { "target": "hero-media", "stage1": "Static high-priority LCP frame", "stage2": "Subtle scroll-linked parallax translateY capped at 24px" },
+      { "target": "triage-tabs", "stage1": "180ms color/surface state transition + active scale(0.97)", "stage2": "Sliding active indicator pill with spring cubic-bezier" },
+      { "target": "triage-panel", "stage1": "220ms horizontal panelSlide on tab selection", "stage2": "Directional +/-translateX transition based on tab index delta" },
+      { "target": "clinic-pillars", "stage1": "Hairline editorial grid visible at rest", "stage2": "Sequential column reveal on viewport intersection" },
+      { "target": "faq-accordion", "stage1": "Native interpolate-size: allow-keywords block-size 0 to auto", "stage2": "Staggered answer fade paired with smooth plus-to-close icon rotation" },
+      { "target": "location-card", "stage1": "filter: blur(4px) icon-swap on Adresi Kopyala", "stage2": "Confirmation pulse ring on copy success" }
+    ]
+  } -->
+
+  <script>
+    (function () {
+      const header = document.getElementById("siteHeader");
+      const syncHeader = function () {
+        if (!header) return;
+        header.setAttribute("data-scrolled", window.scrollY > 24 ? "true" : "false");
+      };
+      syncHeader();
+      window.addEventListener("scroll", syncHeader, { passive: true });
+
+      const SERVICES = {
+        muayene: {
+          title: "Genel Muayene ve Koruyucu Hekimlik",
+          desc: "Kedi ve köpeklerde rutin sağlık kontrolleri, aşı takvimi planlaması, parazit koruması ve yaşa özel koruyucu hekimlik takibi.",
+          hours: "Pazartesi–Cumartesi: 10:00–19:00 · Pazar: 11:00–17:00",
+          ctaLabel: "Genel Muayene İçin WhatsApp",
+          waText: "Merhaba VetScience ekibi, Genel Muayene ve Koruyucu Hekimlik için randevu almak istiyorum.",
+          steps: [
+            "Varsa aşı karnesini ve son dönemde kullanılan ilaç bilgilerini yanınızda getirin.",
+            "Klinik öncesi beslenme, iştah ve davranış değişikliklerini kısaca not alın.",
+            "Randevu saatinizi WhatsApp üzerinden teyit ederek bekleme süresini en aza indirin."
+          ]
+        },
+        lab: {
+          title: "Laboratuvar ve Teşhis",
+          desc: "Hızlı ve doğru klinik tanı için kan sayımı, biyokimya analizleri ve hedefli teşhis değerlendirmeleri tek çatı altında yürütülür.",
+          hours: "Pazartesi–Cumartesi: 10:00–19:00 · Pazar: 11:00–17:00",
+          ctaLabel: "Laboratuvar & Teşhis İçin WhatsApp",
+          waText: "Merhaba VetScience ekibi, Laboratuvar ve Teşhis işlemleri hakkında bilgi ve randevu almak istiyorum.",
+          steps: [
+            "Kan tahlili planlanıyorsa açlık durumu gereksinimi için gelmeden önce teyit alın.",
+            "Daha önce başka bir merkezde yapılmış güncel raporları yanınızda bulundurun.",
+            "Numune alımı ve sonuç paylaşım süresi hekiminiz tarafından muayene sırasında netleştirilir."
+          ]
+        },
+        cerrahi: {
+          title: "Cerrahi Müdahale ve Operasyon",
+          desc: "Planlı yumuşak doku operasyonları, kısırlaştırma süreçleri ve operasyon öncesi muayene ile güvenli anestezi hazırlığı.",
+          hours: "Operasyon planlaması: Pazartesi–Cumartesi: 10:00–19:00 · Pazar: 11:00–17:00",
+          ctaLabel: "Cerrahi Operasyon İçin WhatsApp",
+          waText: "Merhaba VetScience ekibi, Cerrahi Müdahale ve Operasyon ön değerlendirmesi için randevu almak istiyorum.",
+          steps: [
+            "Operasyon öncesi açlık ve su kısıtlaması saatlerini hekiminizin yönlendirmesine göre uygulayın.",
+            "Ameliyat öncesi genel sağlık ve kan değerlendirmesi planlanarak süreç şeffaf biçimde paylaşılır.",
+            "Operasyon sonrası bakım, beslenme ve kontrol takvimi yazılı olarak teslim edilir."
+          ]
+        },
+        acil: {
+          title: "Acil Veterinerlik Hizmeti",
+          desc: "Travma, ani solunum güçlüğü, zehirlenme şüphesi veya akut ağrı durumlarında hızlı triyaj ve öncelikli klinik müdahale.",
+          hours: "Pazartesi–Cumartesi: 10:00–19:00 · Pazar: 11:00–17:00 · Gelmeden önce arayın",
+          ctaLabel: "Acil Durum İçin WhatsApp",
+          waText: "Merhaba VetScience ekibi, acil bir durum için kliniğinize ulaşmak ve ön bilgi vermek istiyorum.",
+          steps: [
+            "Yola çıkmadan önce +90 533 237 06 49 üzerinden veya WhatsApp ile durumu kısaca bildirin.",
+            "Dostunuzu sarsmadan güvenli bir taşıma kutusu veya düz destekle kliniğe ulaştırın.",
+            "Zehirlenme şüphesi varsa temas edilen madde bilgisini veya ambalajını yanınızda getirin."
+          ]
+        }
+      };
+
+      const tabs = Array.from(document.querySelectorAll(".seg-tab"));
+      const panel = document.getElementById("panel-triage");
+      const titleEl = document.getElementById("triageTitle");
+      const descEl = document.getElementById("triageDesc");
+      const hoursEl = document.getElementById("triageHours");
+      const stepsEl = document.getElementById("triageSteps");
+      const ctaEl = document.getElementById("triageCta");
+      const ctaTextEl = document.getElementById("triageCtaText");
+
+      const checkSvg = '<svg class="step-check" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+
+      function selectService(key, tabEl) {
+        const data = SERVICES[key];
+        if (!data || !panel) return;
+
+        tabs.forEach(function (t) {
+          t.setAttribute("aria-selected", t === tabEl ? "true" : "false");
+        });
+        panel.setAttribute("aria-labelledby", tabEl.id);
+
+        titleEl.textContent = data.title;
+        descEl.textContent = data.desc;
+        hoursEl.innerHTML = "<strong>Çalışma Saatleri:</strong> " + data.hours;
+        ctaTextEl.textContent = data.ctaLabel;
+        ctaEl.href = "https://wa.me/905332370649?text=" + encodeURIComponent(data.waText);
+
+        stepsEl.innerHTML = data.steps.map(function (step) {
+          return "<li>" + checkSvg + "<span>" + step + "</span></li>";
+        }).join("");
+
+        panel.classList.remove("is-switching");
+        void panel.offsetWidth;
+        panel.classList.add("is-switching");
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          selectService(tab.getAttribute("data-service"), tab);
+        });
+      });
+
+      /* 1-Tap Adresi Kopyala with Clipboard API + execCommand fallback */
+      const copyBtn = document.getElementById("copyAddressBtn");
+      const copyLabel = document.getElementById("copyBtnLabel");
+      const addressText = document.getElementById("clinicAddress");
+      let copyTimer = null;
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch (err) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      function markCopied() {
+        if (!copyBtn || !copyLabel) return;
+        copyBtn.setAttribute("data-copied", "true");
+        copyLabel.textContent = "Adres Kopyalandı";
+        if (copyTimer) clearTimeout(copyTimer);
+        copyTimer = setTimeout(function () {
+          copyBtn.setAttribute("data-copied", "false");
+          copyLabel.textContent = "Adresi Kopyala";
+        }, 2200);
+      }
+
+      if (copyBtn && addressText) {
+        copyBtn.addEventListener("click", function () {
+          const text = addressText.textContent.trim();
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).then(markCopied).catch(function () {
+              if (fallbackCopy(text)) markCopied();
+            });
+          } else {
+            if (fallbackCopy(text)) markCopied();
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

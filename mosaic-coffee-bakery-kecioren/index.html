@@ -1,0 +1,1397 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>mosaic coffee bakery | Keçiören, Ankara</title>
+  <meta name="description" content="mosaic coffee bakery, Kavacık Subayevleri Keçiören'de taze filtre kahve, cortado, el yapımı kurabiyeler, tuzlu atıştırmalıklar ve özel gün yaş pastaları sunar.">
+  <meta name="theme-color" content="#162B6E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      interpolate-size: allow-keywords;
+
+      /* Storefront Cobalt + Honed Onyx Ivory + Golden Ochre Trim (Hex Fallbacks + OKLCH) */
+      --cobalt-hero: #162B6E;
+      --cobalt-hero: oklch(0.32 0.14 265);
+      --cobalt-deep: #101B3E;
+      --cobalt-deep: oklch(0.22 0.08 265);
+
+      --bg: #F7F6F2;
+      --bg: oklch(0.97 0.006 95);
+      --surface: #EFEDE6;
+      --surface: oklch(0.94 0.008 92);
+
+      --ink: #101B3E;
+      --ink: oklch(0.22 0.08 265);
+      --ink-muted: #445074;
+      --ink-muted: oklch(0.42 0.06 264);
+
+      --ink-on-dark: #F7F6F2;
+      --ink-on-dark: oklch(0.97 0.006 95);
+      --ink-on-dark-muted: #CBD5F5;
+      --ink-on-dark-muted: oklch(0.87 0.04 265);
+
+      --accent: #1F42B8;
+      --ochre: #D6B22B;
+      --ochre: oklch(0.77 0.14 92);
+      --ochre-hover: #E2C246;
+      --ochre-hover: oklch(0.82 0.14 92);
+
+      --wa: #15803D;
+      --wa: oklch(0.51 0.14 148);
+      --wa-hover: #166534;
+      --wa-hover: oklch(0.44 0.13 148);
+
+      --border-light: rgb(16 27 62 / 0.12);
+      --border-light: oklch(0.22 0.08 265 / 0.12);
+      --border-dark: rgb(255 255 255 / 0.18);
+      --border-dark: oklch(0.97 0.006 95 / 0.18);
+
+      --shadow-stage: 0 2px 6px rgb(16 27 62 / 0.12), 0 28px 64px -16px rgb(10 18 46 / 0.34);
+
+      --font-display: 'Bricolage Grotesque', system-ui, sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, sans-serif;
+
+      /* Strictly 3 body sizes below hero (Hero H1 and header wordmark exempt) */
+      --text-heading: clamp(1.65rem, 3vw, 2.35rem);
+      --text-body: 1.0625rem;
+      --text-sm: 0.875rem;
+
+      --r-outer: 16px;
+      --pad: 5px;
+      --r-inner: calc(var(--r-outer) - var(--pad));
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: var(--text-body);
+      line-height: 1.6;
+      color: var(--ink);
+      background-color: var(--bg);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      text-wrap: balance;
+    }
+
+    p {
+      margin: 0;
+      text-wrap: pretty;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    button,
+    a.btn-primary,
+    a.btn-wa,
+    a.btn-secondary,
+    .seg-tab,
+    .copy-btn,
+    summary {
+      touch-action: manipulation;
+    }
+
+    /* Tactile button scale and explicit property transitions */
+    .btn-primary,
+    .btn-wa,
+    .btn-secondary,
+    .seg-tab,
+    .copy-btn,
+    .check-row {
+      transition: transform 160ms var(--ease-out), background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+    }
+
+    .btn-primary:active,
+    .btn-wa:active,
+    .btn-secondary:active,
+    .seg-tab:active,
+    .copy-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Focus visibility */
+    :focus-visible {
+      outline: 2px solid var(--ochre);
+      outline-offset: 3px;
+    }
+
+    /* Header (borderless at y=0 over deep cobalt, clean separation when scrolled) */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      padding: 14px clamp(20px, 4vw, 48px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: var(--ink-on-dark);
+      background: transparent;
+      border-bottom: 1px solid transparent;
+      transition: background-color 220ms var(--ease-out), border-color 220ms var(--ease-out), color 220ms var(--ease-out);
+    }
+
+    .site-header.is-scrolled {
+      background: rgb(22 43 110 / 0.92);
+      background: oklch(0.32 0.14 265 / 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom-color: var(--border-dark);
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(1.25rem, 2.2vw, 1.55rem);
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      color: var(--ink-on-dark);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 2.5vw, 32px);
+    }
+
+    .nav-links a {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-on-dark-muted);
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      white-space: nowrap;
+      transition: color 160ms ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--ochre);
+    }
+
+    /* Monumental Cobalt Poster Hero + Seamless Band Shift Below Stage */
+    .hero-band {
+      position: relative;
+      overflow-x: clip;
+      padding-top: clamp(80px, 8.5vw, 108px);
+      padding-inline: clamp(16px, 4vw, 48px);
+      background: linear-gradient(
+        to bottom,
+        var(--cobalt-hero) 0%,
+        var(--cobalt-hero) 72%,
+        var(--bg) 72%,
+        var(--bg) 100%
+      );
+      color: var(--ink-on-dark);
+    }
+
+    /* Subtle architectural ceramic tile grid lines in cobalt hero */
+    .hero-band::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 28% 0;
+      background-image:
+        linear-gradient(rgb(255 255 255 / 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+      background-size: 72px 72px;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1240px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.25rem, 5.4vw, 4.75rem);
+      line-height: 1.0;
+      letter-spacing: -0.035em;
+      max-width: 19ch;
+      color: var(--ink-on-dark);
+      animation: mosaicReveal 340ms var(--ease-out) backwards;
+    }
+
+    .hero-trust {
+      margin-top: 16px;
+      font-size: var(--text-body);
+      font-weight: 600;
+      color: var(--ochre);
+      letter-spacing: -0.01em;
+      animation: mosaicReveal 340ms var(--ease-out) 60ms backwards;
+    }
+
+    .hero-copy {
+      margin-top: 8px;
+      max-width: 48ch;
+      font-size: var(--text-body);
+      color: var(--ink-on-dark-muted);
+      animation: mosaicReveal 340ms var(--ease-out) 90ms backwards;
+    }
+
+    .hero-cta-wrap {
+      margin-top: 20px;
+      animation: mosaicReveal 340ms var(--ease-out) 120ms backwards;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 13px 28px;
+      border-radius: 999px;
+      background-color: var(--ochre);
+      color: var(--cobalt-deep);
+      font-weight: 700;
+      font-size: var(--text-body);
+      border: 1px solid rgb(16 27 62 / 0.12);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--ochre-hover);
+    }
+
+    /* Full-width architectural marble & cobalt showcase stage */
+    .hero-stage {
+      margin-top: clamp(24px, 3vw, 36px);
+      width: min(1240px, 100%);
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--border-dark);
+      box-shadow: var(--shadow-stage);
+      background: var(--cobalt-deep);
+      position: relative;
+      animation: mosaicReveal 360ms var(--ease-out) 120ms backwards;
+    }
+
+    .hero-stage::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-top: 3px solid var(--ochre);
+      border-radius: 22px;
+      pointer-events: none;
+    }
+
+    .hero-stage img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      object-position: 60% 66%;
+    }
+
+    /* Shared container */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-inline: clamp(20px, 4vw, 48px);
+    }
+
+    section[id],
+    footer[id] {
+      scroll-margin-top: 84px;
+    }
+
+    /* Section 1: Menu (Flat Editorial Rules, Connected Segmented Tabs) */
+    .menu-section {
+      padding: clamp(56px, 7vw, 92px) 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: var(--text-heading);
+      line-height: 1.08;
+      letter-spacing: -0.028em;
+      color: var(--ink);
+    }
+
+    .section-note {
+      font-size: var(--text-body);
+      color: var(--ink-muted);
+      max-width: 44ch;
+    }
+
+    /* Connected segmented tab rail with faded edge scroll on mobile */
+    .tab-rail-wrap {
+      margin-top: 24px;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      scrollbar-width: none;
+      -webkit-mask-image: linear-gradient(90deg, black 0%, black 92%, transparent 100%);
+      mask: linear-gradient(90deg, black 0%, black 92%, transparent 100%);
+      padding-right: 16px;
+    }
+
+    .tab-rail-wrap::-webkit-scrollbar {
+      display: none;
+    }
+
+    .seg-rail {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: var(--pad);
+      border-radius: var(--r-outer);
+      background-color: var(--surface);
+      border: 1px solid var(--border-light);
+      min-width: max-content;
+    }
+
+    .seg-tab {
+      min-height: 48px;
+      padding: 10px 18px;
+      border: 0;
+      border-radius: var(--r-inner);
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      white-space: nowrap;
+      scroll-snap-align: start;
+    }
+
+    .seg-tab:hover {
+      color: var(--ink);
+    }
+
+    .seg-tab[aria-selected="true"],
+    .seg-tab[aria-checked="true"] {
+      background-color: var(--accent);
+      color: var(--ink-on-dark);
+    }
+
+    .menu-grid {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      column-gap: clamp(28px, 4vw, 56px);
+    }
+
+    .menu-item {
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .menu-item[hidden] {
+      display: none;
+    }
+
+    .menu-item-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .menu-item-name {
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .menu-item-meta {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .menu-item-desc {
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      max-width: 54ch;
+    }
+
+    /* Section 2: Interactive Custom Cake & Coffee Order Planner */
+    .planner-section {
+      background-color: var(--surface);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      padding: clamp(56px, 7vw, 92px) 0;
+    }
+
+    .planner-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: clamp(32px, 5vw, 72px);
+      align-items: start;
+    }
+
+    .planner-intro .section-note {
+      margin-top: 14px;
+    }
+
+    .planner-meta-list {
+      margin: 24px 0 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .planner-meta-list li {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--border-light);
+      font-size: var(--text-body);
+      color: var(--ink);
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .planner-meta-list span {
+      color: var(--ink-muted);
+      font-size: var(--text-sm);
+      font-weight: 600;
+    }
+
+    .planner-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .control-label {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .seg-control {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+      padding: var(--pad);
+      border-radius: var(--r-outer);
+      background-color: var(--bg);
+      border: 1px solid var(--border-light);
+    }
+
+    .seg-control .seg-tab {
+      padding: 10px 10px;
+      text-align: center;
+      white-space: normal;
+      line-height: 1.25;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 52px;
+      padding: 12px 18px;
+      border-radius: var(--r-outer);
+      background-color: var(--bg);
+      border: 1px solid var(--border-light);
+      cursor: pointer;
+    }
+
+    .check-row:hover {
+      border-color: rgb(31 66 184 / 0.38);
+    }
+
+    .check-row-text {
+      font-size: var(--text-body);
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .check-row input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .planner-summary {
+      padding-top: 20px;
+      border-top: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .planner-summary-text {
+      font-size: var(--text-body);
+      color: var(--ink);
+    }
+
+    .planner-summary-text strong {
+      color: var(--accent);
+    }
+
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 14px 26px;
+      border-radius: 999px;
+      background-color: var(--wa);
+      color: #FFFFFF;
+      font-size: var(--text-body);
+      font-weight: 700;
+      align-self: flex-start;
+    }
+
+    .btn-wa:hover {
+      background-color: var(--wa-hover);
+    }
+
+    /* Section 3: Smooth <details> FAQ */
+    .faq-section {
+      padding: clamp(56px, 7vw, 88px) 0;
+    }
+
+    .faq-list {
+      margin-top: 24px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      min-height: 56px;
+      padding: 18px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-plus {
+      flex-shrink: 0;
+      color: var(--accent);
+      transition: transform 220ms var(--ease-out);
+    }
+
+    .faq-item[open] .faq-plus {
+      transform: rotate(45deg);
+    }
+
+    .faq-body {
+      overflow: hidden;
+      block-size: 0;
+      opacity: 0;
+      content-visibility: allow-discrete;
+      transition: block-size 260ms var(--ease-out), opacity 220ms ease;
+    }
+
+    .faq-item[open] .faq-body {
+      block-size: auto;
+      opacity: 1;
+    }
+
+    .faq-body p {
+      padding-bottom: 20px;
+      font-size: var(--text-body);
+      color: var(--ink-muted);
+      max-width: 64ch;
+    }
+
+    /* Section 4: Deep Cobalt Location & Contact Footer */
+    .location-footer {
+      background: linear-gradient(135deg, #162B6E 0%, #101B3E 100%);
+      background: linear-gradient(135deg in oklch, oklch(0.32 0.14 265) 0%, oklch(0.22 0.08 265) 100%);
+      color: var(--ink-on-dark);
+      padding: clamp(56px, 7vw, 88px) 0 clamp(96px, 10vw, 72px);
+      border-top: 3px solid var(--ochre);
+    }
+
+    .location-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: clamp(28px, 5vw, 64px);
+      align-items: start;
+    }
+
+    .location-footer .section-title {
+      color: var(--ink-on-dark);
+    }
+
+    .address-block {
+      margin-top: 16px;
+      font-size: var(--text-body);
+      color: var(--ink-on-dark-muted);
+      max-width: 44ch;
+    }
+
+    .location-actions {
+      margin-top: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .copy-btn,
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: var(--text-sm);
+      font-weight: 700;
+      border: 1px solid var(--border-dark);
+      background: rgb(255 255 255 / 0.08);
+      color: var(--ink-on-dark);
+    }
+
+    .copy-btn:hover,
+    .btn-secondary:hover {
+      background: rgb(255 255 255 / 0.15);
+      border-color: var(--ochre);
+    }
+
+    /* Blurred icon swap on copy */
+    .icon-swap {
+      position: relative;
+      width: 18px;
+      height: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-swap svg {
+      position: absolute;
+      inset: 0;
+      transition: opacity 200ms ease, transform 200ms ease, filter 200ms ease;
+    }
+
+    .icon-swap .icon-active {
+      opacity: 0;
+      transform: scale(0.85);
+      filter: blur(4px);
+    }
+
+    .copy-btn[data-copied="true"] {
+      border-color: var(--ochre);
+      color: var(--ochre);
+    }
+
+    .copy-btn[data-copied="true"] .icon-swap .icon-default {
+      opacity: 0;
+      transform: scale(0.85);
+      filter: blur(4px);
+    }
+
+    .copy-btn[data-copied="true"] .icon-swap .icon-active {
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0);
+    }
+
+    .contact-table {
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .contact-row {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border-dark);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+    }
+
+    .contact-key {
+      font-size: var(--text-sm);
+      color: var(--ink-on-dark-muted);
+    }
+
+    .contact-val {
+      font-size: var(--text-body);
+      font-weight: 600;
+      color: var(--ink-on-dark);
+      text-align: right;
+    }
+
+    .contact-val:hover {
+      color: var(--ochre);
+    }
+
+    .footer-bottom {
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-dark);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: var(--text-sm);
+      color: var(--ink-on-dark-muted);
+    }
+
+    /* Sticky Mobile Thumb-Zone Bar */
+    .mobile-bar {
+      display: none;
+    }
+
+    @keyframes mosaicReveal {
+      from {
+        opacity: 0;
+        transform: scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @media (max-width: 860px) {
+      .menu-grid,
+      .planner-layout,
+      .location-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-band {
+        background: linear-gradient(
+          to bottom,
+          var(--cobalt-hero) 0%,
+          var(--cobalt-hero) 80%,
+          var(--bg) 80%,
+          var(--bg) 100%
+        );
+      }
+    }
+
+    @media (max-width: 767px) {
+      .nav-links {
+        gap: 14px;
+      }
+
+      .nav-links a[href="#pasta-planlayici"] {
+        display: none;
+      }
+
+      .seg-control {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-stage img {
+        aspect-ratio: 4 / 3;
+        object-position: 70% 68%;
+      }
+
+      .contact-row {
+        flex-direction: column;
+        gap: 4px;
+      }
+
+      .contact-val {
+        text-align: left;
+      }
+
+      .mobile-bar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 10px;
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+        background: rgb(16 27 62 / 0.95);
+        background: oklch(0.22 0.08 265 / 0.95);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-top: 1px solid var(--border-dark);
+      }
+
+      .mobile-bar .btn-wa {
+        width: 100%;
+        justify-content: center;
+        font-size: var(--text-sm);
+        padding: 12px 16px;
+      }
+
+      .mobile-bar .btn-secondary {
+        font-size: var(--text-sm);
+        padding: 12px 18px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .hero-title,
+      .hero-trust,
+      .hero-copy,
+      .hero-cta-wrap,
+      .hero-stage {
+        animation: none;
+      }
+
+      .btn-primary,
+      .btn-wa,
+      .btn-secondary,
+      .seg-tab,
+      .copy-btn,
+      .check-row,
+      .faq-plus,
+      .faq-body,
+      .icon-swap svg,
+      .site-header {
+        transition-duration: 0.01ms;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="siteHeader" data-anim="header-sticky">
+    <a href="#" class="brand-wordmark">mosaic coffee bakery</a>
+    <nav class="nav-links" aria-label="Ana menü">
+      <a href="#menu">Menü</a>
+      <a href="#pasta-planlayici">Özel Pasta</a>
+      <a href="#adres">Konum</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero-band">
+      <div class="hero-inner">
+        <h1 class="hero-title" data-anim="hero-title">Kavacık Subayevleri'nin Taze Fırın ve Nitelikli Kahve Buluşması</h1>
+        <p class="hero-trust tabular" data-anim="hero-trust">Keçiören, Ankara · 4.7★ (172 Yorum)</p>
+        <p class="hero-copy" data-anim="hero-copy">Filtre kahve, cortado, el yapımı kurabiyeler ve özel gün yaş pastaları her gün <span class="tabular">08:30–00:00</span> arası taze sunulur.</p>
+        <div class="hero-cta-wrap" data-anim="hero-cta">
+          <a
+            class="btn-primary"
+            href="https://wa.me/905326631516?text=Merhaba%2C%20mosaic%20coffee%20bakery%20%C3%B6zel%20pasta%20ve%20sipari%C5%9F%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span>Özel Pasta &amp; Sipariş</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/>
+              <path d="m12 5 7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+
+        <figure class="hero-stage" data-anim="hero-stage">
+          <img
+            src="assets/pastry-cobalt.jpg"
+            alt="mosaic coffee bakery kobalt seramik duvar önündeki mermer tezgahta taze kruvasan kurabiye ve cortado kahve"
+            width="1240"
+            height="775"
+          >
+        </figure>
+      </div>
+    </section>
+
+    <section class="menu-section" id="menu">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" data-anim="section-heading">Günlük Fırın ve Kahve Menüsü</h2>
+          <p class="section-note">Gün içinde tazelenen fırın vitrini, dengeli espresso barı ve paylaşımlık tuzlu seçenekler.</p>
+        </div>
+
+        <div class="tab-rail-wrap" data-anim="menu-tabs">
+          <div class="seg-rail" role="tablist" aria-label="Menü kategorileri">
+            <button type="button" class="seg-tab" role="tab" aria-selected="true" data-cat="all">Tümü</button>
+            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-cat="coffee">Espresso &amp; Cortado</button>
+            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-cat="sweet">Kurabiye &amp; Tatlı</button>
+            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-cat="cake">Yaş Pasta</button>
+            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-cat="savory">Tuzlu Fırın</button>
+          </div>
+        </div>
+
+        <div class="menu-grid" id="menuGrid" data-anim="menu-grid">
+          <article class="menu-item" data-category="coffee">
+            <div class="menu-item-top">
+              <h3 class="menu-item-name">Cortado</h3>
+              <span class="menu-item-meta">Espresso Bar</span>
+            </div>
+            <p class="menu-item-desc">Çift shot espresso ile eşit oranda ipeksi sıcak süt dengesi.</p>
+          </article>
+
+          <article class="menu-item" data-category="coffee">
+            <div class="menu-item-top">
+              <h3 class="menu-item-name">Günlük Filtre Kahve</h3>
+              <span class="menu-item-meta">Sıcak / Soğuk</span>
+            </div>
+            <p class="menu-item-desc">Seçili çekirdeklerden taze demlenen temiz ve dengeli fincan.</p>
+          </article>
+
+          <article class="menu-item" data-category="coffee">
+            <div class="menu-item-top">
+              <h3 class="menu-item-name">Espresso &amp; Flat White</h3>
+              <span class="menu-item-meta">Espresso Bar</span>
+            </div>
+            <p class="menu-item-desc">Yoğun gövdeli espresso, kadifemsi mikroköpük ve sade sunum.</p>
+          </article>
+
+          <article class="menu-item" data-category="sweet">
+            <div class="menu-item-top">
+              <h3 class="menu-item-name">El Yapımı Kruvasan Kurabiye</h3>
+              <span class="menu-item-meta">Günlük Fırın</span>
+            </div>
+            <p class="menu-item-desc">Katmanlı tereyağlı hamur ve dışı çıtır kurabiye kaplaması.</p>
+          </article>
+
+          <article class="menu-item" data-category="sweet">
+            <div class="menu-item-top">
+              <h3 class="menu-item-name">El Yapımı Tatlı &amp; Kurabiye Çeşitleri</h3>
+              <span class="menu-item-meta">Vitrin</span>
+            </div>
+            <p class="menu-item-desc">Yumuşak iç dokulu taze kurabiyeler ve günlük porsiyon tatlılar.</p>
+          </article>
+
+          <article class="menu-item" data-category="cake">
+            <div class="menu-item-top">
+              <h3 class="menu-item-name">Özel Gün Yaş Pastaları</h3>
+              <span class="menu-item-meta">Ön Sipariş</span>
+            </div>
+            <p class="menu-item-desc">Kutlama ve özel günler için kişiye özel hazırlanan katmanlı yaş pastalar.</p>
+          </article>
+
+          <article class="menu-item" data-category="cake">
+            <div class="menu-item-top">
+              <h3 class="menu-item-name">Dilim Yaş Pasta Seçkisi</h3>
+              <span class="menu-item-meta">Günlük Vitrin</span>
+            </div>
+            <p class="menu-item-desc">Hafif krema, taze meyve ve bitter çikolata katmanlı günlük dilimler.</p>
+          </article>
+
+          <article class="menu-item" data-category="savory">
+            <div class="menu-item-top">
+              <h3 class="menu-item-name">Tuzlu Atıştırmalıklar</h3>
+              <span class="menu-item-meta">Taze Fırın</span>
+            </div>
+            <p class="menu-item-desc">Kahve molalarına ve sabah saatlerine eşlik eden fırından sıcak tuzlular.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="planner-section" id="pasta-planlayici">
+      <div class="container">
+        <div class="planner-layout">
+          <div class="planner-intro">
+            <h2 class="section-title" data-anim="planner-heading">Özel Gün Yaş Pasta Sipariş Planlayıcı</h2>
+            <p class="section-note">Kutlama boyutunu ve lezzet tercihini seçin, hazır sipariş mesajınız tek dokunuşla WhatsApp üzerinden iletilsin.</p>
+            <ul class="planner-meta-list tabular">
+              <li><span>Servis Saatleri</span> Pazartesi–Pazar: 08:30–00:00</li>
+              <li><span>Semt</span> Kavacık Subayevleri, Keçiören</li>
+              <li><span>Doğrudan Hat</span> +90 532 663 15 16</li>
+            </ul>
+          </div>
+
+          <div class="planner-panel" data-anim="cake-planner">
+            <div class="control-group">
+              <span class="control-label" id="sizeLabel">Pasta Boyutu</span>
+              <div class="seg-control" role="radiogroup" aria-labelledby="sizeLabel" id="sizeGroup">
+                <button type="button" class="seg-tab tabular" role="radio" aria-checked="true" data-size="4–6 Kişilik">4–6 Kişilik</button>
+                <button type="button" class="seg-tab tabular" role="radio" aria-checked="false" data-size="8–10 Kişilik">8–10 Kişilik</button>
+                <button type="button" class="seg-tab" role="radio" aria-checked="false" data-size="Özel Tasarım">Özel Tasarım</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label" id="flavorLabel">Lezzet Tercihi</span>
+              <div class="seg-control" role="radiogroup" aria-labelledby="flavorLabel" id="flavorGroup">
+                <button type="button" class="seg-tab" role="radio" aria-checked="true" data-flavor="Bitter Çikolata & Kahve">Bitter Çikolata &amp; Kahve</button>
+                <button type="button" class="seg-tab" role="radio" aria-checked="false" data-flavor="Mevsim Meyveli">Mevsim Meyveli</button>
+                <button type="button" class="seg-tab" role="radio" aria-checked="false" data-flavor="Fıstıklı & Pralin">Fıstıklı &amp; Pralin</button>
+              </div>
+            </div>
+
+            <label class="check-row" for="coffeePairing">
+              <span class="check-row-text">Filtre Kahve / Cortado Seti Ekle</span>
+              <input type="checkbox" id="coffeePairing">
+            </label>
+
+            <div class="planner-summary">
+              <p class="planner-summary-text" id="plannerSummary">Seçilen sipariş: <strong class="tabular">4–6 Kişilik</strong>, <strong>Bitter Çikolata &amp; Kahve</strong> yaş pasta.</p>
+              <a
+                id="plannerWaBtn"
+                class="btn-wa"
+                href="https://wa.me/905326631516?text=Merhaba%2C%20mosaic%20coffee%20bakery%20i%C3%A7in%204%E2%80%936%20Ki%C5%9Filik%2C%20Bitter%20%C3%87ikolata%20%26%20Kahve%20%C3%B6zel%20g%C3%BCn%20ya%C5%9F%20pastas%C4%B1%20hakk%C4%B1nda%20sipari%C5%9F%20bilgisi%20almak%20istiyorum."
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                </svg>
+                <span>WhatsApp ile Siparişi İlet</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq-section" id="sss">
+      <div class="container">
+        <h2 class="section-title" data-anim="faq-heading">Sıkça Sorulan Sorular</h2>
+        <div class="faq-list" data-anim="faq-accordion">
+          <details class="faq-item">
+            <summary>
+              <span>Özel gün ve yaş pasta siparişlerini nasıl verebilirim?</span>
+              <svg class="faq-plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14"/>
+                <path d="M5 12h14"/>
+              </svg>
+            </summary>
+            <div class="faq-body">
+              <p>Yukarıdaki planlayıcıdan pasta boyutunu ve lezzet tercihini seçerek <span class="tabular">+90 532 663 15 16</span> WhatsApp hattımıza doğrudan mesaj gönderebilir, teslim tarihi ve içerik detaylarını hızlıca netleştirebilirsiniz.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Hangi saatler arasında açık oluyorsunuz?</span>
+              <svg class="faq-plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14"/>
+                <path d="M5 12h14"/>
+              </svg>
+            </summary>
+            <div class="faq-body">
+              <p>Haftanın her günü <span class="tabular">Pazartesi–Pazar: 08:30–00:00</span> saatleri arasında filtre kahve, cortado, el yapımı kurabiyeler ve tuzlu atıştırmalıklarla hizmet veriyoruz.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Keçiören şubeniz tam olarak nerede yer alıyor?</span>
+              <svg class="faq-plus" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14"/>
+                <path d="M5 12h14"/>
+              </svg>
+            </summary>
+            <div class="faq-body">
+              <p>Adresimiz: Kavacık Subayevleri, Ergün Sk. <span class="tabular">36/A, 06310</span> Keçiören/Ankara, Türkiye. Sayfanın alt bölümünden adresi tek dokunuşla kopyalayabilir veya Google Haritalar rotasını açabilirsiniz.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="location-footer" id="adres">
+    <div class="container" data-anim="location-footer">
+      <div class="location-grid">
+        <div>
+          <h2 class="section-title">mosaic coffee bakery'yi Ziyaret Edin</h2>
+          <p class="address-block tabular" id="addressText">Kavacık Subayevleri, Ergün Sk. 36/A, 06310 Keçiören/Ankara, Türkiye</p>
+          <div class="location-actions">
+            <button type="button" class="copy-btn" id="copyAddressBtn" data-copied="false">
+              <span class="icon-swap" aria-hidden="true">
+                <svg class="icon-default" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"/>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>
+                </svg>
+                <svg class="icon-active" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 6 9 17l-5-5"/>
+                </svg>
+              </span>
+              <span id="copyBtnLabel">Adresi Kopyala</span>
+            </button>
+
+            <a
+              class="btn-secondary"
+              href="https://www.google.com/maps/search/?api=1&query=mosaic%20coffee%20bakery%20Ke%C3%A7i%C3%B6ren%20Ankara"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span>Google Haritalar</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-table">
+          <div class="contact-row">
+            <span class="contact-key">Çalışma Saatleri</span>
+            <span class="contact-val tabular">Pazartesi–Pazar: 08:30–00:00</span>
+          </div>
+          <div class="contact-row">
+            <span class="contact-key">Telefon &amp; WhatsApp</span>
+            <a class="contact-val tabular" href="https://wa.me/905326631516" target="_blank" rel="noopener noreferrer">+90 532 663 15 16</a>
+          </div>
+          <div class="contact-row">
+            <span class="contact-key">Instagram</span>
+            <a class="contact-val" href="https://www.instagram.com/mosaic__coffee/" target="_blank" rel="noopener noreferrer">@mosaic__coffee</a>
+          </div>
+          <div class="contact-row">
+            <span class="contact-key">Google Puanı</span>
+            <span class="contact-val tabular">4.7★ (172 Yorum)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>mosaic coffee bakery · Kavacık Subayevleri, Keçiören</span>
+        <span class="tabular">Pazartesi–Pazar: 08:30–00:00</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" data-anim="mobile-bar">
+    <a
+      class="btn-wa"
+      href="https://wa.me/905326631516?text=Merhaba%2C%20mosaic%20coffee%20bakery%20hakk%C4%B1nda%20sipari%C5%9F%20vermek%20istiyorum."
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+      </svg>
+      <span>WhatsApp Sipariş</span>
+    </a>
+    <a
+      class="btn-secondary"
+      href="https://www.google.com/maps/search/?api=1&query=mosaic%20coffee%20bakery%20Ke%C3%A7i%C3%B6ren%20Ankara"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span>Harita</span>
+    </a>
+  </div>
+
+  <!-- ANIMATION_PLAN: {
+    "stage": 1,
+    "target_stage2_engine": "CSS scroll-timeline + lightweight WAAPI / Anime.js",
+    "reduced_motion": "@media (prefers-reduced-motion: reduce) disables parallax, scroll reveals, and motion durations",
+    "hooks": [
+      { "selector": "[data-anim='header-sticky']", "trigger": "scroll > 36px", "effect": "Frosted cobalt backdrop transition without layout shift" },
+      { "selector": "[data-anim='hero-title']", "trigger": "load", "effect": "Stage 2: word-level kinetic rise (opacity 0->1, translateY 14px->0, stagger 45ms)" },
+      { "selector": "[data-anim='hero-trust']", "trigger": "load + 60ms", "effect": "Fade and gentle scale settle (0.97->1)" },
+      { "selector": "[data-anim='hero-copy']", "trigger": "load + 90ms", "effect": "Fade and gentle scale settle (0.97->1)" },
+      { "selector": "[data-anim='hero-cta']", "trigger": "load + 120ms", "effect": "Ochre CTA entrance + hover magnetic micro-tilt" },
+      { "selector": "[data-anim='hero-stage']", "trigger": "scroll-timeline", "effect": "Stage 2: subtle depth parallax (translateY 0 to -18px, scale 1 to 1.02) on marble pastry frame" },
+      { "selector": "[data-anim='section-heading']", "trigger": "scroll-enter", "effect": "Clip-path reveal from baseline" },
+      { "selector": "[data-anim='menu-tabs']", "trigger": "interaction", "effect": "Stage 2: directional spring indicator slide between segmented tabs" },
+      { "selector": "[data-anim='menu-grid']", "trigger": "tab-change", "effect": "Staggered item entrance (30ms per visible row, scale 0.98->1)" },
+      { "selector": "[data-anim='planner-heading']", "trigger": "scroll-enter", "effect": "Baseline opacity + translateY settle" },
+      { "selector": "[data-anim='cake-planner']", "trigger": "interaction", "effect": "Stage 2: directional summary update slide + WhatsApp pulse confirmation on change" },
+      { "selector": "[data-anim='faq-heading']", "trigger": "scroll-enter", "effect": "Baseline opacity + translateY settle" },
+      { "selector": "[data-anim='faq-accordion']", "trigger": "details-toggle", "effect": "Native interpolate-size block-size 0->auto + opacity ease" },
+      { "selector": "[data-anim='location-footer']", "trigger": "scroll-enter", "effect": "Cobalt footer reveal + 4px blur icon swap on copy" },
+      { "selector": "[data-anim='mobile-bar']", "trigger": "scroll > 220px", "effect": "Slide-in sticky thumb-zone bar on mobile" }
+    ]
+  } -->
+
+  <script>
+    (function () {
+      const header = document.getElementById("siteHeader");
+      function syncHeader() {
+        if (!header) return;
+        header.classList.toggle("is-scrolled", window.scrollY > 28);
+      }
+      window.addEventListener("scroll", syncHeader, { passive: true });
+      syncHeader();
+
+      // Segmented Menu Category Tabs
+      const tabButtons = document.querySelectorAll("#menu .seg-tab");
+      const menuItems = document.querySelectorAll("#menuGrid .menu-item");
+      tabButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const cat = btn.dataset.cat;
+          tabButtons.forEach((b) => b.setAttribute("aria-selected", b === btn ? "true" : "false"));
+          menuItems.forEach((item) => {
+            const show = cat === "all" || item.dataset.category === cat;
+            item.hidden = !show;
+          });
+        });
+      });
+
+      // Custom Cake & Coffee Order Planner
+      const sizeButtons = document.querySelectorAll("#sizeGroup .seg-tab");
+      const flavorButtons = document.querySelectorAll("#flavorGroup .seg-tab");
+      const coffeeToggle = document.getElementById("coffeePairing");
+      const summaryEl = document.getElementById("plannerSummary");
+      const waBtn = document.getElementById("plannerWaBtn");
+
+      const state = {
+        size: "4–6 Kişilik",
+        flavor: "Bitter Çikolata & Kahve",
+        coffee: false
+      };
+
+      function updatePlanner() {
+        const coffeeSuffix = state.coffee ? " ve Filtre Kahve / Cortado seti" : "";
+        summaryEl.innerHTML =
+          'Seçilen sipariş: <strong class="tabular">' +
+          state.size +
+          "</strong>, <strong>" +
+          state.flavor +
+          "</strong> yaş pasta" +
+          (state.coffee ? " + <strong>Filtre Kahve / Cortado Seti</strong>." : ".");
+
+        const msg =
+          "Merhaba, mosaic coffee bakery için " +
+          state.size +
+          ", " +
+          state.flavor +
+          " özel gün yaş pastası" +
+          coffeeSuffix +
+          " hakkında sipariş bilgisi almak istiyorum.";
+        waBtn.href = "https://wa.me/905326631516?text=" + encodeURIComponent(msg);
+      }
+
+      sizeButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.size = btn.dataset.size;
+          sizeButtons.forEach((b) => b.setAttribute("aria-checked", b === btn ? "true" : "false"));
+          updatePlanner();
+        });
+      });
+
+      flavorButtons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.flavor = btn.dataset.flavor;
+          flavorButtons.forEach((b) => b.setAttribute("aria-checked", b === btn ? "true" : "false"));
+          updatePlanner();
+        });
+      });
+
+      if (coffeeToggle) {
+        coffeeToggle.addEventListener("change", () => {
+          state.coffee = coffeeToggle.checked;
+          updatePlanner();
+        });
+      }
+
+      // 1-Tap Copy Address with blurred icon-swap & fallback
+      const copyBtn = document.getElementById("copyAddressBtn");
+      const copyLabel = document.getElementById("copyBtnLabel");
+      const addressText = "Kavacık Subayevleri, Ergün Sk. 36/A, 06310 Keçiören/Ankara, Türkiye";
+      let copyTimer = null;
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch (err) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      if (copyBtn && copyLabel) {
+        copyBtn.addEventListener("click", async () => {
+          let copied = false;
+          if (navigator.clipboard && window.isSecureContext) {
+            try {
+              await navigator.clipboard.writeText(addressText);
+              copied = true;
+            } catch (err) {
+              copied = fallbackCopy(addressText);
+            }
+          } else {
+            copied = fallbackCopy(addressText);
+          }
+
+          if (copied) {
+            copyBtn.dataset.copied = "true";
+            copyLabel.textContent = "Kopyalandı";
+            if (copyTimer) clearTimeout(copyTimer);
+            copyTimer = setTimeout(() => {
+              copyBtn.dataset.copied = "false";
+              copyLabel.textContent = "Adresi Kopyala";
+            }, 2200);
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

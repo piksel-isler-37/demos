@@ -1,0 +1,2407 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Calanthe Coffee &amp; Food — Batıkent, Tepebaşı | Kemerli Mekan, Özel Kahve &amp; Tatlılar</title>
+  <meta name="description" content="Calanthe Coffee &amp; Food — Batıkent, Dülger Sk. 10E/B, Tepebaşı/Eskişehir. Kemerli duvar nişleri arasında Antep Fıstıklı Tiramisu, Plato Feliz, Matcha Latte, fincan üstü kurabiye ve gece 00:00'a kadar sıcak atmosfer.">
+  <meta name="theme-color" content="#A64B2A">
+  <!--
+  ANIMATION_PLAN: {
+    "version": "2.1",
+    "stage": "stage_1_cold_preview_ready_for_stage_2",
+    "gpu_properties_only": ["transform", "opacity", "scale", "filter"],
+    "forbidden_properties": ["top", "left", "width", "height", "margin", "padding"],
+    "reduced_motion_policy": {
+      "media_query": "(prefers-reduced-motion: reduce)",
+      "behavior": "Resets scroll-behavior to auto, flattens entrance durations to 0.01ms, and preserves instant tab/arch switching, accordion state, and focus rings without opacity traps."
+    },
+    "hooks": {
+      "masthead": {
+        "selector": "[data-anim='masthead']",
+        "phase": "entrance",
+        "from": { "opacity": 0, "transform": "translateY(-6px)" },
+        "to": { "opacity": 1, "transform": "translateY(0)" },
+        "duration_ms": 240,
+        "delay_ms": 0
+      },
+      "hero-badge": {
+        "selector": "[data-anim='hero-badge']",
+        "phase": "entrance",
+        "from": { "opacity": 0, "transform": "scale(0.97)" },
+        "to": { "opacity": 1, "transform": "scale(1)" },
+        "duration_ms": 260,
+        "delay_ms": 25
+      },
+      "hero-title": {
+        "selector": "[data-anim='hero-title']",
+        "phase": "entrance",
+        "from": { "opacity": 0, "transform": "translateY(10px) scale(0.985)" },
+        "to": { "opacity": 1, "transform": "translateY(0) scale(1)" },
+        "duration_ms": 300,
+        "delay_ms": 45
+      },
+      "hero-copy": {
+        "selector": "[data-anim='hero-copy']",
+        "phase": "entrance",
+        "from": { "opacity": 0, "transform": "translateY(8px)" },
+        "to": { "opacity": 1, "transform": "translateY(0)" },
+        "duration_ms": 280,
+        "delay_ms": 70
+      },
+      "hero-cta": {
+        "selector": "[data-anim='hero-cta']",
+        "phase": "entrance",
+        "from": { "opacity": 0, "transform": "scale(0.97)" },
+        "to": { "opacity": 1, "transform": "scale(1)" },
+        "duration_ms": 260,
+        "delay_ms": 90
+      },
+      "arch-gallery": {
+        "selector": "[data-anim='arch-gallery']",
+        "phase": "entrance",
+        "from": { "opacity": 0, "transform": "scale(0.97) translateY(8px)" },
+        "to": { "opacity": 1, "transform": "scale(1) translateY(0)" },
+        "duration_ms": 320,
+        "delay_ms": 60
+      },
+      "arch-card": {
+        "selector": "[data-anim='arch-card']",
+        "phase": "interactive_and_stagger",
+        "stagger_ms": 45,
+        "duration_ms": 260,
+        "interaction": "Active niche arch elevates via scale(1.01) and copper inner glow while updating the live tasting detail band."
+      },
+      "arch-panel": {
+        "selector": "[data-anim='arch-panel']",
+        "phase": "interactive_directional",
+        "motion": "Opposite-side directional travel: forward selection exits translateX(-20px) + opacity 0 and enters from translateX(20px) -> 0; backward selection exits translateX(20px) and enters from translateX(-20px) -> 0 over 220ms cubic-bezier(0.22, 1, 0.36, 1)."
+      },
+      "proof-ribbon": {
+        "selector": "[data-anim='proof-ribbon']",
+        "phase": "scroll_stage_2",
+        "trigger": "IntersectionObserver(threshold=0.14)",
+        "duration_ms": 280,
+        "stagger_ms": 40
+      },
+      "menu-section": {
+        "selector": "[data-anim='menu-section']",
+        "phase": "scroll_stage_2",
+        "trigger": "IntersectionObserver(threshold=0.12)",
+        "duration_ms": 300
+      },
+      "pairing-bar": {
+        "selector": "[data-anim='pairing-bar']",
+        "phase": "scroll_stage_2",
+        "duration_ms": 280,
+        "interaction": "Mood chips scale(0.97) on press and highlight matching menu rows."
+      },
+      "menu-tabs": {
+        "selector": "[data-anim='menu-tabs']",
+        "phase": "interactive",
+        "duration_ms": 200,
+        "interaction": "Horizontal scroll-snap category tabs with faded edge masks and scale(0.97) tactile press."
+      },
+      "menu-grid": {
+        "selector": "[data-anim='menu-grid']",
+        "phase": "scroll_stage_2",
+        "duration_ms": 280
+      },
+      "menu-row": {
+        "selector": "[data-anim='menu-row']",
+        "phase": "scroll_and_filter_stagger",
+        "stagger_ms": 32,
+        "duration_ms": 240,
+        "max_stagger_items": 8
+      },
+      "atmosphere-grid": {
+        "selector": "[data-anim='atmosphere-grid']",
+        "phase": "scroll_stage_2",
+        "duration_ms": 300
+      },
+      "atmosphere-card": {
+        "selector": "[data-anim='atmosphere-card']",
+        "phase": "scroll_stage_2",
+        "stagger_ms": 50,
+        "duration_ms": 300
+      },
+      "social-proof": {
+        "selector": "[data-anim='social-proof']",
+        "phase": "scroll_stage_2",
+        "duration_ms": 280
+      },
+      "location-faq": {
+        "selector": "[data-anim='location-faq']",
+        "phase": "scroll_stage_2",
+        "duration_ms": 300
+      },
+      "copy-address": {
+        "selector": "[data-anim='copy-address']",
+        "phase": "interactive",
+        "duration_ms": 200,
+        "interaction": "Blurred icon swap (filter: blur(4px) + scale(0.85)) between clipboard and check icons."
+      },
+      "faq-item": {
+        "selector": "[data-anim='faq-item']",
+        "phase": "interactive",
+        "duration_ms": 260,
+        "interaction": "interpolate-size: allow-keywords accordion expanding block-size 0 -> auto + opacity 0 -> 1."
+      },
+      "mobile-sticky-bar": {
+        "selector": "[data-anim='mobile-sticky-bar']",
+        "phase": "mobile_persistent",
+        "duration_ms": 240,
+        "interaction": "Static thumb-zone bottom bar on <= 768px; Stage 2 adds subtle slide-in after initial scroll."
+      }
+    }
+  }
+  -->
+  <style>
+    :root {
+      interpolate-size: allow-keywords;
+
+      /* 5-Swatch Controlled OKLCH Palette (with hex fallbacks) */
+      --bg: #F5EFE6;
+      --bg: oklch(0.95 0.014 82);
+      --surface: #ECE3D5;
+      --surface: oklch(0.91 0.018 80);
+      --surface-elevated: #FAF6F0;
+      --surface-elevated: oklch(0.97 0.009 82);
+      --niche-warm: #E2D3BF;
+      --niche-warm: oklch(0.87 0.025 74);
+
+      --ink: #1D1510;
+      --ink: oklch(0.18 0.025 48);
+      --ink-muted: #5C4A3D;
+      --ink-muted: oklch(0.41 0.035 55);
+
+      --accent: #A64B2A;
+      --accent: oklch(0.51 0.13 38);
+      --accent-dark: #84371B;
+      --accent-dark: oklch(0.42 0.12 36);
+      --accent-soft: rgb(166 75 42 / 0.10);
+      --accent-soft: oklch(0.51 0.13 38 / 0.10);
+
+      --botanical: #5D7A42;
+      --botanical: oklch(0.52 0.09 130);
+      --botanical-soft: rgb(93 122 66 / 0.13);
+      --botanical-soft: oklch(0.52 0.09 130 / 0.13);
+
+      --wa: #15803D;
+      --wa: oklch(0.51 0.14 148);
+      --wa-hover: #126B33;
+      --wa-hover: oklch(0.45 0.14 148);
+
+      --arch-dark: #241711;
+      --arch-dark: oklch(0.21 0.032 45);
+      --arch-dark-2: #332017;
+      --arch-dark-2: oklch(0.26 0.04 42);
+
+      --border-light: rgb(29 21 16 / 0.11);
+      --border-light: oklch(0.18 0.025 48 / 0.11);
+      --border-strong: rgb(29 21 16 / 0.22);
+      --border-strong: oklch(0.18 0.025 48 / 0.22);
+      --border-dark: rgb(250 246 240 / 0.16);
+      --border-dark: oklch(0.97 0.009 82 / 0.16);
+
+      --shadow-card: 0 1px 2px rgb(24 20 16 / 0.06), 0 10px 26px -5px rgb(24 20 16 / 0.08);
+
+      --r-outer: 26px;
+      --pad: 12px;
+      --r-inner: calc(var(--r-outer) - var(--pad));
+      --r-pill: 999px;
+
+      --font-sans: 'Segoe UI Variable Display', 'SF Pro Display', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --font-serif: 'Georgia', 'Palatino Linotype', 'Book Antiqua', serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      overflow-x: clip;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(760px 420px at 92% 2%, rgb(166 75 42 / 0.06), transparent 65%),
+        radial-gradient(640px 440px at 6% 42%, rgb(93 122 66 / 0.045), transparent 65%);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      text-wrap: balance;
+      letter-spacing: -0.03em;
+      line-height: 1.04;
+    }
+
+    p {
+      margin: 0;
+      text-wrap: pretty;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: min(1240px, calc(100% - 32px));
+      margin-inline: auto;
+    }
+
+    section[id] {
+      scroll-margin-top: 84px;
+    }
+
+    /* Tactile Buttons (All >= 48px Thumb Targets) */
+    button, a.btn-primary, a.btn-ghost, a.chip-btn, .tab, .arch-card, .mood-btn, .header-cta {
+      touch-action: manipulation;
+      transition: scale 150ms ease-out, background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 180ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    button:active, a.btn-primary:active, a.btn-ghost:active, a.chip-btn:active, .tab:active, .arch-card:active, .mood-btn:active, .header-cta:active {
+      scale: 0.97;
+    }
+
+    button:focus-visible, a:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* QA-Safe CSS Entrance Reveals (<= 320ms backwards, never trapped at opacity:0) */
+    @keyframes fadeScaleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes riseIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    [data-anim="masthead"] { animation: fadeScaleIn 240ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+    [data-anim="hero-badge"] { animation: fadeScaleIn 250ms cubic-bezier(0.22, 1, 0.36, 1) 20ms backwards; }
+    [data-anim="hero-title"] { animation: riseIn 290ms cubic-bezier(0.22, 1, 0.36, 1) 40ms backwards; }
+    [data-anim="hero-copy"] { animation: riseIn 270ms cubic-bezier(0.22, 1, 0.36, 1) 65ms backwards; }
+    [data-anim="hero-cta"] { animation: fadeScaleIn 250ms cubic-bezier(0.22, 1, 0.36, 1) 80ms backwards; }
+    [data-anim="arch-gallery"] { animation: fadeScaleIn 310ms cubic-bezier(0.22, 1, 0.36, 1) 55ms backwards; }
+
+    /* Full-width Architectural Hairline Masthead (Zero floating pill capsule) */
+    .masthead {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgb(245 239 230 / 0.92);
+      background: oklch(0.95 0.014 82 / 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .masthead-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 64px;
+      padding-block: 6px;
+    }
+
+    .masthead-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid rgb(166 75 42 / 0.30);
+      background: var(--accent);
+      color: #FAF6F0;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-lockup-txt {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+
+    .brand-meta {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .masthead-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .masthead-nav {
+      display: none;
+      align-items: center;
+      gap: 20px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .masthead-nav a {
+      padding-block: 6px;
+      border-bottom: 1.5px solid transparent;
+      transition: color 150ms ease, border-color 150ms ease;
+    }
+
+    .masthead-nav a:hover {
+      color: var(--ink);
+      border-color: var(--accent);
+    }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 48px;
+      padding: 0 16px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #FAF6F0;
+      font-size: 0.84rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .header-cta:hover {
+      background: var(--accent-dark);
+    }
+
+    /* Hospitality Editorial Poster Hero + 4-Niche Interior Arch Gallery */
+    .hero-gallery-wrap {
+      overflow-x: clip;
+      padding: 12px 0 36px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .hero-editorial-head {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 14px;
+    }
+
+    .hero-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .trust-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .trust-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: var(--r-pill);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-light);
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .trust-badge.is-rating svg {
+      color: var(--accent);
+    }
+
+    .trust-badge.is-botanical {
+      background: var(--botanical-soft);
+      border-color: rgb(93 122 66 / 0.25);
+      color: #3B5227;
+      color: oklch(0.39 0.09 130);
+    }
+
+    .poster-h1 {
+      font-size: clamp(2.35rem, 8.2vw, 4.9rem);
+      font-weight: 900;
+      letter-spacing: -0.045em;
+      line-height: 0.94;
+      color: var(--ink);
+    }
+
+    .poster-h1 .poster-script {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent);
+      letter-spacing: -0.02em;
+      display: inline-block;
+    }
+
+    .poster-sub {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.12rem, 2.8vw, 1.5rem);
+      color: var(--ink-muted);
+      line-height: 1.28;
+    }
+
+    .hero-right-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 14px;
+    }
+
+    .hero-lead {
+      font-size: 0.94rem;
+      color: var(--ink-muted);
+      max-width: 48ch;
+      line-height: 1.56;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-primary, .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: var(--r-pill);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .btn-primary {
+      background: var(--wa);
+      color: #FAF6F0;
+      box-shadow: 0 8px 20px -6px rgb(21 128 61 / 0.40);
+    }
+
+    .btn-primary:hover {
+      background: var(--wa-hover);
+    }
+
+    .btn-ghost {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Side-by-Side Interior Niche Arch Gallery */
+    .arch-gallery-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .arch-row-scroller {
+      margin-inline: -16px;
+      padding-inline: 16px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none;
+    }
+
+    .arch-row-scroller::-webkit-scrollbar {
+      display: none;
+    }
+
+    .arch-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(228px, 1fr));
+      gap: 14px;
+    }
+
+    .arch-card {
+      scroll-snap-align: start;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      min-height: 48px;
+      padding: 12px;
+      border-radius: 180px 180px 22px 22px;
+      background: var(--surface-elevated);
+      border: 1.5px solid var(--border-light);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .arch-card:hover {
+      border-color: rgb(166 75 42 / 0.45);
+      transform: translateY(-2px);
+    }
+
+    .arch-card[aria-selected="true"] {
+      background: #FAF6F0;
+      border: 2px solid var(--accent);
+      box-shadow: 0 14px 32px -10px rgb(166 75 42 / 0.28);
+      transform: translateY(-2px);
+    }
+
+    .arch-niche-recess {
+      width: 100%;
+      aspect-ratio: 4 / 2.55;
+      border-radius: 170px 170px 14px 14px;
+      background:
+        radial-gradient(circle at 50% 24%, rgb(250 246 240 / 0.88), transparent 68%),
+        linear-gradient(180deg, var(--surface) 0%, var(--niche-warm) 100%);
+      border: 1px solid rgb(29 21 16 / 0.08);
+      box-shadow: inset 0 10px 22px rgb(29 21 16 / 0.06);
+      display: grid;
+      place-items: center;
+      padding: 12px 10px 8px;
+      margin-bottom: 10px;
+      transition: background 200ms ease;
+    }
+
+    .arch-niche-recess svg {
+      width: 132px;
+      height: 106px;
+    }
+
+    .arch-card[aria-selected="true"] .arch-niche-recess {
+      background:
+        radial-gradient(circle at 50% 22%, rgb(217 138 84 / 0.24), transparent 70%),
+        linear-gradient(180deg, var(--arch-dark-2) 0%, var(--arch-dark) 100%);
+      border-color: rgb(250 246 240 / 0.14);
+      box-shadow: inset 0 8px 20px rgb(0 0 0 / 0.35);
+    }
+
+    .arch-card-kicker {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .arch-card-name {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .arch-card-price {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--ink-muted);
+      padding: 3px 10px;
+      border-radius: var(--r-pill);
+      background: var(--surface);
+    }
+
+    .arch-card[aria-selected="true"] .arch-card-price {
+      background: var(--accent);
+      color: #FAF6F0;
+    }
+
+    /* Live Tasting Detail Band Underneath the Arch Row */
+    .arch-detail-viewport {
+      overflow: hidden;
+      border-radius: var(--r-outer);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-card);
+    }
+
+    .arch-detail-band {
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: center;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+      will-change: transform, opacity;
+    }
+
+    .arch-detail-main {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .arch-detail-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .arch-detail-title {
+      font-size: clamp(1.2rem, 2.6vw, 1.55rem);
+      font-weight: 900;
+    }
+
+    .arch-detail-price {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--accent);
+      padding: 3px 11px;
+      border-radius: var(--r-pill);
+      background: var(--accent-soft);
+    }
+
+    .arch-detail-desc {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      max-width: 62ch;
+    }
+
+    .arch-notes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .note-chip {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: var(--r-pill);
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      color: var(--ink-muted);
+    }
+
+    .note-chip.is-botanical {
+      background: var(--botanical-soft);
+      border-color: rgb(93 122 66 / 0.28);
+      color: #3B5227;
+      color: oklch(0.39 0.09 130);
+    }
+
+    .arch-detail-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: var(--r-pill);
+      background: var(--accent);
+      color: #FAF6F0;
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .arch-detail-cta:hover {
+      background: var(--accent-dark);
+    }
+
+    /* Proof Ribbon */
+    .proof-ribbon {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border-light);
+      padding-block: 16px;
+    }
+
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px 18px;
+    }
+
+    .proof-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .proof-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-light);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .proof-val {
+      font-size: 0.92rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .proof-lbl {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      line-height: 1.3;
+    }
+
+    /* Sections */
+    .section-block {
+      padding: 52px 0;
+    }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 4.4vw, 2.75rem);
+      font-weight: 900;
+    }
+
+    .section-sub {
+      max-width: 60ch;
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+    }
+
+    /* Pairing Helper */
+    .pairing-bar {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-light);
+      border-radius: var(--r-outer);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .pairing-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .pairing-title {
+      font-size: 0.95rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .mood-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .mood-btn {
+      min-height: 48px;
+      padding: 0 16px;
+      border-radius: var(--r-pill);
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .mood-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--surface-elevated);
+      border-color: var(--ink);
+    }
+
+    .pairing-result {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--r-inner);
+      background: var(--accent-soft);
+      border: 1px solid rgb(166 75 42 / 0.20);
+    }
+
+    .pairing-result-text {
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .pairing-result-text strong {
+      color: var(--accent);
+    }
+
+    .chip-btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      padding: 0 16px;
+      border-radius: var(--r-pill);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-strong);
+      font-size: 0.82rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Faded Scrollable Menu Tabs */
+    .tabs-scroll-wrap {
+      margin-inline: -16px;
+      margin-bottom: 14px;
+    }
+
+    .tabs-strip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      padding: 4px 24px 8px;
+      scrollbar-width: none;
+      -webkit-mask-image: linear-gradient(90deg, transparent, black 8% 92%, transparent);
+      mask-image: linear-gradient(90deg, transparent, black 8% 92%, transparent);
+    }
+
+    .tabs-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab {
+      scroll-snap-align: start;
+      flex-shrink: 0;
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--border-light);
+      background: var(--surface-elevated);
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .tab[aria-selected="true"] {
+      background: var(--accent);
+      color: #FAF6F0;
+      border-color: var(--accent);
+    }
+
+    .menu-table-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 4px;
+      border-top: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border-light);
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0 36px;
+    }
+
+    .menu-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 4px;
+      border-bottom: 1px solid var(--border-light);
+      transition: background-color 150ms ease;
+    }
+
+    .menu-row:hover {
+      background: rgb(236 227 213 / 0.45);
+    }
+
+    .menu-row.is-hidden {
+      display: none;
+    }
+
+    .menu-row.is-highlighted {
+      background: rgb(166 75 42 / 0.08);
+      box-shadow: inset 3px 0 0 var(--accent);
+      padding-left: 12px;
+    }
+
+    .menu-row-main {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .menu-row-title-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .menu-item-name {
+      font-size: 1.03rem;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+
+    .menu-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: var(--r-pill);
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      color: var(--ink-muted);
+    }
+
+    .menu-tag.is-signature {
+      background: var(--accent-soft);
+      border-color: rgb(166 75 42 / 0.25);
+      color: var(--accent);
+    }
+
+    .menu-tag.is-botanical {
+      background: var(--botanical-soft);
+      border-color: rgb(93 122 66 / 0.28);
+      color: #3B5227;
+      color: oklch(0.39 0.09 130);
+    }
+
+    .menu-item-desc {
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      max-width: 48ch;
+    }
+
+    .menu-item-price {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+      padding-top: 2px;
+    }
+
+    /* Atmosfer & Kemerli Mekan */
+    .atmosphere-section {
+      background: var(--surface);
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .atmosphere-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .feature-arch-panel {
+      border-radius: var(--r-outer);
+      padding: 26px 22px;
+      background: linear-gradient(155deg, #2B1B14 0%, #1C120D 100%);
+      background: linear-gradient(155deg in oklch, var(--arch-dark-2) 0%, var(--arch-dark) 100%);
+      color: #FAF6F0;
+      border: 1px solid var(--border-dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .feature-arch-motif {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .niche-arch {
+      height: 86px;
+      border-radius: 99px 99px 10px 10px;
+      border: 1px solid rgb(250 246 240 / 0.22);
+      background: radial-gradient(circle at 50% 24%, rgb(217 138 84 / 0.26), rgb(250 246 240 / 0.04) 72%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 8px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgb(250 246 240 / 0.80);
+    }
+
+    .atmosphere-stack {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .editorial-card {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-light);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .editorial-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .editorial-card h3 {
+      font-size: 1.04rem;
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .editorial-card p {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+    }
+
+    /* Proof Showcase */
+    .proof-showcase {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .score-monolith {
+      border-radius: var(--r-outer);
+      padding: 24px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .big-score {
+      font-size: clamp(2.8rem, 7vw, 3.8rem);
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--accent);
+    }
+
+    .fact-highlights {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .fact-pill-card {
+      padding: 18px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .fact-pill-card strong {
+      font-size: 0.95rem;
+    }
+
+    .fact-pill-card span {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    /* Location & FAQ */
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .address-card {
+      border-radius: var(--r-outer);
+      padding: var(--pad);
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+    }
+
+    .address-card-inner {
+      border-radius: var(--r-inner);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-light);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .address-box {
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      font-size: 0.94rem;
+      font-weight: 700;
+      line-height: 1.45;
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: var(--r-pill);
+      border: 1px solid var(--border-strong);
+      background: var(--surface-elevated);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .copy-btn[data-copied="true"] {
+      background: var(--botanical-soft);
+      border-color: rgb(93 122 66 / 0.40);
+      color: #344A21;
+    }
+
+    .icon-swap {
+      position: relative;
+      width: 18px;
+      height: 18px;
+      display: inline-grid;
+      place-items: center;
+    }
+
+    .icon-swap svg {
+      position: absolute;
+      inset: 0;
+      transition: opacity 200ms ease, transform 200ms ease, filter 200ms ease;
+    }
+
+    .icon-swap .icon-active {
+      opacity: 0;
+      transform: scale(0.85);
+      filter: blur(4px);
+    }
+
+    [data-copied="true"] .icon-swap .icon-default {
+      opacity: 0;
+      transform: scale(0.85);
+      filter: blur(4px);
+    }
+
+    [data-copied="true"] .icon-swap .icon-active {
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0);
+    }
+
+    .contact-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .faq-item {
+      border-radius: 20px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-light);
+      overflow: hidden;
+    }
+
+    .faq-item summary {
+      list-style: none;
+      min-height: 54px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.94rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-chevron {
+      flex-shrink: 0;
+      color: var(--accent);
+      transition: transform 220ms ease;
+    }
+
+    .faq-item[open] .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    .faq-item::details-content {
+      block-size: 0;
+      opacity: 0;
+      overflow: hidden;
+      content-visibility: allow-discrete;
+      transition: block-size 260ms ease, opacity 220ms ease, content-visibility 260ms allow-discrete;
+    }
+
+    .faq-item[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+
+    .faq-body {
+      padding: 12px 18px 16px;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      border-top: 1px solid var(--border-light);
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border-light);
+      padding: 26px 0 92px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Sticky Mobile Thumb-Zone Bar */
+    .mobile-sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 8px;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      background: rgb(245 239 230 / 0.95);
+      background: oklch(0.95 0.014 82 / 0.95);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border-light);
+    }
+
+    .sticky-wa, .sticky-map {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      border-radius: var(--r-pill);
+      font-size: 0.88rem;
+      font-weight: 700;
+      padding: 0 12px;
+    }
+
+    .sticky-wa {
+      background: var(--wa);
+      color: #FAF6F0;
+    }
+
+    .sticky-map {
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+    }
+
+    /* Desktop Breakpoints */
+    @media (min-width: 768px) {
+      .masthead-nav {
+        display: flex;
+      }
+
+      .hero-gallery-wrap {
+        padding: 26px 0 46px;
+      }
+
+      .hero-editorial-head {
+        grid-template-columns: 1.2fr 0.8fr;
+        align-items: end;
+        gap: 32px;
+        padding-bottom: 24px;
+        margin-bottom: 24px;
+      }
+
+      .arch-row-scroller {
+        margin-inline: 0;
+        padding-inline: 0;
+        overflow-x: visible;
+      }
+
+      .arch-row {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+
+      .arch-niche-recess {
+        aspect-ratio: 4 / 3.15;
+        padding: 16px 12px 10px;
+        margin-bottom: 12px;
+      }
+
+      .arch-niche-recess svg {
+        width: 152px;
+        height: 124px;
+      }
+
+      .arch-detail-band {
+        grid-template-columns: 1fr auto;
+        padding: 20px 24px;
+      }
+
+      .proof-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .tabs-scroll-wrap {
+        margin-inline: 0;
+      }
+
+      .tabs-strip {
+        padding-inline: 0;
+        -webkit-mask-image: none;
+        mask-image: none;
+        flex-wrap: wrap;
+      }
+
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .atmosphere-layout {
+        grid-template-columns: 1.02fr 1fr;
+      }
+
+      .proof-showcase {
+        grid-template-columns: 0.85fr 1.15fr;
+      }
+
+      .fact-highlights {
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .location-grid {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+      }
+
+      .mobile-sticky-bar {
+        display: none;
+      }
+
+      .site-footer {
+        padding-bottom: 34px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead" data-anim="masthead">
+    <div class="container masthead-inner">
+      <a href="#top" class="masthead-left" aria-label="Calanthe Coffee &amp; Food ana sayfa">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 21c0-6.5 4.2-10.5 7-13.5-3.4.3-6 2.1-7 5-1-2.9-3.6-4.7-7-5 2.8 3 7 7 7 13.5Z"/>
+            <path d="M12 7.5c1.5-2 1.8-4 0-5.5-1.8 1.5-1.5 3.5 0 5.5Z"/>
+          </svg>
+        </span>
+        <span class="brand-lockup-txt">
+          <span class="brand-title">Calanthe Coffee &amp; Food</span>
+          <span class="brand-meta tabular">Batıkent • 09:00–00:00</span>
+        </span>
+      </a>
+
+      <div class="masthead-right">
+        <nav class="masthead-nav" aria-label="Bölümler">
+          <a href="#imza-galeri">Kemerli Seçki</a>
+          <a href="#menu">Menü</a>
+          <a href="#atmosfer">Atmosfer</a>
+          <a href="#konum">Konum</a>
+        </nav>
+        <a class="header-cta" href="https://wa.me/905436518707?text=Merhaba%20Calanthe%20Coffee%20%26%20Food%2C%20masa%20ve%20sipari%C5%9F%20bilgisi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">
+          <span>WhatsApp</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero-gallery-wrap" aria-label="Calanthe Coffee &amp; Food Kemerli Niş Galerisi">
+      <div class="container">
+        <div class="hero-editorial-head">
+          <div class="hero-title-group">
+            <div class="trust-line" data-anim="hero-badge">
+              <span class="trust-badge is-rating tabular">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="m12 2.5 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.3l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9L12 2.5Z"/>
+                </svg>
+                Batıkent, Tepebaşı • 4.7★ (101 Yorum)
+              </span>
+              <span class="trust-badge is-botanical">Gece 00:00’a Kadar Açık</span>
+            </div>
+
+            <h1 class="poster-h1" data-anim="hero-title">
+              CALANTHE <span class="poster-script">Coffee &amp; Food</span>
+            </h1>
+            <div class="poster-sub">Batıkent’in Kemerli Nişlerinde Sıcak Kahve &amp; Tatlı Galerisi</div>
+          </div>
+
+          <div class="hero-right-col">
+            <p class="hero-lead" data-anim="hero-copy">
+              Dülger Sokak’taki bakır çerçeveli cephemizden içeri adım atın; kemerli duvar nişleri arasında Antep Fıstıklı Tiramisu, Plato Feliz, fincan üstü kurabiye ve gece yarısına kadar taze demlenen kahveler sizi bekliyor.
+            </p>
+            <div class="hero-actions" data-anim="hero-cta">
+              <a class="btn-primary" href="https://wa.me/905436518707?text=Merhaba%20Calanthe%20Coffee%20%26%20Food%2C%20sipari%C5%9F%20veya%20masa%20bilgisi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/>
+                </svg>
+                <span>WhatsApp Sipariş &amp; Masa</span>
+              </a>
+              <a class="btn-ghost" href="#menu">
+                <span>Menüye İn ↓</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div id="imza-galeri" class="arch-gallery-shell" data-anim="arch-gallery">
+          <div class="arch-row-scroller">
+            <div class="arch-row" role="tablist" aria-label="Calanthe kemerli niş imza seçkisi">
+              <button type="button" class="arch-card" role="tab" aria-selected="true" data-arch-idx="0" data-anim="arch-card">
+                <div class="arch-niche-recess" aria-hidden="true">
+                  <svg width="152" height="124" viewBox="0 0 120 98" fill="none">
+                    <path d="M18 76c14-24 22-40 42-56" stroke="#D98A54" stroke-width="1.2" opacity="0.35" stroke-linecap="round"/>
+                    <path d="M98 76c-14-24-22-40-42-56" stroke="#D98A54" stroke-width="1.2" opacity="0.35" stroke-linecap="round"/>
+                    <ellipse cx="60" cy="81" rx="44" ry="9" fill="#A64B2A" opacity="0.28"/>
+                    <rect x="26" y="37" width="68" height="40" rx="8" fill="#FAF6F0" stroke="#A64B2A" stroke-width="2.2"/>
+                    <path d="M26 49h68" stroke="#5C4A3D" stroke-width="5"/>
+                    <path d="M26 62h68" stroke="#5D7A42" stroke-width="5.5"/>
+                    <path d="M26 70h68" stroke="#A64B2A" stroke-width="2" opacity="0.5"/>
+                    <path d="M30 37c4-9 14-14 30-14s26 5 30 14" fill="#5D7A42" opacity="0.92"/>
+                    <circle cx="46" cy="27" r="3.2" fill="#FAF6F0"/>
+                    <circle cx="60" cy="24" r="4" fill="#A64B2A"/>
+                    <circle cx="73" cy="28" r="3" fill="#FAF6F0"/>
+                    <path d="M58 14c0-4 3-7 7-7-1 4-3 7-7 7Z" fill="#8FB867"/>
+                  </svg>
+                </div>
+                <span class="arch-card-kicker">Niş I · İmza Tatlı</span>
+                <span class="arch-card-name">Antep Fıstıklı Tiramisu</span>
+                <span class="arch-card-price tabular">225 TL</span>
+              </button>
+
+              <button type="button" class="arch-card" role="tab" aria-selected="false" data-arch-idx="1" data-anim="arch-card">
+                <div class="arch-niche-recess" aria-hidden="true">
+                  <svg width="152" height="124" viewBox="0 0 120 98" fill="none">
+                    <ellipse cx="56" cy="81" rx="40" ry="9" fill="#5D7A42" opacity="0.22"/>
+                    <path d="M30 36h44v26a18 18 0 0 1-18 18h-8a18 18 0 0 1-18-18V36Z" fill="#5D7A42" stroke="#1D1510" stroke-width="2"/>
+                    <path d="M74 42h9a8 8 0 0 1 0 16h-9" stroke="#1D1510" stroke-width="2.2" stroke-linecap="round"/>
+                    <path d="M40 50c4-4 10-4 14 0s10 4 14 0" stroke="#FAF6F0" stroke-width="1.6" opacity="0.65" stroke-linecap="round"/>
+                    <rect x="38" y="45" width="12" height="12" rx="3" fill="#FAF6F0" opacity="0.78" transform="rotate(-10 44 51)"/>
+                    <rect x="52" y="49" width="11" height="11" rx="3" fill="#FAF6F0" opacity="0.62" transform="rotate(12 57 54)"/>
+                    <ellipse cx="52" cy="29" rx="25" ry="8" fill="#D98A54" stroke="#A64B2A" stroke-width="2"/>
+                    <circle cx="42" cy="28" r="2.2" fill="#1D1510"/>
+                    <circle cx="54" cy="30" r="2.4" fill="#1D1510"/>
+                    <circle cx="64" cy="27" r="2" fill="#1D1510"/>
+                    <path d="M44 17c-2-4 1-7 3-9M56 15c-2-4 1-7 3-9" stroke="#A64B2A" stroke-width="1.5" stroke-linecap="round" opacity="0.55"/>
+                  </svg>
+                </div>
+                <span class="arch-card-kicker">Niş II · Botanik Ritüel</span>
+                <span class="arch-card-name">Matcha + Kurabiye</span>
+                <span class="arch-card-price tabular">285 TL</span>
+              </button>
+
+              <button type="button" class="arch-card" role="tab" aria-selected="false" data-arch-idx="2" data-anim="arch-card">
+                <div class="arch-niche-recess" aria-hidden="true">
+                  <svg width="152" height="124" viewBox="0 0 120 98" fill="none">
+                    <ellipse cx="60" cy="76" rx="45" ry="12" fill="#FAF6F0" stroke="#A64B2A" stroke-width="2.2"/>
+                    <ellipse cx="60" cy="74" rx="34" ry="8" fill="#ECE3D5"/>
+                    <path d="M36 69c5-20 13-32 24-32s19 12 24 32" fill="#5C4A3D"/>
+                    <path d="M42 48c6 7 12 4 18 11 6-7 12-4 18-11" stroke="#D98A54" stroke-width="3.5" stroke-linecap="round"/>
+                    <circle cx="46" cy="64" r="5.5" fill="#A64B2A"/>
+                    <circle cx="74" cy="65" r="5" fill="#5D7A42"/>
+                    <circle cx="60" cy="32" r="4.5" fill="#A64B2A"/>
+                    <path d="M60 27c2-6 7-9 12-9-2 6-6 9-12 9Z" fill="#5D7A42"/>
+                  </svg>
+                </div>
+                <span class="arch-card-kicker">Niş III · Şef Tabağı</span>
+                <span class="arch-card-name">Plato Feliz</span>
+                <span class="arch-card-price tabular">245 TL</span>
+              </button>
+
+              <button type="button" class="arch-card" role="tab" aria-selected="false" data-arch-idx="3" data-anim="arch-card">
+                <div class="arch-niche-recess" aria-hidden="true">
+                  <svg width="152" height="124" viewBox="0 0 120 98" fill="none">
+                    <ellipse cx="60" cy="82" rx="36" ry="7.5" fill="#A64B2A" opacity="0.22"/>
+                    <path d="M38 30h44l-5.5 48H43.5L38 30Z" fill="#FAF6F0" stroke="#1D1510" stroke-width="2"/>
+                    <path d="M40 44h40l-3.6 32H43.6L40 44Z" fill="#A64B2A" opacity="0.86"/>
+                    <rect x="46" y="38" width="11" height="11" rx="2.5" fill="#FAF6F0" opacity="0.72" transform="rotate(-12 51 43)"/>
+                    <circle cx="65" cy="52" r="8" fill="#D98A54"/>
+                    <path d="M82 22c-8 2-14 8-16 16 8-2 14-8 16-16Z" fill="#5D7A42"/>
+                    <path d="M52 16v34" stroke="#1D1510" stroke-width="2.2" stroke-linecap="round"/>
+                  </svg>
+                </div>
+                <span class="arch-card-kicker">Niş IV · Gece Serinliği</span>
+                <span class="arch-card-name">Cold Brew &amp; Mocktail</span>
+                <span class="arch-card-price tabular">175 TL</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="arch-detail-viewport">
+            <div class="arch-detail-band" id="archPanel" data-anim="arch-panel" role="tabpanel" aria-live="polite">
+              <div class="arch-detail-main">
+                <div class="arch-detail-top">
+                  <h2 class="arch-detail-title" id="archDishTitle">Antep Fıstıklı Tiramisu</h2>
+                  <span class="arch-detail-price tabular" id="archDishPrice">225 TL</span>
+                </div>
+                <p class="arch-detail-desc" id="archDishDesc">
+                  Espresso ile dengelenmiş kadifemsi mascarpone kreması ve yoğun Antep fıstığı katmanlarıyla kemerli akşamların en çok tercih edilen tatlısı.
+                </p>
+                <div class="arch-notes" id="archDishNotes">
+                  <span class="note-chip">Espresso Dengeli</span>
+                  <span class="note-chip is-botanical">Gerçek Antep Fıstığı</span>
+                  <span class="note-chip">00:00’a Kadar Taze</span>
+                </div>
+              </div>
+              <a class="arch-detail-cta" id="archDishCta" href="https://wa.me/905436518707?text=Merhaba%20Calanthe%2C%20Antep%20F%C4%B1st%C4%B1kl%C4%B1%20Tiramisu%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">
+                <span>Bu Seçkiyi WhatsApp’tan Sor</span>
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"/>
+                  <path d="m12 5 7 7-7 7"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="proof-ribbon" aria-label="Hızlı işletme bilgileri" data-anim="proof-ribbon">
+      <div class="container proof-grid">
+        <div class="proof-item">
+          <div class="proof-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+            </svg>
+          </div>
+          <div>
+            <div class="proof-val tabular">4.7★ (101 Yorum)</div>
+            <div class="proof-lbl">101+ Mutlu Misafir değerlendirmesi</div>
+          </div>
+        </div>
+
+        <div class="proof-item">
+          <div class="proof-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9"/>
+              <polyline points="12 7 12 12 15.5 14"/>
+            </svg>
+          </div>
+          <div>
+            <div class="proof-val tabular">09:00 – 00:00</div>
+            <div class="proof-lbl">Pazartesi – Pazar gece yarısına kadar</div>
+          </div>
+        </div>
+
+        <div class="proof-item">
+          <div class="proof-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/>
+              <line x1="3" y1="6" x2="21" y2="6"/>
+              <path d="M16 10a4 4 0 0 1-8 0"/>
+            </svg>
+          </div>
+          <div>
+            <div class="proof-val">Trendyol Yemek</div>
+            <div class="proof-lbl">Batıkent’e hızlı paket siparişi</div>
+          </div>
+        </div>
+
+        <div class="proof-item">
+          <div class="proof-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="5" width="20" height="14" rx="2"/>
+              <line x1="2" y1="10" x2="22" y2="10"/>
+            </svg>
+          </div>
+          <div>
+            <div class="proof-val">Yemek Kartı Geçerli</div>
+            <div class="proof-lbl">Mekan içi harcamalarda kolay ödeme</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu" class="section-block" data-anim="menu-section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">QR MENÜ &amp; TADIM REHBERİ</span>
+          <h2 class="section-title">Sabah French Toast’tan Gece Yarısı Tiramisu’ya</h2>
+          <p class="section-sub">
+            Fincan üstü sıcak kurabiye ritüelimizden özel mocktail seçeneklerine kadar Calanthe mutfak ve kahve barı seçkisi.
+          </p>
+        </div>
+
+        <div class="pairing-bar" data-anim="pairing-bar">
+          <div class="pairing-top">
+            <div class="pairing-title">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 21c0-6.5 4.2-10.5 7-13.5-3.4.3-6 2.1-7 5-1-2.9-3.6-4.7-7-5 2.8 3 7 7 7 13.5Z"/>
+              </svg>
+              <span>Tatlı &amp; Kahve Eşleştirici: Bugün modunuz hangisi?</span>
+            </div>
+            <div class="mood-list" role="group" aria-label="Moda göre eşleşme seçin">
+              <button type="button" class="mood-btn" aria-pressed="true" data-mood="tatli">Tatlı Kaçamağı</button>
+              <button type="button" class="mood-btn" aria-pressed="false" data-mood="matcha">Matcha Molası</button>
+              <button type="button" class="mood-btn" aria-pressed="false" data-mood="gece">Gece Serinliği</button>
+              <button type="button" class="mood-btn" aria-pressed="false" data-mood="sabah">Sabah Kahvaltısı</button>
+            </div>
+          </div>
+          <div class="pairing-result" id="pairingResult" aria-live="polite">
+            <span class="pairing-result-text">
+              Önerilen Eşleşme: <strong>Antep Fıstıklı Tiramisu + Özel Kavrum Cortado</strong> — akşamüstü ve gece sohbetlerinin favorisi.
+            </span>
+            <a class="chip-btn" href="https://wa.me/905436518707?text=Merhaba%20Calanthe%2C%20Antep%20F%C4%B1st%C4%B1kl%C4%B1%20Tiramisu%20ve%20Cortado%20e%C5%9Fle%C5%9Fmesini%20sormak%20istiyorum." target="_blank" rel="noopener noreferrer" id="pairingWaLink">
+              WhatsApp’tan Ayırt →
+            </a>
+          </div>
+        </div>
+
+        <div class="tabs-scroll-wrap">
+          <div class="tabs-strip" role="tablist" aria-label="Menü kategorileri" data-anim="menu-tabs">
+            <button type="button" class="tab" role="tab" aria-selected="true" data-cat="all">Tümü</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-cat="tatli">Tatlı &amp; Kruvasan</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-cat="kahve">Kahve &amp; Matcha</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-cat="mocktail">Mocktail &amp; Soğuk</button>
+            <button type="button" class="tab" role="tab" aria-selected="false" data-cat="toast">French Toast &amp; Salata</button>
+          </div>
+        </div>
+
+        <div class="menu-table-bar">
+          <span>Güncel Masa Menüsü (TL)</span>
+          <span class="tabular">09:00 – 00:00 Servis</span>
+        </div>
+
+        <div class="menu-grid" id="menuGrid" data-anim="menu-grid">
+          <article class="menu-row" data-anim="menu-row" data-cat="tatli" data-pair="tatli">
+            <div class="menu-row-main">
+              <div class="menu-row-title-line">
+                <h3 class="menu-item-name">Antep Fıstıklı Tiramisu</h3>
+                <span class="menu-tag is-signature">İmza Tatlı</span>
+              </div>
+              <p class="menu-item-desc">Taze demlenmiş espresso dokunuşlu kek katmanları, hafif mascarpone kreması ve yoğun Antep fıstığı.</p>
+            </div>
+            <div class="menu-item-price tabular">225 TL</div>
+          </article>
+
+          <article class="menu-row" data-anim="menu-row" data-cat="tatli" data-pair="tatli">
+            <div class="menu-row-main">
+              <div class="menu-row-title-line">
+                <h3 class="menu-item-name">Plato Feliz</h3>
+                <span class="menu-tag is-signature">Şef Seçimi</span>
+              </div>
+              <p class="menu-item-desc">Akışkan çikolata, taze meyve ve çıtır dokuların buluştuğu Calanthe’nin paylaşmalık tatlı tabağı.</p>
+            </div>
+            <div class="menu-item-price tabular">245 TL</div>
+          </article>
+
+          <article class="menu-row" data-anim="menu-row" data-cat="tatli" data-pair="matcha">
+            <div class="menu-row-main">
+              <div class="menu-row-title-line">
+                <h3 class="menu-item-name">Fincan Üstü Chunky Kurabiye</h3>
+                <span class="menu-tag">Sıcak Servis</span>
+              </div>
+              <p class="menu-item-desc">Sıcak kahve fincanının buharıyla dışı kıtır içi yumuşayan bol çikolata parçalı el yapımı cookie.</p>
+            </div>
+            <div class="menu-item-price tabular">145 TL</div>
+          </article>
+
+          <article class="menu-row" data-anim="menu-row" data-cat="tatli" data-pair="sabah">
+            <div class="menu-row-main">
+              <div class="menu-row-title-line">
+                <h3 class="menu-item-name">Tereyağlı &amp; Dolgulu Kruvasan</h3>
+                <span class="menu-tag">Günlük Fırın</span>
+              </div>
+              <p class="menu-item-desc">Kat kat çıtır kabuklu, sade tereyağlı ya da fıstık ve çikolata kremalı taze kruvasan çeşitleri.</p>
+            </div>
+            <div class="menu-item-price tabular">185 TL</div>
+          </article>
+
+          <article class="menu-row" data-anim="menu-row" data-cat="kahve" data-pair="matcha">
+            <div class="menu-row-main">
+              <div class="menu-row-title-line">
+                <h3 class="menu-item-name">Matcha Latte (Sıcak / Buzlu)</h3>
+                <span class="menu-tag is-botanical">Botanik Seçki</span>
+              </div>
+              <p class="menu-item-desc">İpeksi süt köpüğüyle dengelenmiş seremoni sınıfı yeşil çay; orkide çizgili bardaklarda sıcak veya buzlu.</p>
+            </div>
+            <div class="menu-item-price tabular">175 TL</div>
+          </article>
+
+          <article class="menu-row" data-anim="menu-row" data-cat="kahve" data-pair="matcha">
+            <div class="menu-row-main">
+              <div class="menu-row-title-line">
+                <h3 class="menu-item-name">Matcha Latte + Cookie Eşleşmesi</h3>
+                <span class="menu-tag is-botanical">İkili Ritüel</span>
+              </div>
+              <p class="menu-item-desc">Fincan üstü chunky kurabiye ve sıcak Matcha Latte ikilisiyle gün ortası imza molası.</p>
+            </div>
+            <div class="menu-item-price tabular">285 TL</div>
+          </article>
+
+          <article class="menu-row" data-anim="menu-row" data-cat="kahve" data-pair="gece">
+            <div class="menu-row-main">
+              <div class="menu-row-title-line">
+                <h3 class="menu-item-name">Affogato</h3>
+                <span class="menu-tag is-signature">Gece Favorisi</span>
+              </div>
+              <p class="menu-item-desc">Soğuk vanilyalı dondurma topunun üzerine servis anında dökülen sıcak çift shot espresso.</p>
+            </div>
+            <div class="menu-item-price tabular">185 TL</div>
+          </article>
+
+          <article class="menu-row" data-anim="menu-row" data-cat="kahve" data-pair="tatli">
+            <div class="menu-row-main">
+              <div class="menu-row-title-line">
+                <h3 class="menu-item-name">Özel Kavrum Cortado &amp; Flat White</h3>
+                <span class="menu-tag">Espresso Bar</span>
+              </div>
+              <p class="menu-item-desc">Tatlılarla mükemmel denge kuran yoğun gövdeli, kadifemsi mikroköpüklü espresso klasiklerimiz.</p>
+            </div>
+            <div class="menu-item-price tabular">145 TL</div>
+          </article>
+
+          <article class="menu-row" data-anim="menu-row" data-cat="mocktail" data-pair="gece">
+            <div class="menu-row-main">
+              <div class="menu-row-title-line">
+                <h3 class="menu-item-name">Cold Brew</h3>
+                <span class="menu-tag">16 Saat Demleme</span>
+              </div>
+              <p class="menu-item-desc">Düşük asiditeli, kakao ve karamel notalı, buz üzerinde berrak ve ferah soğuk demleme kahve.</p>
+            </div>
+            <div class="menu-item-price tabular">155 TL</div>
+          </article>
+
+          <article class="menu-row" data-anim="menu-row" data-cat="mocktail" data-pair="gece">
+            <div class="menu-row-main">
+              <div class="menu-row-title-line">
+                <h3 class="menu-item-name">Özel Mocktail Çeşitleri</h3>
+                <span class="menu-tag is-botanical">Alkolsüz İmza</span>
+              </div>
+              <p class="menu-item-desc">Narenciye, orman meyveleri ve taze aromatik otlarla gece 00:00’a kadar hazırlanan imza soğuk kokteyller.</p>
+            </div>
+            <div class="menu-item-price tabular">175 TL</div>
+          </article>
+
+          <article class="menu-row" data-anim="menu-row" data-cat="toast" data-pair="sabah">
+            <div class="menu-row-main">
+              <div class="menu-row-title-line">
+                <h3 class="menu-item-name">Karamelize French Toast</h3>
+                <span class="menu-tag is-signature">Güne Başlangıç</span>
+              </div>
+              <p class="menu-item-desc">Kalın dilim brioche ekmeği, hafif karamelize dış yüzey, taze meyve ve krema eşliğinde.</p>
+            </div>
+            <div class="menu-item-price tabular">235 TL</div>
+          </article>
+
+          <article class="menu-row" data-anim="menu-row" data-cat="toast" data-pair="sabah">
+            <div class="menu-row-main">
+              <div class="menu-row-title-line">
+                <h3 class="menu-item-name">Gurme Tost, Sandviç &amp; Salata Bar</h3>
+                <span class="menu-tag">Taze Mutfak</span>
+              </div>
+              <p class="menu-item-desc">Gün boyu sıcak basılan tostlar, artizan sandviçler ve mevsim yeşillikli doyurucu salata kaseleri.</p>
+            </div>
+            <div class="menu-item-price tabular">195 – 245 TL</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="atmosfer" class="section-block atmosphere-section" data-anim="atmosphere-grid">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">MEKÂN &amp; RİTÜEL</span>
+          <h2 class="section-title">Bakır Çerçeveden Kemerli Nişlere</h2>
+          <p class="section-sub">
+            Adını orkideden alan Calanthe, mimari sıcaklığını her ayrıntıda hissettirir.
+          </p>
+        </div>
+
+        <div class="atmosphere-layout">
+          <article class="feature-arch-panel" data-anim="atmosphere-card">
+            <div>
+              <span class="eyebrow" style="color: #D98A54;">DÜLGER SK. 10E/B · BATIKENT</span>
+              <h3 style="font-size: clamp(1.45rem, 3vw, 2rem); margin-top: 8px; margin-bottom: 12px; color: #FAF6F0;">
+                Kemerli Duvar Nişleri ve Işıklı Bakır Cephe
+              </h3>
+              <p style="font-size: 0.94rem; color: rgb(250 246 240 / 0.84); line-height: 1.62;">
+                Dışarıda bakır-terakota çelik cephe üzerinde parlayan beyaz el yazısı Calanthe tabelası, içeride ise sıcak akşam aydınlatmasıyla buluşan krem kemerli duvar nişleri sizi karşılar. İster tek başınıza çalışın, ister gece yarısına kadar sohbete kalın.
+              </p>
+            </div>
+            <div class="feature-arch-motif" aria-hidden="true">
+              <div class="niche-arch">Kemer I</div>
+              <div class="niche-arch">Calanthe</div>
+              <div class="niche-arch">09 – 00</div>
+            </div>
+          </article>
+
+          <div class="atmosphere-stack">
+            <article class="editorial-card" data-anim="atmosphere-card">
+              <div class="editorial-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17 8h1a4 4 0 1 1 0 8h-1"/>
+                  <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/>
+                  <ellipse cx="10" cy="5" rx="5.5" ry="2.2"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Fincan Üstü Kurabiye &amp; Orkide Kupalar</h3>
+                <p>Sıcak kahvenin üstünde dinlenen chunky kurabiyeler ve botanik orkide çizgili takeaway bardaklarımızla her yudum özenli.</p>
+              </div>
+            </article>
+
+            <article class="editorial-card" data-anim="atmosphere-card">
+              <div class="editorial-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Sabah Kahvaltısından Gece 00:00’a</h3>
+                <p>French Toast, tost ve salata bar ile başlayan gün; akşam saatlerinde Affogato, Cold Brew, Mocktail ve Tiramisu ile devam eder.</p>
+              </div>
+            </article>
+
+            <article class="editorial-card" data-anim="atmosphere-card">
+              <div class="editorial-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M20 7h-9"/>
+                  <path d="M14 17H5"/>
+                  <circle cx="17" cy="17" r="3"/>
+                  <circle cx="7" cy="7" r="3"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Trendyol Yemek &amp; Yemek Kartı Kolaylığı</h3>
+                <p>Batıkent’te masanızda yemek kartıyla ödeme yapabilir veya eve/ofise Trendyol Yemek üzerinden hızlıca sipariş verebilirsiniz.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block" aria-label="Misafir güveni ve öne çıkan detaylar" data-anim="social-proof">
+      <div class="container proof-showcase">
+        <div class="score-monolith">
+          <span class="eyebrow">MİSAFİR PUANI</span>
+          <div class="big-score tabular">4.7★</div>
+          <p style="font-size: 0.94rem; color: var(--ink-muted);">
+            Google Haritalar üzerinde <strong class="tabular" style="color: var(--ink);">101 değerlendirme</strong> ile Batıkent’in sevilen kahve ve tatlı buluşma noktası.
+          </p>
+          <div class="contact-actions">
+            <a class="btn-ghost" href="https://www.google.com/maps?cid=13078991976832915300" target="_blank" rel="noopener noreferrer">
+              Google Yorumları Gör
+            </a>
+            <a class="btn-ghost" href="https://www.instagram.com/calanthecafe/" target="_blank" rel="noopener noreferrer">
+              @calanthecafe
+            </a>
+          </div>
+        </div>
+
+        <div class="fact-highlights">
+          <div class="fact-pill-card">
+            <strong>Kemerli Ferah Atmosfer</strong>
+            <span>Krem kemerli duvar nişleri ve sıcak akşam aydınlatmasıyla yormayan iç mekan tasarımı.</span>
+          </div>
+          <div class="fact-pill-card">
+            <strong>İmza Sunumlar</strong>
+            <span>Antep Fıstıklı Tiramisu, Plato Feliz, Matcha Latte ve fincan üstü kurabiye eşleşmeleri.</span>
+          </div>
+          <div class="fact-pill-card">
+            <strong>Geç Saate Kadar Açık</strong>
+            <span>Her gün 09:00 – 00:00 arası Eskişehir Batıkent’te kesintisiz kahve, mutfak ve tatlı servisi.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="konum" class="section-block" style="padding-top: 12px;" data-anim="location-faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">KONUM &amp; SIKÇA SORULANLAR</span>
+          <h2 class="section-title">Batıkent’te Buluşalım</h2>
+        </div>
+
+        <div class="location-grid">
+          <div class="address-card">
+            <div class="address-card-inner">
+              <div>
+                <h3 style="font-size: 1.2rem; font-weight: 800; margin-bottom: 6px;">Calanthe Coffee &amp; Food</h3>
+                <p class="tabular" style="font-size: 0.86rem; color: var(--ink-muted);">Pazartesi – Pazar: 09:00 – 00:00 · +90 543 651 87 07</p>
+              </div>
+
+              <div class="address-box" id="fullAddress">
+                Batıkent, Dülger Sk. 10E/B, 26180 Tepebaşı/Eskişehir, Türkiye
+              </div>
+
+              <div class="contact-actions">
+                <button type="button" class="copy-btn" id="copyAddressBtn" data-copied="false" data-anim="copy-address">
+                  <span class="icon-swap" aria-hidden="true">
+                    <svg class="icon-default" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="9" y="9" width="13" height="13" rx="2"/>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                    </svg>
+                    <svg class="icon-active" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                  </span>
+                  <span id="copyAddressText">Adresi Kopyala</span>
+                </button>
+
+                <a class="btn-ghost" href="https://www.google.com/maps?cid=13078991976832915300" target="_blank" rel="noopener noreferrer">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+                  </svg>
+                  <span>Google Haritalar</span>
+                </a>
+              </div>
+
+              <div class="contact-actions">
+                <a class="btn-primary" style="flex: 1 1 210px;" href="https://wa.me/905436518707?text=Merhaba%20Calanthe%20Coffee%20%26%20Food%2C%20rezervasyon%20veya%20sipari%C5%9F%20hakk%C4%B1nda%20yaz%C4%B1yorum." target="_blank" rel="noopener noreferrer">
+                  WhatsApp’tan Yaz (+90 543 651 87 07)
+                </a>
+                <a class="btn-ghost" href="https://www.instagram.com/calanthecafe/" target="_blank" rel="noopener noreferrer">
+                  Instagram @calanthecafe
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-list" aria-label="Sıkça Sorulan Sorular">
+            <details class="faq-item" data-anim="faq-item" open>
+              <summary>
+                <span>Çalışma saatleriniz nedir, gece kaçta kapanıyorsunuz?</span>
+                <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </summary>
+              <div class="faq-body tabular">
+                Pazartesi – Pazar her gün <strong>09:00 – 00:00</strong> saatleri arasında gece yarısına kadar hizmet veriyoruz.
+              </div>
+            </details>
+
+            <details class="faq-item" data-anim="faq-item">
+              <summary>
+                <span>Yemek kartları ve Trendyol Yemek geçerli mi?</span>
+                <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </summary>
+              <div class="faq-body">
+                Evet, mekan içi ödemelerinizde yemek kartları geçerlidir. Dilerseniz Trendyol Yemek üzerinden de Batıkent çevresine paket sipariş verebilirsiniz.
+              </div>
+            </details>
+
+            <details class="faq-item" data-anim="faq-item">
+              <summary>
+                <span>Masa ayırtmak veya tatlı bilgisi almak için nasıl ulaşabilirim?</span>
+                <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
+              </summary>
+              <div class="faq-body tabular">
+                +90 543 651 87 07 numaralı WhatsApp hattımızdan bize doğrudan yazarak günün taze tatlılarını sorabilir veya masa için bilgi alabilirsiniz.
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span><strong>Calanthe Coffee &amp; Food</strong> · Batıkent, Dülger Sk. 10E/B, Tepebaşı/Eskişehir</span>
+      <span class="tabular">Pazartesi – Pazar: 09:00 – 00:00 · @calanthecafe</span>
+    </div>
+  </footer>
+
+  <div class="mobile-sticky-bar" data-anim="mobile-sticky-bar" aria-label="Hızlı mobil erişim">
+    <a class="sticky-wa" href="https://wa.me/905436518707?text=Merhaba%20Calanthe%20Coffee%20%26%20Food%2C%20sipari%C5%9F%20veya%20masa%20bilgisi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/>
+      </svg>
+      <span>WhatsApp Sipariş</span>
+    </a>
+    <a class="sticky-map" href="https://www.google.com/maps?cid=13078991976832915300" target="_blank" rel="noopener noreferrer">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+      </svg>
+      <span>Yol Tarifi</span>
+    </a>
+  </div>
+
+  <script>
+    (function () {
+      var reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      /* 1. 4-Niche Interior Arch Gallery with True Opposite-Side Directional Travel */
+      var signatures = [
+        {
+          title: 'Antep Fıstıklı Tiramisu',
+          price: '225 TL',
+          desc: 'Espresso ile dengelenmiş kadifemsi mascarpone kreması ve yoğun Antep fıstığı katmanlarıyla kemerli akşamların en çok tercih edilen tatlısı.',
+          notes: [
+            { text: 'Espresso Dengeli', botanical: false },
+            { text: 'Gerçek Antep Fıstığı', botanical: true },
+            { text: '00:00’a Kadar Taze', botanical: false }
+          ],
+          waText: 'Merhaba Calanthe, Antep Fıstıklı Tiramisu hakkında bilgi almak istiyorum.'
+        },
+        {
+          title: 'Matcha Latte + Fincan Üstü Kurabiye',
+          price: '285 TL',
+          desc: 'Orkide çizgili bardaklarda ipeksi Matcha Latte ve sıcak fincanın üstünde yumuşayan bol çikolata parçalı chunky kurabiye ikilisi.',
+          notes: [
+            { text: 'Seremoni Matcha', botanical: true },
+            { text: 'Fincan Üstü Cookie', botanical: false },
+            { text: 'Sıcak veya Buzlu', botanical: false }
+          ],
+          waText: 'Merhaba Calanthe, Matcha Latte ve fincan üstü kurabiye hakkında bilgi almak istiyorum.'
+        },
+        {
+          title: 'Plato Feliz',
+          price: '245 TL',
+          desc: 'Akışkan çikolata, mevsim meyveleri ve çıtır katmanların tek tabakta buluştuğu Calanthe’nin paylaşmalık imza sunumu.',
+          notes: [
+            { text: 'Paylaşmalık Sunum', botanical: false },
+            { text: 'Taze Meyve & Çikolata', botanical: false },
+            { text: 'Flat White ile Uyumlu', botanical: false }
+          ],
+          waText: 'Merhaba Calanthe, Plato Feliz hakkında bilgi almak istiyorum.'
+        },
+        {
+          title: 'Cold Brew & Özel Mocktail',
+          price: '175 TL',
+          desc: '16 saat soğuk demlenen berrak Cold Brew ve taze botaniklerle hazırlanan alkolsüz mocktail çeşitleriyle gece yarısına kadar ferahlık.',
+          notes: [
+            { text: '16 Saat Cold Brew', botanical: false },
+            { text: 'Botanik Mocktail', botanical: true },
+            { text: '00:00’a Kadar Servis', botanical: false }
+          ],
+          waText: 'Merhaba Calanthe, Cold Brew ve özel mocktail çeşitleri hakkında bilgi almak istiyorum.'
+        }
+      ];
+
+      var currentArchIdx = 0;
+      var archCards = document.querySelectorAll('[data-arch-idx]');
+      var archPanel = document.getElementById('archPanel');
+      var archTitle = document.getElementById('archDishTitle');
+      var archPrice = document.getElementById('archDishPrice');
+      var archDesc = document.getElementById('archDishDesc');
+      var archNotes = document.getElementById('archDishNotes');
+      var archCta = document.getElementById('archDishCta');
+      var switchTimer = null;
+
+      function applyArchContent(item) {
+        archTitle.textContent = item.title;
+        archPrice.textContent = item.price;
+        archDesc.textContent = item.desc;
+        archNotes.innerHTML = item.notes.map(function (n) {
+          return '<span class="note-chip' + (n.botanical ? ' is-botanical' : '') + '">' + n.text + '</span>';
+        }).join('');
+        archCta.href = 'https://wa.me/905436518707?text=' + encodeURIComponent(item.waText);
+      }
+
+      function renderArch(nextIdx) {
+        if (nextIdx === currentArchIdx) return;
+        var forward = nextIdx > currentArchIdx;
+        currentArchIdx = nextIdx;
+        var item = signatures[nextIdx];
+
+        archCards.forEach(function (card, i) {
+          card.setAttribute('aria-selected', i === nextIdx ? 'true' : 'false');
+        });
+
+        if (reducedMotion || !archPanel) {
+          applyArchContent(item);
+          return;
+        }
+
+        if (switchTimer) clearTimeout(switchTimer);
+
+        var outX = forward ? '-20px' : '20px';
+        var inX = forward ? '20px' : '-20px';
+
+        archPanel.style.transition = 'transform 130ms ease-in, opacity 130ms ease-in';
+        archPanel.style.opacity = '0';
+        archPanel.style.transform = 'translateX(' + outX + ')';
+
+        switchTimer = setTimeout(function () {
+          applyArchContent(item);
+          archPanel.style.transition = 'none';
+          archPanel.style.transform = 'translateX(' + inX + ')';
+          void archPanel.offsetWidth;
+          archPanel.style.transition = 'transform 220ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease-out';
+          archPanel.style.opacity = '1';
+          archPanel.style.transform = 'translateX(0)';
+        }, 125);
+      }
+
+      archCards.forEach(function (card) {
+        card.addEventListener('click', function () {
+          var idx = parseInt(card.getAttribute('data-arch-idx'), 10);
+          renderArch(idx);
+        });
+      });
+
+      /* 2. Menu Category Filter */
+      var menuTabs = document.querySelectorAll('[data-cat].tab');
+      var menuRows = document.querySelectorAll('.menu-row[data-cat]');
+
+      function filterMenu(cat) {
+        menuTabs.forEach(function (t) {
+          t.setAttribute('aria-selected', t.getAttribute('data-cat') === cat ? 'true' : 'false');
+        });
+        menuRows.forEach(function (row) {
+          var match = cat === 'all' || row.getAttribute('data-cat') === cat;
+          row.classList.toggle('is-hidden', !match);
+        });
+      }
+
+      menuTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          filterMenu(tab.getAttribute('data-cat'));
+        });
+      });
+
+      /* 3. Interactive Mood Pairing Helper */
+      var moodMap = {
+        tatli: {
+          html: 'Önerilen Eşleşme: <strong>Antep Fıstıklı Tiramisu + Özel Kavrum Cortado</strong> — akşamüstü ve gece sohbetlerinin favorisi.',
+          wa: 'Merhaba Calanthe, Antep Fıstıklı Tiramisu ve Cortado eşleşmesini sormak istiyorum.'
+        },
+        matcha: {
+          html: 'Önerilen Eşleşme: <strong>Matcha Latte + Fincan Üstü Chunky Kurabiye</strong> — botanik yeşil çay ve sıcak kurabiye uyumu.',
+          wa: 'Merhaba Calanthe, Matcha Latte ve fincan üstü kurabiye eşleşmesini sormak istiyorum.'
+        },
+        gece: {
+          html: 'Önerilen Eşleşme: <strong>Affogato veya Özel Mocktail + Cold Brew</strong> — gece 00:00’a kadar ferah ve dengeli seçki.',
+          wa: 'Merhaba Calanthe, Affogato ve Özel Mocktail çeşitleri hakkında bilgi almak istiyorum.'
+        },
+        sabah: {
+          html: 'Önerilen Eşleşme: <strong>Karamelize French Toast + Tereyağlı Kruvasan &amp; Kahve</strong> — güne keyifli başlangıç.',
+          wa: 'Merhaba Calanthe, Karamelize French Toast ve kahvaltı seçeneklerini sormak istiyorum.'
+        }
+      };
+
+      var moodBtns = document.querySelectorAll('.mood-btn[data-mood]');
+      var pairingResult = document.getElementById('pairingResult');
+
+      function applyMood(mood) {
+        moodBtns.forEach(function (b) {
+          b.setAttribute('aria-pressed', b.getAttribute('data-mood') === mood ? 'true' : 'false');
+        });
+        filterMenu('all');
+        menuRows.forEach(function (row) {
+          row.classList.toggle('is-highlighted', row.getAttribute('data-pair') === mood);
+        });
+        var info = moodMap[mood];
+        if (info && pairingResult) {
+          var textEl = pairingResult.querySelector('.pairing-result-text');
+          var linkEl = document.getElementById('pairingWaLink');
+          if (textEl) textEl.innerHTML = info.html;
+          if (linkEl) linkEl.href = 'https://wa.me/905436518707?text=' + encodeURIComponent(info.wa);
+        }
+      }
+
+      moodBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          applyMood(btn.getAttribute('data-mood'));
+        });
+      });
+
+      /* 4. 1-Tap Copy Address with Blurred Icon Swap + Fallback */
+      var copyBtn = document.getElementById('copyAddressBtn');
+      var copyText = document.getElementById('copyAddressText');
+      var fullAddress = 'Batıkent, Dülger Sk. 10E/B, 26180 Tepebaşı/Eskişehir, Türkiye';
+      var copyTimer = null;
+
+      function markCopied() {
+        if (!copyBtn || !copyText) return;
+        copyBtn.setAttribute('data-copied', 'true');
+        copyText.textContent = 'Adres Kopyalandı';
+        if (copyTimer) clearTimeout(copyTimer);
+        copyTimer = setTimeout(function () {
+          copyBtn.setAttribute('data-copied', 'false');
+          copyText.textContent = 'Adresi Kopyala';
+        }, 2400);
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(fullAddress).then(markCopied).catch(function () {
+              fallbackCopy(fullAddress);
+            });
+          } else {
+            fallbackCopy(fullAddress);
+          }
+        });
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          markCopied();
+        } catch (e) {
+          /* Silent fallback */
+        }
+        document.body.removeChild(ta);
+      }
+    })();
+  </script>
+</body>
+</html>

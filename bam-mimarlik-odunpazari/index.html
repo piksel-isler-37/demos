@@ -1,0 +1,1356 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BAM Mimarlık | Odunpazarı, Eskişehir Mimari Tasarım ve Uygulama</title>
+  <meta name="description" content="BAM Mimarlık; Odunpazarı, Eskişehir merkezli mimari proje tasarımı, iç mekan tasarımı, 3D görselleştirme, konut ve ticari alan uygulama ile özel mobilya stüdyosu.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      interpolate-size: allow-keywords;
+
+      /* Palette: Cool Architectural Silver-Stone + Structural Ink + Dichroic Prism Accent */
+      --bg: #ECEEF0;
+      --bg: oklch(0.94 0.004 240);
+      --surface: #E1E5E9;
+      --surface: oklch(0.90 0.006 240);
+      --surface-elevated: #F5F6F8;
+      --surface-elevated: oklch(0.97 0.003 240);
+      --ink: #14181F;
+      --ink: oklch(0.18 0.018 255);
+      --ink-muted: #4A5260;
+      --ink-muted: oklch(0.43 0.025 255);
+      --accent: #3D458A;
+      --accent: oklch(0.42 0.11 268);
+      --accent-hover: #313874;
+      --accent-hover: oklch(0.36 0.11 268);
+      --accent-ink: #F5F6F8;
+      --accent-ink: oklch(0.97 0.003 240);
+      --prism-teal: #4E8B92;
+      --prism-teal: oklch(0.59 0.065 202);
+      --prism-amber: #BC8757;
+      --prism-amber: oklch(0.65 0.085 60);
+
+      /* Alpha Hairlines & Soft 2-Layer Elevation */
+      --line: rgb(20 24 31 / 0.12);
+      --line: oklch(0.18 0.018 255 / 0.12);
+      --line-strong: rgb(20 24 31 / 0.22);
+      --line-strong: oklch(0.18 0.018 255 / 0.22);
+      --header-glass: rgb(236 238 240 / 0.86);
+      --header-glass: oklch(0.94 0.004 240 / 0.86);
+      --shadow-stage: 0 1px 2px rgb(20 24 31 / 0.06), 0 16px 36px -8px rgb(20 24 31 / 0.10);
+
+      /* Typography: 2 Font Families + 3 Body Scale Steps Below Hero */
+      --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --text-lg: clamp(1.65rem, 2.7vw, 2.35rem);
+      --text-md: 1.0625rem;
+      --text-sm: 0.9375rem;
+
+      /* Radii & Motion */
+      --r-outer: 14px;
+      --pad: 5px;
+      --r-inner: calc(var(--r-outer) - var(--pad));
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --container-max: 1240px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: var(--text-md);
+      line-height: 1.6;
+      overflow-x: clip;
+    }
+
+    .page-shell {
+      overflow-x: clip;
+      width: 100%;
+    }
+
+    .container {
+      width: min(100% - 32px, var(--container-max));
+      margin-inline: auto;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      color: var(--ink);
+      margin: 0;
+      text-wrap: balance;
+    }
+
+    p {
+      margin: 0;
+      text-wrap: pretty;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Borderless Single-Line Header Bleeding Over y = 0 */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      border-bottom: 1px solid transparent;
+      transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out), backdrop-filter 200ms var(--ease-out);
+      animation: settleIn 240ms var(--ease-out) backwards;
+    }
+
+    .site-header.is-scrolled {
+      background-color: var(--header-glass);
+      border-bottom-color: var(--line);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      min-height: 64px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      text-decoration: none;
+      min-height: 48px;
+      padding-block: 4px;
+      flex-shrink: 0;
+    }
+
+    .brand-mark {
+      width: 30px;
+      height: 30px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-link {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--ink-muted);
+      text-decoration: none;
+      white-space: nowrap;
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      transition: color 160ms var(--ease-out), scale 150ms ease-out;
+      touch-action: manipulation;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      color: var(--ink);
+    }
+
+    .nav-link:active {
+      scale: 0.97;
+    }
+
+    .nav-phone {
+      color: var(--ink);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Hero: Centered Monumental Typography Above Wide Architectural Pavilion Stage */
+    .hero {
+      padding-top: 74px;
+      padding-bottom: 52px;
+      background:
+        radial-gradient(960px 440px at 50% 0%, oklch(0.97 0.004 240 / 0.85), transparent 72%),
+        var(--bg);
+      overflow-x: clip;
+    }
+
+    .hero-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      max-width: 1180px;
+      margin-inline: auto;
+    }
+
+    .trust-line {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--ink-muted);
+      letter-spacing: -0.01em;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 10px;
+      animation: settleIn 240ms var(--ease-out) 20ms backwards;
+    }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 7vw, 6.2rem);
+      font-weight: 700;
+      line-height: 0.93;
+      letter-spacing: -0.04em;
+      max-width: 1160px;
+      margin-bottom: 14px;
+      animation: settleIn 260ms var(--ease-out) 40ms backwards;
+    }
+
+    .hero-copy {
+      font-size: var(--text-md);
+      color: var(--ink-muted);
+      max-width: 56ch;
+      line-height: 1.48;
+      margin-bottom: 18px;
+      animation: settleIn 260ms var(--ease-out) 60ms backwards;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 12px 24px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      text-decoration: none;
+      letter-spacing: -0.01em;
+      font-variant-numeric: tabular-nums;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: scale 150ms ease-out, background-color 160ms var(--ease-out), transform 180ms var(--ease-out);
+      animation: settleIn 260ms var(--ease-out) 60ms backwards;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      scale: 0.97;
+    }
+
+    /* Wide Pavilion Stage with Single 3px Chromatic Prism Refraction Line */
+    .pavilion-stage {
+      width: min(100% - 32px, 1340px);
+      margin: 22px auto 0;
+      border-radius: var(--r-outer);
+      border: 1px solid var(--line);
+      background-color: var(--surface);
+      box-shadow: var(--shadow-stage);
+      overflow: hidden;
+      animation: settleIn 260ms var(--ease-out) 60ms backwards;
+    }
+
+    .prism-datum {
+      display: block;
+      width: 100%;
+      height: 3px;
+      background: linear-gradient(90deg, #4E8B92 0%, #3D458A 52%, #BC8757 100%);
+      background: linear-gradient(90deg in oklch, var(--prism-teal) 0%, var(--accent) 52%, var(--prism-amber) 100%);
+    }
+
+    .pavilion-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1376 / 520;
+      background-color: var(--surface);
+    }
+
+    .pavilion-media img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center 78%;
+    }
+
+    .pavilion-caption {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      padding: 14px 22px;
+      background-color: var(--surface-elevated);
+      border-top: 1px solid var(--line);
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+
+    .pavilion-caption strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    /* Shared Section Cadence */
+    .section {
+      padding-block: 76px;
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 84px;
+    }
+
+    .section-surface {
+      background-color: var(--surface);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px 32px;
+      margin-bottom: 34px;
+    }
+
+    .section-title {
+      font-size: var(--text-lg);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      max-width: 24ch;
+    }
+
+    .section-intro {
+      font-size: var(--text-md);
+      color: var(--ink-muted);
+      max-width: 46ch;
+    }
+
+    /* Interactive Segmented Discipline Selector (Flat Editorial Grouping) */
+    .segmented-shell {
+      display: inline-grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      width: 100%;
+      padding: var(--pad);
+      border-radius: var(--r-outer);
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      margin-bottom: 28px;
+    }
+
+    .seg-tab {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      line-height: 1.25;
+      min-height: 48px;
+      padding: 10px 14px;
+      border-radius: var(--r-inner);
+      cursor: pointer;
+      touch-action: manipulation;
+      text-align: center;
+      transition: scale 150ms ease-out, background-color 180ms var(--ease-out), color 180ms var(--ease-out), border-color 180ms var(--ease-out);
+    }
+
+    .seg-tab:hover {
+      color: var(--ink);
+    }
+
+    .seg-tab:active {
+      scale: 0.97;
+    }
+
+    .seg-tab[aria-selected="true"] {
+      background-color: var(--surface-elevated);
+      color: var(--ink);
+      border-color: var(--line);
+      box-shadow: 0 1px 2px rgb(20 24 31 / 0.06);
+    }
+
+    .discipline-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+      gap: 40px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line-strong);
+      transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+    }
+
+    .discipline-stage.is-updating {
+      opacity: 0.45;
+      transform: translateY(4px);
+    }
+
+    .discipline-summary h3 {
+      font-size: var(--text-lg);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      margin-bottom: 14px;
+    }
+
+    .discipline-summary p {
+      font-size: var(--text-md);
+      color: var(--ink-muted);
+      max-width: 52ch;
+      margin-bottom: 24px;
+    }
+
+    .scope-list {
+      list-style: none;
+      margin: 0 0 28px;
+      padding: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .scope-list li {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding-block: 12px;
+      border-bottom: 1px solid var(--line);
+      font-size: var(--text-md);
+    }
+
+    .scope-label {
+      color: var(--ink-muted);
+      font-size: var(--text-sm);
+      flex-shrink: 0;
+    }
+
+    .scope-value {
+      color: var(--ink);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .phase-ledger {
+      border-top: 1px solid var(--line);
+    }
+
+    .phase-row {
+      padding-block: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .phase-row h3 {
+      font-size: var(--text-md);
+      font-weight: 700;
+      margin-bottom: 6px;
+      letter-spacing: -0.015em;
+    }
+
+    .phase-row p {
+      font-size: var(--text-md);
+      color: var(--ink-muted);
+      max-width: 56ch;
+    }
+
+    /* Studio Approach Hairline Grid */
+    .approach-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+      gap: 48px;
+      align-items: start;
+    }
+
+    .approach-lead p {
+      font-size: var(--text-md);
+      color: var(--ink-muted);
+      max-width: 50ch;
+      margin-top: 16px;
+    }
+
+    .approach-ledger {
+      border-top: 1px solid var(--line-strong);
+    }
+
+    .approach-item {
+      padding-block: 20px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .approach-item h3 {
+      font-size: var(--text-md);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .approach-item p {
+      font-size: var(--text-md);
+      color: var(--ink-muted);
+      max-width: 58ch;
+    }
+
+    /* Smooth FAQ Accordion (interpolate-size: allow-keywords) */
+    .faq-list {
+      border-top: 1px solid var(--line-strong);
+      max-width: 920px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 54px;
+      padding-block: 16px;
+      font-family: var(--font-display);
+      font-size: var(--text-md);
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: color 150ms var(--ease-out), scale 150ms ease-out;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary:hover {
+      color: var(--accent);
+    }
+
+    .faq-item summary:active {
+      scale: 0.99;
+    }
+
+    .faq-plus {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      color: var(--ink-muted);
+      transition: transform 220ms var(--ease-out), color 180ms var(--ease-out);
+    }
+
+    .faq-item[open] .faq-plus {
+      transform: rotate(45deg);
+      color: var(--accent);
+    }
+
+    .faq-item::details-content {
+      block-size: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: block-size 240ms var(--ease-out), opacity 200ms var(--ease-out), content-visibility 240ms allow-discrete;
+    }
+
+    .faq-item[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+
+    .faq-answer {
+      padding-bottom: 20px;
+      font-size: var(--text-md);
+      color: var(--ink-muted);
+      max-width: 62ch;
+    }
+
+    /* Contact & Kurtuluş Location Ledger */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 44px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line-strong);
+    }
+
+    .address-block {
+      font-style: normal;
+      font-size: var(--text-md);
+      color: var(--ink);
+      line-height: 1.55;
+      max-width: 44ch;
+      margin-bottom: 20px;
+    }
+
+    .address-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px 18px;
+    }
+
+    .btn-copy {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background-color: var(--surface-elevated);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: scale 150ms ease-out, border-color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+    }
+
+    .btn-copy:hover,
+    .btn-copy:focus-visible {
+      border-color: var(--accent);
+    }
+
+    .btn-copy:active {
+      scale: 0.97;
+    }
+
+    .icon-swap {
+      position: relative;
+      width: 18px;
+      height: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .icon-swap svg {
+      position: absolute;
+      inset: 0;
+      width: 18px;
+      height: 18px;
+      transition: opacity 200ms ease, transform 200ms ease, filter 200ms ease;
+    }
+
+    .icon-swap .icon-active {
+      opacity: 0;
+      transform: scale(0.85);
+      filter: blur(4px);
+    }
+
+    [data-copied="true"] .icon-swap .icon-default {
+      opacity: 0;
+      transform: scale(0.85);
+      filter: blur(4px);
+    }
+
+    [data-copied="true"] .icon-swap .icon-active {
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0);
+      color: var(--accent);
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 48px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+      transition: color 150ms var(--ease-out), scale 150ms ease-out;
+      touch-action: manipulation;
+    }
+
+    .text-link:hover {
+      color: var(--accent-hover);
+    }
+
+    .text-link:active {
+      scale: 0.97;
+    }
+
+    .info-ledger {
+      border-top: 1px solid var(--line);
+    }
+
+    .info-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding-block: 14px;
+      border-bottom: 1px solid var(--line);
+      font-size: var(--text-md);
+    }
+
+    .info-label {
+      color: var(--ink-muted);
+      font-size: var(--text-sm);
+      flex-shrink: 0;
+    }
+
+    .info-val {
+      color: var(--ink);
+      font-weight: 600;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      text-decoration: none;
+    }
+
+    a.info-val:hover {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--line);
+      padding-block: 28px;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+    }
+
+    /* Sticky Mobile Thumb-Zone Bar */
+    .mobile-bar {
+      display: none;
+    }
+
+    /* Keyframes (No stuck opacity: 0; backwards fill only, <= 360ms) */
+    @keyframes settleIn {
+      from {
+        opacity: 0;
+        transform: scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .segmented-shell {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .discipline-stage,
+      .approach-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .site-nav .nav-hide-mobile {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 76px;
+        padding-bottom: 40px;
+      }
+
+      .hero-title {
+        line-height: 0.98;
+      }
+
+      .pavilion-stage {
+        width: calc(100% - 24px);
+        margin-top: 22px;
+      }
+
+      .pavilion-media {
+        aspect-ratio: 16 / 10;
+      }
+
+      .pavilion-caption {
+        padding: 12px 16px;
+      }
+
+      .section {
+        padding-block: 52px;
+      }
+
+      .site-footer {
+        padding-bottom: 92px;
+      }
+
+      .mobile-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 45;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+        background-color: var(--header-glass);
+        border-top: 1px solid var(--line);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+      }
+
+      .mobile-bar a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 48px;
+        border-radius: 10px;
+        font-size: var(--text-sm);
+        font-weight: 600;
+        text-decoration: none;
+        touch-action: manipulation;
+        transition: scale 150ms ease-out, background-color 160ms var(--ease-out);
+      }
+
+      .mobile-bar a:active {
+        scale: 0.97;
+      }
+
+      .mobile-bar .mob-call {
+        background-color: var(--accent);
+        color: var(--accent-ink);
+      }
+
+      .mobile-bar .mob-map {
+        background-color: var(--surface-elevated);
+        color: var(--ink);
+        border: 1px solid var(--line-strong);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ANIMATION_PLAN: {
+    "stage": "preview_v1",
+    "brand": "BAM Mimarlık",
+    "principles": ["Doherty threshold <= 360ms", "Scale(0.97) tactile response", "GPU-only transform/opacity/scale", "Windows MinAnimate=0 safe"],
+    "hooks": [
+      {"id": "hero-header", "target": "[data-anim='hero-header']", "implemented_stage1": "CSS settleIn 300ms + scrolled frosted surface border", "stage2_motion": "Height-aware compact header compression on scroll without layout shift"},
+      {"id": "hero-trust", "target": "[data-anim='hero-trust']", "implemented_stage1": "CSS settleIn 300ms backwards (40ms stagger)", "stage2_motion": "Subtle opacity lock with hero headline"},
+      {"id": "hero-headline", "target": "[data-anim='hero-headline']", "implemented_stage1": "CSS settleIn 340ms backwards (80ms stagger, scale 0.97 to 1)", "stage2_motion": "Word-level clip-path & translateY kinetic reveal"},
+      {"id": "hero-copy", "target": "[data-anim='hero-copy']", "implemented_stage1": "CSS settleIn 340ms backwards (110ms stagger)", "stage2_motion": "Staggered follow-through fade-slide"},
+      {"id": "hero-cta", "target": "[data-anim='hero-cta']", "implemented_stage1": "CSS settleIn 340ms + scale 0.97 press feedback", "stage2_motion": "Subtle magnetic hover tracking within 6px bounds"},
+      {"id": "hero-prism-line", "target": "[data-anim='hero-prism-line']", "implemented_stage1": "Static 3px OKLCH dichroic prism datum line", "stage2_motion": "Scroll-linked subtle horizontal spectral sheen translation via transform"},
+      {"id": "hero-pavilion", "target": "[data-anim='hero-pavilion']", "implemented_stage1": "CSS settleIn 360ms backwards (120ms stagger)", "stage2_motion": "Scroll-linked subtle 1.03 to 1.00 image scale parallax"},
+      {"id": "discipline-tabs", "target": "[data-anim='discipline-tabs']", "implemented_stage1": "Segmented tab active surface swap + scale 0.97 tactile click", "stage2_motion": "Sliding shared-element ink indicator across segmented tracks"},
+      {"id": "discipline-panel", "target": "[data-anim='discipline-panel']", "implemented_stage1": "200ms opacity/translateY transition on tab switch", "stage2_motion": "Directional +/- translateX stepper slide matching tab index order"},
+      {"id": "approach-grid", "target": "[data-anim='approach-grid']", "implemented_stage1": "Clean static 1px hairline ledger ready for scroll choreo", "stage2_motion": "Staggered hairline draw + row entrance via CSS animation-timeline"},
+      {"id": "faq-accordion", "target": "[data-anim='faq-accordion']", "implemented_stage1": "Native interpolate-size: allow-keywords block-size + opacity accordion", "stage2_motion": "Coordinated +/- SVG morph with damped spring ease"},
+      {"id": "contact-panel", "target": "[data-anim='contact-panel']", "implemented_stage1": "1-tap clipboard copy with filter: blur(4px) icon-swap feedback", "stage2_motion": "Origin-aware confirmation pulse on copy button"}
+    ]
+  } -->
+
+  <div class="page-shell">
+    <header class="site-header" id="siteHeader" data-anim="hero-header">
+      <div class="container header-inner">
+        <a class="brand" href="#ust" aria-label="BAM Mimarlık ana sayfa">
+          <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <rect x="2" y="4" width="28" height="4" fill="#14181F"/>
+            <line x1="6" y1="8" x2="6" y2="28" stroke="#14181F" stroke-width="2.25"/>
+            <line x1="16" y1="8" x2="16" y2="28" stroke="#3D458A" stroke-width="2.25"/>
+            <line x1="26" y1="8" x2="26" y2="28" stroke="#14181F" stroke-width="2.25"/>
+            <line x1="4" y1="27" x2="28" y2="27" stroke="#14181F" stroke-width="2"/>
+          </svg>
+          <span class="brand-name">BAM Mimarlık</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Ana gezinme">
+          <a class="nav-link nav-hide-mobile" href="#disiplinler">Disiplinler</a>
+          <a class="nav-link nav-hide-mobile" href="#yaklasim">Yaklaşım</a>
+          <a class="nav-link nav-hide-mobile" href="#sss">Sorular</a>
+          <a class="nav-link nav-hide-mobile" href="#iletisim">İletişim</a>
+          <a class="nav-link nav-phone" href="tel:+902222205599">0222 220 55 99</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="ust">
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="container hero-head">
+          <p class="trust-line tabular" data-anim="hero-trust">Odunpazarı, Eskişehir · 5.0★ (7 Yorum)</p>
+          <h1 id="hero-heading" class="hero-title" data-anim="hero-headline">Eskişehir'de Çizgiden Uygulamaya Mimari Tasarım</h1>
+          <p class="hero-copy" data-anim="hero-copy">Konut ve ticari mekanlar için mimari proje, 3D görselleştirme ve özel mobilya üretimini tek merkezde yürütüyoruz.</p>
+          <a class="btn-primary" href="tel:+902222205599" data-anim="hero-cta">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <span>Ofisi Ara: 0222 220 55 99</span>
+          </a>
+        </div>
+
+        <figure class="pavilion-stage" data-anim="hero-pavilion">
+          <span class="prism-datum" data-anim="hero-prism-line" aria-hidden="true"></span>
+          <div class="pavilion-media">
+            <img src="assets/pavilion-prism.jpg" width="1376" height="768" alt="BAM Mimarlık brüt beton ve dikroik cam kırıcı saçaklı modern pavyon tasarımı" loading="eager" decoding="async">
+          </div>
+          <figcaption class="pavilion-caption">
+            <span><strong>BAM Mimarlık</strong> · Kurtuluş, Yunus Emre Cd. No: 26/A</span>
+            <span class="tabular">Pazartesi–Cumartesi: 09:00–18:00</span>
+          </figcaption>
+        </figure>
+      </section>
+
+      <section class="section" id="disiplinler" aria-labelledby="disiplinler-heading">
+        <div class="container">
+          <div class="section-header">
+            <h2 id="disiplinler-heading" class="section-title">Çizimden teslime dört uzmanlık alanı</h2>
+            <p class="section-intro">Projenizin aşamasını seçerek teknik kapsamı ve uygulama adımlarını inceleyin.</p>
+          </div>
+
+          <div class="segmented-shell" role="tablist" aria-label="Proje disiplinleri" data-anim="discipline-tabs">
+            <button type="button" class="seg-tab" role="tab" id="tab-mimari" aria-selected="true" aria-controls="disciplinePanel" data-discipline="mimari">Mimari Proje</button>
+            <button type="button" class="seg-tab" role="tab" id="tab-icmekan" aria-selected="false" aria-controls="disciplinePanel" data-discipline="icmekan">İç Mekan &amp; 3D</button>
+            <button type="button" class="seg-tab" role="tab" id="tab-uygulama" aria-selected="false" aria-controls="disciplinePanel" data-discipline="uygulama">Konut &amp; Ticari</button>
+            <button type="button" class="seg-tab" role="tab" id="tab-mobilya" aria-selected="false" aria-controls="disciplinePanel" data-discipline="mobilya">Özel Mobilya</button>
+          </div>
+
+          <div class="discipline-stage" id="disciplinePanel" role="tabpanel" aria-labelledby="tab-mimari" data-anim="discipline-panel">
+            <div class="discipline-summary">
+              <h3 id="panelTitle">Mimari Proje Tasarımı</h3>
+              <p id="panelDesc">Arsa verileri, imar koşulları ve kullanıcı ihtiyaçlarına göre ilk eskizden ruhsat ve uygulama paftalarına kadar tutarlı mimari projeler hazırlıyoruz.</p>
+              <ul class="scope-list" id="panelSpecs">
+                <li>
+                  <span class="scope-label">Kapsam</span>
+                  <span class="scope-value">Rölöve, Avan ve Uygulama</span>
+                </li>
+                <li>
+                  <span class="scope-label">Odak</span>
+                  <span class="scope-value">Doğal Işık ve Yapısal Denge</span>
+                </li>
+                <li>
+                  <span class="scope-label">Koordinasyon</span>
+                  <span class="scope-value">Statik, Mekanik ve Elektrik</span>
+                </li>
+              </ul>
+              <a class="btn-primary" href="tel:+902222205599">
+                <span id="panelCtaText">Proje Görüşmesi İçin Ara</span>
+              </a>
+            </div>
+
+            <div class="phase-ledger" id="panelPhases">
+              <article class="phase-row">
+                <h3>Keşif ve Alan Analizi</h3>
+                <p>Mevcut yapı veya parselin ölçümleri, yönelim ve çevre dokusu incelenerek tasarım programı netleştirilir.</p>
+              </article>
+              <article class="phase-row">
+                <h3>Konsept ve 3D Kütle Çalışması</h3>
+                <p>Cephe oranları, malzeme dili ve mekan kurgusu üç boyutlu modeller üzerinden değerlendirilerek onaylanır.</p>
+              </article>
+              <article class="phase-row">
+                <h3>Detay ve Uygulama Paftaları</h3>
+                <p>Saha ekiplerinin eksiksiz uygulayabileceği kesit, görünüş ve yapı detayı çizimleri hazırlanır.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-surface" id="yaklasim" aria-labelledby="yaklasim-heading">
+        <div class="container approach-grid" data-anim="approach-grid">
+          <div class="approach-lead">
+            <h2 id="yaklasim-heading" class="section-title">Malzeme sürekliliği ve sahada karşılığı olan çizimler</h2>
+            <p>Odunpazarı ve Eskişehir genelindeki konut ve ticari yapılarda estetik kararı teknik uygulanabilirlik ile birlikte ele alıyoruz.</p>
+          </div>
+
+          <div class="approach-ledger">
+            <article class="approach-item">
+              <h3>İhtiyaç Programı ve Mekan Kurgusu</h3>
+              <p>Metrekareyi yalnızca doldurmak yerine günlük sirkülasyon, akustik konfor ve gün ışığı dengesini ön planda tutuyoruz.</p>
+            </article>
+            <article class="approach-item">
+              <h3>Gerçekçi 3D Görselleştirme</h3>
+              <p>Uygulama başlamadan önce yüzey dokuları, aydınlatma senaryoları ve renk uyumu birebir 3D sahnelerde netleştirilir.</p>
+            </article>
+            <article class="approach-item">
+              <h3>Şantiye ve Özel İmalat Takibi</h3>
+              <p>İnce yapı kalemlerinden özel mobilya montajına kadar sahadaki tüm adımlar proje çizimleriyle birebir kontrol edilir.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="sss" aria-labelledby="sss-heading">
+        <div class="container">
+          <div class="section-header">
+            <h2 id="sss-heading" class="section-title">Sıkça sorulan sorular</h2>
+          </div>
+
+          <div class="faq-list" data-anim="faq-accordion">
+            <details class="faq-item">
+              <summary>
+                <span>İlk proje görüşmesi için hangi bilgilerle gelmeliyim?</span>
+                <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </summary>
+              <div class="faq-answer">
+                <p>Varsa mimari plan veya tapu ada/parsel bilgisi ile mekan fotoğrafları ilk değerlendirme için yeterlidir. Mevcut çizim yoksa yerinde rölöve alarak süreci başlatıyoruz.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span>Uygulama öncesinde 3D görselleştirme sunuluyor mu?</span>
+                <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </summary>
+              <div class="faq-answer">
+                <p>Evet. İç mekan ve mimari tasarımlarda seçilen kaplama, aydınlatma ve mobilya yerleşimi uygulama aşamasına geçilmeden önce yüksek çözünürlüklü 3D görsellerle onayınıza sunulur.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span>Konut ve ticari alanlarda özel mobilya üretimi de yapıyor musunuz?</span>
+                <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </summary>
+              <div class="faq-answer">
+                <p>Evet. Mekana özel mutfak, giyinme odası, çalışma bankosu ve vitrin elemanlarının teknik çizim, atölye üretimi ve saha montajını proje bütünlüğü içinde yönetiyoruz.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>
+                <span>Odunpazarı ofisinizle nasıl randevu oluşturabilirim?</span>
+                <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+              </summary>
+              <div class="faq-answer">
+                <p>Pazartesi ile Cumartesi günleri arasında 09:00–18:00 saatlerinde 0222 220 55 99 numarasından ofisimizi arayarak veya bamproje@gmail.com adresine yazarak randevu alabilirsiniz.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-surface" id="iletisim" aria-labelledby="iletisim-heading">
+        <div class="container">
+          <div class="section-header">
+            <h2 id="iletisim-heading" class="section-title">Odunpazarı ofisimizle doğrudan iletişime geçin</h2>
+          </div>
+
+          <div class="contact-grid" data-anim="contact-panel">
+            <div>
+              <address class="address-block">
+                Kurtuluş, Yunus Emre Cd. No: 26/A, 26090 Odunpazarı/Eskişehir, Türkiye
+              </address>
+              <div class="address-actions">
+                <button type="button" class="btn-copy" id="copyAddressBtn" data-copied="false" data-address="Kurtuluş, Yunus Emre Cd. No: 26/A, 26090 Odunpazarı/Eskişehir, Türkiye">
+                  <span class="icon-swap" aria-hidden="true">
+                    <svg class="icon-default" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                    </svg>
+                    <svg class="icon-active" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <polyline points="20 6 9 17 4 12"/>
+                    </svg>
+                  </span>
+                  <span id="copyBtnLabel">Adresi Kopyala</span>
+                </button>
+
+                <a class="text-link" href="https://www.google.com/maps?cid=3545349475990807075" target="_blank" rel="noopener noreferrer">
+                  Google Haritalar'da Aç
+                </a>
+              </div>
+            </div>
+
+            <div class="info-ledger">
+              <div class="info-row">
+                <span class="info-label">Telefon</span>
+                <a class="info-val" href="tel:+902222205599">+90 222 220 55 99</a>
+              </div>
+              <div class="info-row">
+                <span class="info-label">E-posta</span>
+                <a class="info-val" href="mailto:bamproje@gmail.com">bamproje@gmail.com</a>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Çalışma Saatleri</span>
+                <span class="info-val">Pazartesi–Cumartesi: 09:00–18:00 · Pazar: Kapalı</span>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Instagram</span>
+                <a class="info-val" href="https://www.instagram.com/bammimarlik_/" target="_blank" rel="noopener noreferrer">@bammimarlik_</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>BAM Mimarlık · Odunpazarı, Eskişehir</span>
+        <span class="tabular">5.0★ (7 Yorum) · Pazartesi–Cumartesi: 09:00–18:00</span>
+      </div>
+    </footer>
+  </div>
+
+  <div class="mobile-bar" role="region" aria-label="Hızlı iletişim çubuğu">
+    <a class="mob-call" href="tel:+902222205599">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      <span>Hemen Ara</span>
+    </a>
+    <a class="mob-map" href="https://www.google.com/maps?cid=3545349475990807075" target="_blank" rel="noopener noreferrer">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+        <circle cx="12" cy="10" r="3"/>
+      </svg>
+      <span>Yol Tarifi</span>
+    </a>
+  </div>
+
+  <script>
+    (function () {
+      var header = document.getElementById('siteHeader');
+      function updateHeader() {
+        if (!header) return;
+        header.classList.toggle('is-scrolled', window.scrollY > 18);
+      }
+      window.addEventListener('scroll', updateHeader, { passive: true });
+      updateHeader();
+
+      var disciplines = {
+        mimari: {
+          title: 'Mimari Proje Tasarımı',
+          desc: 'Arsa verileri, imar koşulları ve kullanıcı ihtiyaçlarına göre ilk eskizden ruhsat ve uygulama paftalarına kadar tutarlı mimari projeler hazırlıyoruz.',
+          cta: 'Proje Görüşmesi İçin Ara',
+          specs: [
+            ['Kapsam', 'Rölöve, Avan ve Uygulama'],
+            ['Odak', 'Doğal Işık ve Yapısal Denge'],
+            ['Koordinasyon', 'Statik, Mekanik ve Elektrik']
+          ],
+          phases: [
+            ['Keşif ve Alan Analizi', 'Mevcut yapı veya parselin ölçümleri, yönelim ve çevre dokusu incelenerek tasarım programı netleştirilir.'],
+            ['Konsept ve 3D Kütle Çalışması', 'Cephe oranları, malzeme dili ve mekan kurgusu üç boyutlu modeller üzerinden değerlendirilerek onaylanır.'],
+            ['Detay ve Uygulama Paftaları', 'Saha ekiplerinin eksiksiz uygulayabileceği kesit, görünüş ve yapı detayı çizimleri hazırlanır.']
+          ]
+        },
+        icmekan: {
+          title: 'İç Mekan Tasarımı ve 3D Görselleştirme',
+          desc: 'Yaşam ve çalışma alanlarını gün ışığı, akustik ve malzeme dokusuyla yeniden kurguluyor; uygulama öncesi gerçekçi 3D sahnelerle karar sürecini netleştiriyoruz.',
+          cta: 'İç Mekan Danışmanlığı İçin Ara',
+          specs: [
+            ['Kapsam', 'Konsept, Aydınlatma ve 3D Render'],
+            ['Odak', 'Ergonomi ve Malzeme Bütünlüğü'],
+            ['Teslim', 'Ölçülü Uygulama ve Seçim Listesi']
+          ],
+          phases: [
+            ['Mekan ve Işık Etüdü', 'Mevcut hacim ölçülerek doğal aydınlatma açıları ve günlük kullanım akışları planlanır.'],
+            ['Fotogerçekçi 3D Sunum', 'Zemin, duvar, tavan ve aydınlatma armatürleri birebir ışık simülasyonları ile görselleştirilir.'],
+            ['Malzeme ve Detay Paftaları', 'Seramik, parke, boya ve doğrama detayları metrajlarıyla birlikte uygulama ekibine teslim edilir.']
+          ]
+        },
+        uygulama: {
+          title: 'Konut ve Ticari Alan Uygulama',
+          desc: 'Daire, villa, ofis, kafe ve mağaza projelerini kaba ve ince yapı koordinasyonundan son teslim temizliğine kadar planlı saha denetimiyle hayata geçiriyoruz.',
+          cta: 'Yerinde Keşif İçin Ara',
+          specs: [
+            ['Kapsam', 'Konut, Ofis ve Mağaza Uygulama'],
+            ['Odak', 'Bütçe ve Takvim Disiplini'],
+            ['Denetim', 'Onaylı Projeye Birebir Uyum']
+          ],
+          phases: [
+            ['Keşif ve İş Programı', 'Mevcut mekan incelenerek elektrik, mekanik ve ince yapı iş kalemleri takvime bağlanır.'],
+            ['Saha İmalat Koordinasyonu', 'Alçıpan, tesisat, zemin ve cephe ekipleri onaylı teknik çizimler doğrultusunda yönlendirilir.'],
+            ['Son Kontrol ve Teslim', 'Tüm detayların proje ile uyumu kontrol edilerek mekan kullanıma hazır şekilde teslim edilir.']
+          ]
+        },
+        mobilya: {
+          title: 'Özel Mobilya ve İç Dekorasyon',
+          desc: 'Standart ölçülere sığmayan mekanlar için mutfak, giyinme odası, kitaplık ve ticari banko gibi özel mobilyaları mekanla bütünleşik şekilde tasarlayıp ürettiriyoruz.',
+          cta: 'Özel İmalat İçin Ara',
+          specs: [
+            ['Kapsam', 'Sabit ve Hareketli Özel Mobilya'],
+            ['Odak', 'Milimetrik Ölçü ve Uzun Ömür'],
+            ['Üretim', 'Atölye Kontrolü ve Montaj']
+          ],
+          phases: [
+            ['Yerinde Lazer Ölçüm', 'Duvar, niş ve tesisat çıkışları milimetrik olarak ölçülerek imalat çizimlerine aktarılır.'],
+            ['Malzeme ve Aksesuar Seçimi', 'Doğal ahşap kaplama, lake, taş tezgah ve gizli ray sistemleri mekan paletine göre belirlenir.'],
+            ['Üretim Takibi ve Montaj', 'Atölyeden çıkan parçaların saha montajı ve son ayarları stüdyo kontrolünde tamamlanır.']
+          ]
+        }
+      };
+
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.seg-tab'));
+      var panel = document.getElementById('disciplinePanel');
+      var panelTitle = document.getElementById('panelTitle');
+      var panelDesc = document.getElementById('panelDesc');
+      var panelCtaText = document.getElementById('panelCtaText');
+      var panelSpecs = document.getElementById('panelSpecs');
+      var panelPhases = document.getElementById('panelPhases');
+
+      function renderDiscipline(key, tabEl) {
+        var data = disciplines[key];
+        if (!data || !panel) return;
+
+        tabs.forEach(function (btn) {
+          btn.setAttribute('aria-selected', btn === tabEl ? 'true' : 'false');
+        });
+        panel.setAttribute('aria-labelledby', tabEl.id);
+        panel.classList.add('is-updating');
+
+        window.setTimeout(function () {
+          panelTitle.textContent = data.title;
+          panelDesc.textContent = data.desc;
+          panelCtaText.textContent = data.cta;
+
+          panelSpecs.innerHTML = '';
+          data.specs.forEach(function (item) {
+            var li = document.createElement('li');
+            var sLabel = document.createElement('span');
+            sLabel.className = 'scope-label';
+            sLabel.textContent = item[0];
+            var sValue = document.createElement('span');
+            sValue.className = 'scope-value';
+            sValue.textContent = item[1];
+            li.appendChild(sLabel);
+            li.appendChild(sValue);
+            panelSpecs.appendChild(li);
+          });
+
+          panelPhases.innerHTML = '';
+          data.phases.forEach(function (ph) {
+            var art = document.createElement('article');
+            art.className = 'phase-row';
+            var h = document.createElement('h3');
+            h.textContent = ph[0];
+            var p = document.createElement('p');
+            p.textContent = ph[1];
+            art.appendChild(h);
+            art.appendChild(p);
+            panelPhases.appendChild(art);
+          });
+
+          panel.classList.remove('is-updating');
+        }, 90);
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          if (tab.getAttribute('aria-selected') === 'true') return;
+          renderDiscipline(tab.getAttribute('data-discipline'), tab);
+        });
+      });
+
+      var copyBtn = document.getElementById('copyAddressBtn');
+      var copyLabel = document.getElementById('copyBtnLabel');
+      var resetTimer = null;
+
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+        } catch (err) {
+          /* Ignore fallback error if restricted */
+        }
+        document.body.removeChild(ta);
+      }
+
+      if (copyBtn && copyLabel) {
+        copyBtn.addEventListener('click', function () {
+          var addr = copyBtn.getAttribute('data-address') || '';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(addr).catch(function () {
+              fallbackCopy(addr);
+            });
+          } else {
+            fallbackCopy(addr);
+          }
+          copyBtn.setAttribute('data-copied', 'true');
+          copyLabel.textContent = 'Adres Kopyalandı';
+          if (resetTimer) window.clearTimeout(resetTimer);
+          resetTimer = window.setTimeout(function () {
+            copyBtn.setAttribute('data-copied', 'false');
+            copyLabel.textContent = 'Adresi Kopyala';
+          }, 2200);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>BRK Detail Centre | Tepebaşı, Eskişehir Oto Detay &amp; Seramik Kaplama</title>
+  <meta name="description" content="Eskişehir Tepebaşı'nda 9H seramik kaplama, şeffaf PPF boya koruma filmi, çok aşamalı pasta cila ve detaylı iç koruma uygulamaları.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      interpolate-size: allow-keywords;
+
+      /* Deep Cobalt & Carbon Palette (Hex fallbacks + OKLCH) */
+      --bg: #0A0F1A;
+      --bg: oklch(0.15 0.025 255);
+      --surface: #1B2740;
+      --surface: oklch(0.24 0.045 255);
+      --surface-soft: #121A2B;
+      --surface-soft: oklch(0.19 0.032 255);
+      --ink: #E8EEF7;
+      --ink: oklch(0.94 0.012 250);
+      --muted: #8CA3C7;
+      --muted: oklch(0.73 0.045 250);
+      --accent: #2E6BFF;
+      --accent: oklch(0.57 0.22 260);
+      --accent-hover: #4980FF;
+      --accent-hover: oklch(0.63 0.20 260);
+      --border: rgba(232, 238, 247, 0.14);
+      --border: oklch(0.94 0.012 250 / 0.14);
+      --border-strong: rgba(232, 238, 247, 0.24);
+      --border-strong: oklch(0.94 0.012 250 / 0.24);
+
+      /* Typography: 2 families, 3 body sizes below hero */
+      --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --text-heading: clamp(1.75rem, 3.2vw, 2.5rem);
+      --text-body: 1rem;
+      --text-sm: 0.875rem;
+
+      --r-outer: 20px;
+      --pad: 6px;
+      --r-inner: calc(var(--r-outer) - var(--pad));
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-size: var(--text-body);
+      line-height: 1.6;
+      overflow-x: clip;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      text-wrap: balance;
+    }
+
+    p {
+      text-wrap: pretty;
+      max-width: 65ch;
+    }
+
+    section[id] {
+      scroll-margin-top: 84px;
+    }
+
+    .container {
+      width: min(1240px, 100% - 40px);
+      margin-inline: auto;
+    }
+
+    /* Tactile Controls */
+    button, .btn-primary, .btn-secondary, .seg-tab, summary {
+      touch-action: manipulation;
+      transition: transform 160ms var(--ease-out), background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), color 180ms var(--ease-out);
+    }
+
+    button:active, .btn-primary:active, .btn-secondary:active, .seg-tab:active {
+      transform: scale(0.97);
+    }
+
+    a:focus-visible, button:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    /* Single-Line Borderless Header */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      padding: 18px 0;
+      transition: background-color 220ms var(--ease-out), backdrop-filter 220ms var(--ease-out);
+    }
+
+    .site-header.scrolled {
+      background-color: rgba(10, 15, 26, 0.82);
+      background-color: oklch(0.15 0.025 255 / 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.25rem;
+      letter-spacing: -0.025em;
+      white-space: nowrap;
+      color: var(--ink);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      transition: color 160ms var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink);
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgba(27, 39, 64, 0.55);
+      background: oklch(0.24 0.045 255 / 0.55);
+      backdrop-filter: blur(8px);
+      white-space: nowrap;
+    }
+
+    .header-cta:hover {
+      border-color: var(--accent);
+      background: var(--surface);
+    }
+
+    /* Monumental Fluted-Glass Hero */
+    .hero {
+      position: relative;
+      min-height: 100dvh;
+      display: flex;
+      align-items: flex-end;
+      padding: 112px 0 56px;
+      overflow-x: clip;
+      overflow-y: hidden;
+      background-color: var(--bg);
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 58% 46%;
+      display: block;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(90deg, rgba(10, 15, 26, 0.92) 0%, rgba(10, 15, 26, 0.68) 48%, rgba(10, 15, 26, 0.18) 100%),
+        linear-gradient(0deg, rgba(10, 15, 26, 0.94) 0%, rgba(10, 15, 26, 0.35) 52%, rgba(10, 15, 26, 0.45) 100%);
+      background:
+        linear-gradient(90deg in oklch, oklch(0.14 0.03 255 / 0.92) 0%, oklch(0.14 0.03 255 / 0.68) 48%, oklch(0.14 0.03 255 / 0.16) 100%),
+        linear-gradient(0deg in oklch, oklch(0.14 0.03 255 / 0.94) 0%, oklch(0.14 0.03 255 / 0.35) 52%, oklch(0.14 0.03 255 / 0.45) 100%);
+    }
+
+    .hero-glow {
+      position: absolute;
+      left: -8%;
+      bottom: -14%;
+      width: min(680px, 90vw);
+      height: min(520px, 70vh);
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(circle at 35% 65%, rgba(46, 107, 255, 0.28) 0%, transparent 68%);
+      background: radial-gradient(circle at 35% 65%, oklch(0.57 0.22 260 / 0.28) 0%, transparent 68%);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    /* Fluted Glass Refraction Stage */
+    .fluted-panel {
+      max-width: 720px;
+      padding: 36px 40px;
+      border-radius: var(--r-outer);
+      border: 1px solid var(--border);
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.035) 0px,
+          rgba(255, 255, 255, 0.035) 1px,
+          transparent 1px,
+          transparent 16px
+        ),
+        linear-gradient(135deg, rgba(18, 26, 43, 0.78) 0%, rgba(10, 15, 26, 0.86) 100%);
+      background:
+        repeating-linear-gradient(
+          90deg,
+          oklch(0.98 0.01 250 / 0.04) 0px,
+          oklch(0.98 0.01 250 / 0.04) 1px,
+          transparent 1px,
+          transparent 16px
+        ),
+        linear-gradient(135deg in oklch, oklch(0.19 0.035 255 / 0.78) 0%, oklch(0.14 0.025 255 / 0.88) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      animation: heroEnter 360ms var(--ease-out) backwards;
+    }
+
+    @keyframes heroEnter {
+      from {
+        opacity: 0;
+        transform: scale(0.97) translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    .trust-line {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 14px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 5.4vw, 4.75rem);
+      font-weight: 700;
+      line-height: 0.98;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+
+    .hero-sub {
+      font-size: var(--text-body);
+      color: var(--muted);
+      margin-bottom: 26px;
+      max-width: 46ch;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 26px;
+      border-radius: 999px;
+      background-color: var(--accent);
+      color: #F7FAFF;
+      font-size: var(--text-body);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: 999px;
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      font-size: var(--text-body);
+      font-weight: 600;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface);
+      border-color: var(--accent);
+    }
+
+    /* Sections */
+    .section {
+      padding: 88px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .section-head {
+      margin-bottom: 40px;
+    }
+
+    .section-head h2 {
+      font-size: var(--text-heading);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin-bottom: 12px;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: var(--text-body);
+    }
+
+    /* Asymmetric Services Index (Flat Editorial Grouping) */
+    .services-layout {
+      display: grid;
+      grid-template-columns: minmax(260px, 0.85fr) 1.35fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .service-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .service-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px 24px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+      align-items: baseline;
+    }
+
+    .service-row h3 {
+      font-size: var(--text-body);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin-bottom: 6px;
+    }
+
+    .service-row p {
+      font-size: var(--text-body);
+      color: var(--muted);
+    }
+
+    .service-spec {
+      font-size: var(--text-sm);
+      color: var(--muted);
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    /* Interactive Package / Vehicle Builder */
+    .builder-shell {
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--r-outer);
+      padding: 32px;
+    }
+
+    .builder-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .seg-control {
+      display: inline-flex;
+      padding: var(--pad);
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--r-outer);
+      gap: 4px;
+    }
+
+    .seg-tab {
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: var(--r-inner);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .seg-tab[aria-selected="true"] {
+      background-color: var(--accent);
+      color: #F7FAFF;
+    }
+
+    .builder-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .builder-col h3 {
+      font-size: var(--text-body);
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .builder-col p {
+      font-size: var(--text-body);
+      color: var(--muted);
+    }
+
+    .builder-foot {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-top: 24px;
+    }
+
+    .builder-note {
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+
+    /* Process & FAQ Split */
+    .split-editorial {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: start;
+    }
+
+    .process-list {
+      display: grid;
+      gap: 24px;
+      margin-top: 24px;
+    }
+
+    .process-item {
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+
+    .process-item h3 {
+      font-size: var(--text-body);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .process-item p {
+      color: var(--muted);
+      font-size: var(--text-body);
+    }
+
+    /* Smooth <details> FAQ */
+    .faq-list {
+      border-top: 1px solid var(--border);
+    }
+
+    details.faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    details.faq-item summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 56px;
+      padding: 16px 0;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: var(--text-body);
+      cursor: pointer;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-icon {
+      flex-shrink: 0;
+      transition: transform 220ms var(--ease-out);
+      color: var(--muted);
+    }
+
+    details.faq-item[open] .faq-icon {
+      transform: rotate(45deg);
+      color: var(--accent);
+    }
+
+    .faq-body {
+      overflow: hidden;
+      block-size: 0;
+      opacity: 0;
+      content-visibility: allow-discrete;
+      transition: block-size 260ms var(--ease-out), opacity 220ms var(--ease-out), content-visibility 260ms allow-discrete;
+    }
+
+    details.faq-item[open] .faq-body {
+      block-size: auto;
+      opacity: 1;
+    }
+
+    .faq-body p {
+      padding-bottom: 20px;
+      color: var(--muted);
+      font-size: var(--text-body);
+    }
+
+    /* Location & Copy Address */
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .address-block {
+      font-size: var(--text-body);
+      color: var(--ink);
+      margin-bottom: 14px;
+      max-width: 44ch;
+    }
+
+    .hours-line {
+      font-size: var(--text-sm);
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    /* Blurred Icon Swap */
+    .icon-swap {
+      position: relative;
+      display: inline-flex;
+      width: 18px;
+      height: 18px;
+    }
+
+    .icon-swap svg {
+      position: absolute;
+      inset: 0;
+      transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out), filter 200ms var(--ease-out);
+    }
+
+    .icon-swap .icon-active {
+      opacity: 0;
+      transform: scale(0.85);
+      filter: blur(4px);
+    }
+
+    [data-copied="true"] .icon-swap .icon-default {
+      opacity: 0;
+      transform: scale(0.85);
+      filter: blur(4px);
+    }
+
+    [data-copied="true"] .icon-swap .icon-active {
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0);
+    }
+
+    .contact-meta {
+      border-top: 1px solid var(--border);
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: var(--text-sm);
+    }
+
+    .meta-row span {
+      color: var(--muted);
+    }
+
+    .meta-row a {
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .meta-row a:hover {
+      color: var(--accent-hover);
+    }
+
+    /* Peak-End Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 56px 0 40px;
+      background-color: var(--bg);
+    }
+
+    .footer-wordmark {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2.2rem, 7vw, 5.5rem);
+      letter-spacing: -0.04em;
+      line-height: 0.95;
+      color: var(--surface);
+      margin-bottom: 24px;
+      user-select: none;
+    }
+
+    .footer-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+
+    /* Sticky Mobile Thumb-Zone Bar */
+    .mobile-bar {
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      .services-layout,
+      .split-editorial,
+      .location-grid,
+      .builder-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .fluted-panel {
+        padding: 28px 24px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-bottom: 80px;
+      }
+
+      .hero {
+        padding-bottom: 104px;
+      }
+
+      .mobile-bar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
+        display: grid;
+        grid-template-columns: 1fr 1.35fr;
+        gap: 10px;
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+        background-color: rgba(10, 15, 26, 0.92);
+        background-color: oklch(0.15 0.025 255 / 0.92);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-top: 1px solid var(--border);
+      }
+
+      .mobile-bar a {
+        min-height: 48px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-size: var(--text-sm);
+        font-weight: 600;
+      }
+
+      .mobile-bar .m-call {
+        border: 1px solid var(--border-strong);
+        background-color: var(--surface-soft);
+        color: var(--ink);
+      }
+
+      .mobile-bar .m-wa {
+        background-color: var(--accent);
+        color: #F7FAFF;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding: 96px 0 36px;
+      }
+
+      .hero-media img {
+        object-position: 46% 40%;
+      }
+
+      .fluted-panel {
+        padding: 22px 20px;
+      }
+
+      .hero h1 {
+        font-size: 2.35rem;
+      }
+
+      .builder-shell {
+        padding: 20px;
+      }
+
+      .seg-control {
+        width: 100%;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+      }
+
+      .seg-tab {
+        padding: 0 8px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .fluted-panel {
+        animation: none;
+      }
+
+      button, .btn-primary, .btn-secondary, .seg-tab, summary, .faq-body, .faq-icon, .icon-swap svg {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand">BRK Detail Centre</a>
+      <nav class="nav-links" aria-label="Ana menü">
+        <a href="#hizmetler">Hizmetler</a>
+        <a href="#paketler">Araç Paketleri</a>
+        <a href="#sss">Sık Sorulanlar</a>
+        <a href="#konum">Konum</a>
+      </nav>
+      <a href="tel:+905327808626" class="header-cta" aria-label="Telefon ile ara">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span>0532 780 86 26</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" data-anim="hero-fluted-reveal">
+      <div class="hero-media">
+        <img src="assets/hero.jpg" alt="BRK Detail Centre stüdyosunda mat siyah spor otomobil" decoding="sync" fetchpriority="high">
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <div class="container hero-content">
+        <div class="fluted-panel" data-anim="hero-panel">
+          <p class="trust-line">Tepebaşı, Eskişehir · 4.9 Google Puanı (97 Yorum)</p>
+          <h1>Boyanızı ilk günkü derinliğinde koruyun</h1>
+          <p class="hero-sub">9H seramik kaplama, şeffaf PPF boya koruma filmi ve çok aşamalı pasta cila ile kalıcı parlaklık.</p>
+          <a href="https://wa.me/905327808626?text=Merhaba%2C%20BRK%20Detail%20Centre%20i%C3%A7in%20randevu%20ve%20fiyat%20bilgisi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span>WhatsApp ile Randevu Al</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="hizmetler" data-anim="services-stagger">
+      <div class="container services-layout">
+        <div class="section-head">
+          <h2>Uygulama Alanları</h2>
+          <p>Baksan Sanayi Sitesi stüdyomuzda her araç için kontrollü aydınlatma altında yüzey ölçümü ve koruma planı uygulanır.</p>
+        </div>
+
+        <div class="service-list">
+          <div class="service-row">
+            <div>
+              <h3>9H Seramik Kaplama</h3>
+              <p>UV ışınlarına, kuş pisliğine ve yıkama çiziklerine karşı hidrofobik yüzey kalkanı oluşturur.</p>
+            </div>
+            <span class="service-spec">3–5 Yıl Koruma</span>
+          </div>
+          <div class="service-row">
+            <div>
+              <h3>Şeffaf PPF Boya Koruma Filmi</h3>
+              <p>Taş sekmesi ve sürtmelere karşı kendini yenileyebilen poliüretan film ile tam veya bölgesel kaplama.</p>
+            </div>
+            <span class="service-spec">190μm TPU Film</span>
+          </div>
+          <div class="service-row">
+            <div>
+              <h3>Çok Aşamalı Pasta &amp; Cila</h3>
+              <p>Hologram ve dairesel fırça çiziklerini vernik kalınlığını koruyarak temizler, ayna derinliği kazandırır.</p>
+            </div>
+            <span class="service-spec">2–3 Aşama Polisaj</span>
+          </div>
+          <div class="service-row">
+            <div>
+              <h3>Detaylı İç &amp; Motor Koruma</h3>
+              <p>Buharlı hijyen, deri besleme ve motor bölgesi antistatik koruma ile fabrika çıkışı temizlik sağlar.</p>
+            </div>
+            <span class="service-spec">Antibakteriyel Bakım</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="paketler" data-anim="package-builder">
+      <div class="container">
+        <div class="section-head">
+          <h2>Aracınıza Uygun Koruma Planı</h2>
+          <p>Araç gövde tipinizi seçerek hazırlık kapsamını ve tahmini stüdyo süresini inceleyin.</p>
+        </div>
+
+        <div class="builder-shell">
+          <div class="builder-top">
+            <div class="seg-control" role="tablist" aria-label="Araç tipi seçimi">
+              <button class="seg-tab" role="tab" aria-selected="true" data-vehicle="sedan">Sedan</button>
+              <button class="seg-tab" role="tab" aria-selected="false" data-vehicle="suv">SUV</button>
+              <button class="seg-tab" role="tab" aria-selected="false" data-vehicle="spor">Spor Coupe</button>
+            </div>
+            <span class="builder-note" id="pkg-duration">Tahmini Stüdyo Süresi: 2 Gün</span>
+          </div>
+
+          <div class="builder-grid" id="pkg-details">
+            <div class="builder-col">
+              <h3>Yüzey Hazırlığı</h3>
+              <p id="pkg-prep">Demir tozu temizliği, kil uygulaması ve 2 aşamalı çizik giderici polisaj işlemi.</p>
+            </div>
+            <div class="builder-col">
+              <h3>Koruma Katmanı</h3>
+              <p id="pkg-coat">Kaput ve ön çamurluklarda şeffaf PPF veya gövde genelinde çift kat 9H seramik kaplama.</p>
+            </div>
+            <div class="builder-col">
+              <h3>Teslimat &amp; Kontrol</h3>
+              <p id="pkg-check">IR kürleşme lambaları altında kurutma, su iticilik testi ve bakım kılavuzu teslimi.</p>
+            </div>
+          </div>
+
+          <div class="builder-foot">
+            <span class="builder-note">Kesin fiyatlandırma araç boya durumu incelendikten sonra netleştirilir.</span>
+            <a href="https://wa.me/905327808626?text=Merhaba%2C%20Sedan%20arac%C4%B1m%20i%C3%A7in%20koruma%20paketi%20teklifi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="btn-primary" id="pkg-wa-btn">
+              <span>Sedan İçin Teklif Al</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sss" data-anim="process-faq">
+      <div class="container split-editorial">
+        <div>
+          <div class="section-head">
+            <h2>Stüdyo Çalışma Düzeni</h2>
+            <p>Her araç randevulu kabul edilir ve tek seferde tek gövde üzerinde çalışılır.</p>
+          </div>
+          <div class="process-list">
+            <div class="process-item">
+              <h3>Mikron ve Yüzey Analizi</h3>
+              <p>İşlem öncesi tüm panellerde boya kalınlığı ölçülür, taş izi ve derin çizik haritası çıkarılır.</p>
+            </div>
+            <div class="process-item">
+              <h3>İzolasyonlu Uygulama</h3>
+              <p>Tozdan arındırılmış kapalı alanda sabit sıcaklık ve nem altında kaplama uygulanır.</p>
+            </div>
+            <div class="process-item">
+              <h3>Kürleşme ve Teslimat</h3>
+              <p>Kaplama yüzeyle bütünleştikten sonra kontrol ışıkları altında son inceleme yapılarak teslim edilir.</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-head">
+            <h2>Sıkça Sorulan Sorular</h2>
+            <p>Uygulama süresi, bakım ve garanti koşulları hakkında temel bilgiler.</p>
+          </div>
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary>
+                <span>PPF boya koruma filmi sararma yapar mı?</span>
+                <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </summary>
+              <div class="faq-body">
+                <p>Kullandığımız poliüretan (TPU) filmler UV dirençli üst katmana sahiptir. Sararma yapmaz ve söküm gerektiğinde orijinal boyaya zarar vermeden çıkarılır.</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>
+                <span>Seramik kaplama sonrası araç ne zaman yıkanabilir?</span>
+                <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </summary>
+              <div class="faq-body">
+                <p>Teslimattan sonraki ilk 7 gün kimyasal şampuanla yıkama yapılmaması önerilir. Sonrasında pH nötr şampuan ile düzenli bakım yapılabilir.</p>
+              </div>
+            </details>
+            <details class="faq-item">
+              <summary>
+                <span>Randevu olmadan gelip ekspertiz yaptırabilir miyim?</span>
+                <svg class="faq-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              </summary>
+              <div class="faq-body">
+                <p>Pazartesi - Cumartesi 09:00–19:30 saatleri arasında stüdyomuza uğrayabilirsiniz. Yoğunluk yaşamamak için önceden WhatsApp üzerinden bilgi vermeniz yeterlidir.</p>
+              </div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="konum" data-anim="location-footer">
+      <div class="container location-grid">
+        <div>
+          <div class="section-head">
+            <h2>Tepebaşı Stüdyosu</h2>
+            <p>Eskişehir Baksan Sanayi Sitesi içinde kolay ulaşılabilir konum.</p>
+          </div>
+          <p class="address-block" id="full-address">Uluönder Mahallesi Baksan Sanayi Sitesi, Güfte Sk. No:120 Blok No: 9, 26190 Tepebaşı/Eskişehir</p>
+          <p class="hours-line">Pazartesi - Cumartesi: 09:00–19:30 | Pazar: Kapalı</p>
+          <div class="action-row">
+            <button type="button" class="btn-secondary" id="copy-address-btn" data-copied="false">
+              <span class="icon-swap" aria-hidden="true">
+                <svg class="icon-default" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="icon-active" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              </span>
+              <span id="copy-label">Adresi Kopyala</span>
+            </button>
+            <a href="https://maps.google.com/?cid=951479496288064457" target="_blank" rel="noopener noreferrer" class="btn-primary">
+              <span>Google Haritalar'da Aç</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-meta">
+          <div class="meta-row">
+            <span>Telefon</span>
+            <a href="tel:+905327808626">0532 780 86 26</a>
+          </div>
+          <div class="meta-row">
+            <span>WhatsApp</span>
+            <a href="https://wa.me/905327808626" target="_blank" rel="noopener noreferrer">Mesaj Gönder</a>
+          </div>
+          <div class="meta-row">
+            <span>Instagram</span>
+            <a href="https://instagram.com/brkdetailcentre" target="_blank" rel="noopener noreferrer">@brkdetailcentre</a>
+          </div>
+          <div class="meta-row">
+            <span>Google Puanı</span>
+            <a href="https://maps.google.com/?cid=951479496288064457" target="_blank" rel="noopener noreferrer">4.9 / 5 (97 Yorum)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-wordmark" aria-hidden="true">BRK DETAIL CENTRE</div>
+      <div class="footer-bottom">
+        <span>BRK Detail Centre · Tepebaşı, Eskişehir</span>
+        <span>09:00–19:30 (Pazar Kapalı)</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" aria-label="Hızlı iletişim">
+    <a href="tel:+905327808626" class="m-call">Ara</a>
+    <a href="https://wa.me/905327808626?text=Merhaba%2C%20BRK%20Detail%20Centre%20i%C3%A7in%20randevu%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" class="m-wa">WhatsApp Randevu</a>
+  </div>
+
+  <!-- ANIMATION_PLAN: {
+    "stage": 1,
+    "engine": "css-tactile-only",
+    "hooks": {
+      "hero-fluted-reveal": { "type": "entrance", "target": "[data-anim='hero-panel']", "effect": "scale(0.97) translateY(10px) -> identity", "durationMs": 360 },
+      "services-stagger": { "type": "stage2-scroll-reveal", "target": ".service-row", "staggerMs": 70 },
+      "package-builder": { "type": "stage2-segmented-panel", "target": "#pkg-details", "effect": "directional translateX on tab switch" },
+      "process-faq": { "type": "stage2-scroll-reveal", "target": ".process-item, details.faq-item", "staggerMs": 60 },
+      "location-footer": { "type": "stage2-scroll-reveal", "target": ".location-grid", "effect": "fade-up" }
+    }
+  } -->
+
+  <script>
+    (function () {
+      var header = document.getElementById('site-header');
+      window.addEventListener('scroll', function () {
+        if (window.scrollY > 24) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      }, { passive: true });
+
+      var packages = {
+        sedan: {
+          label: 'Sedan',
+          duration: 'Tahmini Stüdyo Süresi: 2 Gün',
+          prep: 'Demir tozu temizliği, kil uygulaması ve 2 aşamalı çizik giderici polisaj işlemi.',
+          coat: 'Kaput ve ön çamurluklarda şeffaf PPF veya gövde genelinde çift kat 9H seramik kaplama.',
+          check: 'IR kürleşme lambaları altında kurutma, su iticilik testi ve bakım kılavuzu teslimi.'
+        },
+        suv: {
+          label: 'SUV',
+          duration: 'Tahmini Stüdyo Süresi: 2–3 Gün',
+          prep: 'Geniş gövde panelleri için detaylı dekontaminasyon ve çok aşamalı vernik düzeltme.',
+          coat: 'Tam ön bölüm PPF koruma ve yüksek dayanımlı seramik kaplama ile dört mevsim kalkan.',
+          check: 'Tavan, kaput ve yan etekler dahil tam mikron kontrolü ve hidrofobik teslimat testi.'
+        },
+        spor: {
+          label: 'Spor Coupe',
+          duration: 'Tahmini Stüdyo Süresi: 3–4 Gün',
+          prep: 'Hassas hatlar ve karbon detaylar için maskeleme ile 3 aşamalı ayna parlaklığı polisajı.',
+          coat: 'Tam gövde TPU PPF film uygulaması veya mat/parlak yüzeye özel seramik koruma.',
+          check: 'Stüdyo ışık tünelinde sıfır hata kontrolü ve özel mikrofiber bakım seti bilgilendirmesi.'
+        }
+      };
+
+      var tabs = document.querySelectorAll('.seg-tab');
+      var durationEl = document.getElementById('pkg-duration');
+      var prepEl = document.getElementById('pkg-prep');
+      var coatEl = document.getElementById('pkg-coat');
+      var checkEl = document.getElementById('pkg-check');
+      var waBtn = document.getElementById('pkg-wa-btn');
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var key = tab.getAttribute('data-vehicle');
+          var data = packages[key];
+          if (!data) return;
+
+          tabs.forEach(function (t) {
+            t.setAttribute('aria-selected', t === tab ? 'true' : 'false');
+          });
+
+          durationEl.textContent = data.duration;
+          prepEl.textContent = data.prep;
+          coatEl.textContent = data.coat;
+          checkEl.textContent = data.check;
+
+          var msg = encodeURIComponent('Merhaba, ' + data.label + ' aracım için BRK Detail Centre koruma paketi teklifi almak istiyorum.');
+          waBtn.href = 'https://wa.me/905327808626?text=' + msg;
+          waBtn.querySelector('span').textContent = data.label + ' İçin Teklif Al';
+        });
+      });
+
+      var copyBtn = document.getElementById('copy-address-btn');
+      var copyLabel = document.getElementById('copy-label');
+      var addressText = document.getElementById('full-address').textContent;
+
+      copyBtn.addEventListener('click', function () {
+        function markCopied() {
+          copyBtn.setAttribute('data-copied', 'true');
+          copyLabel.textContent = 'Adres Kopyalandı';
+          setTimeout(function () {
+            copyBtn.setAttribute('data-copied', 'false');
+            copyLabel.textContent = 'Adresi Kopyala';
+          }, 2200);
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(addressText).then(markCopied).catch(function () {
+            fallbackCopy(addressText);
+            markCopied();
+          });
+        } else {
+          fallbackCopy(addressText);
+          markCopied();
+        }
+      });
+
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    })();
+  </script>
+</body>
+</html>

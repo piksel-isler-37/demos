@@ -1,0 +1,1637 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hakan Usta Oto Tamir Bakım | Şaşmaz, Etimesgut</title>
+  <meta name="description" content="Hakan Usta Oto Tamir Bakım, Şaşmaz Etimesgut'ta dizel ve benzinli motor tamiri, periyodik araç bakımı, mekanik arıza onarımı, ön takım ve fren servisi sunar.">
+  <meta name="theme-color" content="#0E213D">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- ANIMATION_PLAN: {
+    "stage": "stage_1_cold_preview",
+    "target_stage_2": "kinetic_bay_telemetry",
+    "motion_principles": ["slow_in_slow_out", "staggering", "doherty_threshold", "origin_awareness", "follow_through"],
+    "reduced_motion_policy": "prefers-reduced-motion disables keyframe offsets and sets scroll-behavior: auto while keeping all states visible",
+    "hooks": {
+      "hero-trust": {
+        "stage1": "CSS fade-scale entrance (260ms cubic-bezier(0.22, 1, 0.36, 1) backwards)",
+        "stage2": "Crisp baseline mask reveal on initial paint"
+      },
+      "hero-title": {
+        "stage1": "CSS fade-scale entrance (320ms cubic-bezier(0.22, 1, 0.36, 1) 40ms backwards)",
+        "stage2": "Word-staggered kinetic rise locked to viewport entry"
+      },
+      "hero-lead": {
+        "stage1": "CSS fade-scale entrance (320ms cubic-bezier(0.22, 1, 0.36, 1) 80ms backwards)",
+        "stage2": "Sequential follow-through settle below display title"
+      },
+      "hero-cta": {
+        "stage1": "CSS fade-scale entrance (320ms cubic-bezier(0.22, 1, 0.36, 1) 110ms backwards) + active scale(0.97)",
+        "stage2": "Magnetic ochre focus glow + tactile spring press"
+      },
+      "planner-tabs": {
+        "stage1": "Active state switch with 180ms color/background transition + scale(0.97) press",
+        "stage2": "Sliding active cobalt indicator bar tracked to tab geometry"
+      },
+      "planner-panel": {
+        "stage1": "Directional translateX (+-14px) and opacity swap over 220ms cubic-bezier(0.22, 1, 0.36, 1)",
+        "stage2": "Choreographed checklist row stagger on service category change"
+      },
+      "service-row": {
+        "stage1": "Subtle hairline ink highlight on hover (180ms ease-out)",
+        "stage2": "Scroll-linked hairline rule draw across viewport entry"
+      },
+      "workshop-card": {
+        "stage1": "Static elevated hydraulic cobalt block with crisp ochre top rule",
+        "stage2": "Subtle scroll-driven parallax depth offset against brushed steel grid"
+      },
+      "faq-item": {
+        "stage1": "Native details accordion with interpolate-size: allow-keywords block-size 0 to auto",
+        "stage2": "Smooth chevron torque rotation + follow-through answer opacity"
+      },
+      "location-panel": {
+        "stage1": "1-tap copy feedback using blurred icon-swap (filter: blur(4px) 200ms)",
+        "stage2": "Interactive distance indicator & animated copy confirmation pulse"
+      }
+    }
+  } -->
+
+  <style>
+    :root {
+      interpolate-size: allow-keywords;
+
+      --bay-dark: #0E213D;
+      --bay-dark: oklch(0.24 0.065 255);
+      --bay-mid: #132B4E;
+      --bay-mid: oklch(0.28 0.072 255);
+      --canvas: #EAEEF3;
+      --canvas: oklch(0.94 0.008 245);
+      --surface: #F4F7FA;
+      --surface: oklch(0.97 0.005 245);
+      --surface-tinted: #DFE5ED;
+      --surface-tinted: oklch(0.91 0.012 245);
+      --ink: #101A2B;
+      --ink: oklch(0.20 0.035 255);
+      --ink-muted: #44536A;
+      --ink-muted: oklch(0.43 0.035 255);
+      --ink-light: #F4F7FA;
+      --ink-light: oklch(0.97 0.005 245);
+      --ink-light-muted: #C6D1E0;
+      --ink-light-muted: oklch(0.84 0.018 250);
+      --accent: #164488;
+      --accent: oklch(0.41 0.12 255);
+      --ochre: #E2AE22;
+      --ochre: oklch(0.77 0.155 84);
+      --wa: #15803D;
+      --wa: oklch(0.52 0.145 148);
+      --wa-hover: #116932;
+      --wa-hover: oklch(0.45 0.135 148);
+
+      --border-light: rgb(16 26 43 / 0.12);
+      --border-light: oklch(0.20 0.035 255 / 0.12);
+      --border-strong: rgb(16 26 43 / 0.22);
+      --border-strong: oklch(0.20 0.035 255 / 0.22);
+      --border-dark: rgb(244 247 250 / 0.16);
+      --border-dark: oklch(0.97 0.005 245 / 0.16);
+
+      --shadow-card: 0 1px 2px rgb(16 26 43 / 0.06), 0 10px 26px -4px rgb(16 26 43 / 0.07);
+
+      --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+      /* Strictly 3 body sizes below hero */
+      --text-heading: clamp(1.625rem, 2.8vw, 2.25rem);
+      --text-body: 1rem;
+      --text-sm: 0.875rem;
+
+      --r-outer: 14px;
+      --pad: 5px;
+      --r-inner: calc(var(--r-outer) - var(--pad));
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bay-dark);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: clip;
+    }
+
+    body {
+      background-color: var(--canvas);
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      overflow-x: clip;
+    }
+
+    img, svg {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+      border: 0;
+      background: none;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      text-wrap: balance;
+    }
+
+    p {
+      text-wrap: pretty;
+    }
+
+    .container {
+      width: min(1240px, 100% - 40px);
+      margin-inline: auto;
+    }
+
+    section[id] {
+      scroll-margin-top: 84px;
+    }
+
+    /* Entrance keyframe: safe backwards animation, never stuck at opacity: 0 */
+    @keyframes bayReveal {
+      from {
+        opacity: 0;
+        transform: scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes panelFromRight {
+      from {
+        opacity: 0;
+        transform: translateX(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes panelFromLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    /* Tactile buttons & controls */
+    .btn-primary,
+    .btn-wa,
+    .btn-copy,
+    .btn-outline,
+    .seg-tab,
+    .nav-call,
+    .mobile-bar-btn {
+      min-height: 48px;
+      touch-action: manipulation;
+      transition: scale 150ms ease-out, background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), color 160ms var(--ease-out);
+    }
+
+    .btn-primary:active,
+    .btn-wa:active,
+    .btn-copy:active,
+    .btn-outline:active,
+    .seg-tab:active,
+    .nav-call:active,
+    .mobile-bar-btn:active {
+      scale: 0.97;
+    }
+
+    /* Borderless top navigation bleeding over y = 0 */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      padding-block: 14px;
+      color: var(--ink-light);
+      transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out);
+      border-bottom: 1px solid transparent;
+    }
+
+    .site-header[data-scrolled="true"] {
+      background-color: rgb(14 33 61 / 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom-color: var(--border-dark);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-display);
+      font-size: 1.125rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink-light);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .header-nav a {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--ink-light-muted);
+      white-space: nowrap;
+      transition: color 150ms var(--ease-out);
+    }
+
+    .header-nav a:hover {
+      color: var(--ink-light);
+    }
+
+    .nav-call {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 0 18px;
+      border-radius: 10px;
+      border: 1px solid var(--border-dark);
+      background-color: rgb(14 33 61 / 0.56);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-light);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nav-call:hover {
+      background-color: var(--bay-mid);
+      border-color: var(--ochre);
+    }
+
+    .nav-call-short {
+      display: none;
+    }
+
+    /* Full-bleed Hydraulic Cobalt Bay Takeover Hero (y = 0, no 50/50 split) */
+    .hero {
+      position: relative;
+      min-height: 100dvh;
+      display: flex;
+      align-items: flex-end;
+      background-color: var(--bay-dark);
+      color: var(--ink-light);
+      overflow-x: clip;
+      padding-top: 84px;
+      padding-bottom: clamp(44px, 7vh, 76px);
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 60% center;
+    }
+
+    /* Directional cool-navy concrete bay gradient leaving car, lift & ochre cart vivid */
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(to bottom, #0E213D 0%, transparent 24%),
+        linear-gradient(to top, #0E213D 0%, rgb(14 33 61 / 0.86) 30%, rgb(14 33 61 / 0.22) 60%, transparent 100%),
+        linear-gradient(100deg, #0E213D 0%, rgb(14 33 61 / 0.84) 34%, rgb(14 33 61 / 0.16) 66%, transparent 100%);
+      background:
+        linear-gradient(to bottom in oklch, oklch(0.24 0.065 255 / 0.78) 0%, oklch(0.24 0.065 255 / 0) 24%),
+        linear-gradient(to top in oklch, oklch(0.24 0.065 255) 0%, oklch(0.24 0.065 255 / 0.86) 30%, oklch(0.24 0.065 255 / 0.20) 60%, oklch(0.24 0.065 255 / 0) 100%),
+        linear-gradient(100deg in oklch, oklch(0.24 0.065 255 / 0.94) 0%, oklch(0.24 0.065 255 / 0.78) 36%, oklch(0.24 0.065 255 / 0.14) 68%, oklch(0.24 0.065 255 / 0) 100%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 660px;
+    }
+
+    .hero-trust {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--ochre);
+      letter-spacing: -0.01em;
+      margin-bottom: 14px;
+      animation: bayReveal 260ms var(--ease-out) backwards;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.25rem, 4.7vw, 4.1rem);
+      font-weight: 700;
+      line-height: 1.03;
+      letter-spacing: -0.035em;
+      color: var(--ink-light);
+      margin-bottom: 16px;
+      animation: bayReveal 320ms var(--ease-out) 40ms backwards;
+    }
+
+    .hero-lead {
+      font-size: 1.0625rem;
+      line-height: 1.5;
+      color: var(--ink-light-muted);
+      max-width: 44ch;
+      margin-bottom: 26px;
+      animation: bayReveal 320ms var(--ease-out) 80ms backwards;
+    }
+
+    .hero-cta-wrap {
+      animation: bayReveal 320ms var(--ease-out) 110ms backwards;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 24px;
+      border-radius: 10px;
+      background-color: var(--ochre);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: var(--text-body);
+      box-shadow: 0 1px 2px rgb(14 33 61 / 0.25), 0 12px 28px -6px rgb(226 174 34 / 0.35);
+    }
+
+    .btn-primary:hover {
+      background-color: #ECC042;
+      background-color: oklch(0.81 0.155 84);
+    }
+
+    /* Section Base on Brushed Steel Mist */
+    .band {
+      padding-block: clamp(56px, 7vw, 88px);
+      background-color: var(--canvas);
+      border-top: 1px solid var(--border-light);
+    }
+
+    .band-light {
+      background-color: var(--surface);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 24px 48px;
+      align-items: end;
+      padding-bottom: 28px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 32px;
+    }
+
+    .section-head h2 {
+      font-size: var(--text-heading);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .section-head p {
+      font-size: var(--text-body);
+      color: var(--ink-muted);
+      max-width: 52ch;
+    }
+
+    /* Interactive Centerpiece: Connected Segmented Mekanik Kontrol & Bakım Planlayıcı */
+    .planner-controls {
+      margin-bottom: 28px;
+    }
+
+    .seg-group {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      padding: var(--pad);
+      border-radius: var(--r-outer);
+      background-color: var(--surface-tinted);
+      border: 1px solid var(--border-light);
+    }
+
+    .seg-tab {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 14px;
+      border-radius: var(--r-inner);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    .seg-tab:hover {
+      color: var(--ink);
+    }
+
+    .seg-tab[aria-selected="true"] {
+      background-color: var(--accent);
+      color: var(--ink-light);
+      box-shadow: 0 1px 2px rgb(16 26 43 / 0.14);
+    }
+
+    .planner-bench {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      border: 1px solid var(--border-light);
+      border-radius: var(--r-outer);
+      background-color: var(--surface);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    .planner-bench[data-dir="next"] .planner-col-left,
+    .planner-bench[data-dir="next"] .planner-col-right {
+      animation: panelFromRight 220ms var(--ease-out);
+    }
+
+    .planner-bench[data-dir="prev"] .planner-col-left,
+    .planner-bench[data-dir="prev"] .planner-col-right {
+      animation: panelFromLeft 220ms var(--ease-out);
+    }
+
+    .planner-col-left {
+      padding: clamp(22px, 3vw, 34px);
+      border-right: 1px solid var(--border-light);
+    }
+
+    .planner-service-title {
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .planner-service-desc {
+      font-size: var(--text-body);
+      color: var(--ink-muted);
+      margin-bottom: 22px;
+      max-width: 56ch;
+    }
+
+    .checklist-caption {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+
+    .check-list {
+      list-style: none;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .check-item {
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .check-toggle {
+      width: 100%;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 12px 4px;
+      text-align: left;
+      font-size: var(--text-body);
+      color: var(--ink);
+      touch-action: manipulation;
+      transition: color 150ms var(--ease-out), background-color 150ms var(--ease-out);
+    }
+
+    .check-toggle:hover {
+      color: var(--accent);
+    }
+
+    .check-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .check-box {
+      width: 20px;
+      height: 20px;
+      border-radius: 5px;
+      border: 1.5px solid var(--border-strong);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background-color: var(--surface);
+      transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+    }
+
+    .check-box svg {
+      width: 13px;
+      height: 13px;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: opacity 150ms ease, transform 150ms ease;
+    }
+
+    .check-toggle[aria-pressed="true"] .check-box {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--ink-light);
+    }
+
+    .check-toggle[aria-pressed="true"] .check-box svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .check-note {
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      flex-shrink: 0;
+    }
+
+    .planner-col-right {
+      padding: clamp(22px, 3vw, 34px);
+      background-color: var(--canvas);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .meta-label {
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+
+    .meta-value {
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--ink);
+      text-align: right;
+    }
+
+    .wa-preview-label {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .wa-preview-box {
+      padding: 14px 16px;
+      border-radius: 10px;
+      background-color: var(--surface);
+      border: 1px solid var(--border-light);
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 0 22px;
+      border-radius: 10px;
+      background-color: var(--wa);
+      color: var(--ink-light);
+      font-size: var(--text-body);
+      font-weight: 700;
+    }
+
+    .btn-wa:hover {
+      background-color: var(--wa-hover);
+    }
+
+    /* Workshop Standards & Verified Services Grid (1px architectural rules) */
+    .workshop-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    .workshop-bay-panel {
+      background-color: var(--bay-dark);
+      background: linear-gradient(155deg, #0E213D 0%, #132B4E 100%);
+      background: linear-gradient(155deg in oklch, oklch(0.24 0.065 255) 0%, oklch(0.28 0.072 255) 100%);
+      color: var(--ink-light);
+      border-radius: var(--r-outer);
+      border: 1px solid var(--border-dark);
+      border-top: 3px solid var(--ochre);
+      padding: clamp(24px, 3vw, 34px);
+    }
+
+    .workshop-bay-panel h2 {
+      font-size: var(--text-heading);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: var(--ink-light);
+      margin-bottom: 14px;
+    }
+
+    .workshop-bay-panel p {
+      font-size: var(--text-body);
+      color: var(--ink-light-muted);
+      margin-bottom: 24px;
+    }
+
+    .bay-facts {
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .bay-fact-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding-block: 12px;
+      border-bottom: 1px solid var(--border-dark);
+      font-size: var(--text-sm);
+    }
+
+    .bay-fact-row span {
+      color: var(--ink-light-muted);
+    }
+
+    .bay-fact-row strong,
+    .bay-fact-row a {
+      color: var(--ink-light);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .bay-fact-row a:hover {
+      color: var(--ochre);
+    }
+
+    .service-rows {
+      border-top: 1px solid var(--border-light);
+    }
+
+    .service-row {
+      padding-block: 22px;
+      border-bottom: 1px solid var(--border-light);
+      display: grid;
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+      gap: 16px 28px;
+      align-items: baseline;
+      transition: background-color 180ms var(--ease-out);
+    }
+
+    .service-row:hover {
+      background-color: rgb(22 68 136 / 0.035);
+    }
+
+    .service-row h3 {
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .service-row p {
+      font-size: var(--text-body);
+      color: var(--ink-muted);
+    }
+
+    /* FAQ Accordion with interpolate-size: allow-keywords */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+      gap: 40px;
+      align-items: start;
+    }
+
+    .faq-intro h2 {
+      font-size: var(--text-heading);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 12px;
+    }
+
+    .faq-intro p {
+      font-size: var(--text-body);
+      color: var(--ink-muted);
+      max-width: 40ch;
+    }
+
+    .faq-list {
+      border-top: 1px solid var(--border-light);
+    }
+
+    details.faq-item {
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    details.faq-item summary {
+      list-style: none;
+      min-height: 48px;
+      padding: 18px 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: var(--text-body);
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-icon {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      color: var(--accent);
+      transition: transform 220ms var(--ease-out);
+    }
+
+    details.faq-item[open] .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    details.faq-item::details-content {
+      block-size: 0;
+      opacity: 0;
+      overflow: clip;
+      content-visibility: allow-discrete;
+      transition: block-size 240ms var(--ease-out), opacity 200ms var(--ease-out);
+    }
+
+    details.faq-item[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+
+    .faq-answer {
+      padding: 0 4px 18px;
+      font-size: var(--text-body);
+      color: var(--ink-muted);
+      max-width: 60ch;
+    }
+
+    /* Location, Copy Address (blur icon-swap) & Hours */
+    .location-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      border: 1px solid var(--border-light);
+      border-radius: var(--r-outer);
+      background-color: var(--surface);
+      overflow: hidden;
+    }
+
+    .location-col {
+      padding: clamp(24px, 3vw, 36px);
+    }
+
+    .location-col-primary {
+      border-right: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .location-col h2 {
+      font-size: var(--text-heading);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+    }
+
+    .address-text {
+      font-size: var(--text-body);
+      font-weight: 500;
+      color: var(--ink);
+      margin-bottom: 20px;
+      max-width: 44ch;
+    }
+
+    .location-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-copy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 0 20px;
+      border-radius: 10px;
+      background-color: var(--accent);
+      color: var(--ink-light);
+      font-size: var(--text-sm);
+      font-weight: 600;
+    }
+
+    .btn-copy:hover {
+      background-color: var(--bay-mid);
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 20px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-size: var(--text-sm);
+      font-weight: 600;
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Blurred icon-swap per DESIGN_RULES §1.7 */
+    .icon-swap {
+      position: relative;
+      width: 18px;
+      height: 18px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .icon-swap svg {
+      position: absolute;
+      inset: 0;
+      width: 18px;
+      height: 18px;
+      transition: opacity 200ms ease, transform 200ms ease, filter 200ms ease;
+    }
+
+    .icon-swap .icon-active {
+      opacity: 0;
+      transform: scale(0.85);
+      filter: blur(4px);
+    }
+
+    [data-copied="true"] .icon-swap .icon-default {
+      opacity: 0;
+      transform: scale(0.85);
+      filter: blur(4px);
+    }
+
+    [data-copied="true"] .icon-swap .icon-active {
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0);
+    }
+
+    .hours-list {
+      border-top: 1px solid var(--border-light);
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding-block: 14px;
+      border-bottom: 1px solid var(--border-light);
+      font-size: var(--text-body);
+    }
+
+    .hours-row span {
+      color: var(--ink-muted);
+    }
+
+    .hours-row strong,
+    .hours-row a {
+      color: var(--ink);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .hours-row a:hover {
+      color: var(--accent);
+    }
+
+    /* Footer */
+    .site-footer {
+      background-color: var(--bay-dark);
+      color: var(--ink-light);
+      padding-block: 32px;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px 24px;
+      font-size: var(--text-sm);
+      color: var(--ink-light-muted);
+    }
+
+    .footer-brand {
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--ink-light);
+    }
+
+    /* Sticky Mobile Bar */
+    .mobile-sticky-bar {
+      display: none;
+    }
+
+    /* Responsive Mobile & Tablet Adjustments */
+    @media (max-width: 960px) {
+      .section-head,
+      .planner-bench,
+      .workshop-grid,
+      .faq-grid,
+      .location-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .planner-col-left,
+      .location-col-primary {
+        border-right: 0;
+        border-bottom: 1px solid var(--border-light);
+      }
+
+      .seg-group {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 767px) {
+      .header-nav {
+        display: none;
+      }
+
+      .brand-wordmark {
+        font-size: 0.9375rem;
+      }
+
+      .nav-call {
+        padding: 0 14px;
+      }
+
+      .nav-call-full {
+        display: none;
+      }
+
+      .nav-call-short {
+        display: inline;
+      }
+
+      .hero {
+        min-height: 94dvh;
+        padding-bottom: 52px;
+      }
+
+      .hero-media img {
+        object-position: 64% 38%;
+      }
+
+      .hero-scrim {
+        background:
+          linear-gradient(to bottom, #0E213D 0%, transparent 22%),
+          linear-gradient(to top, #0E213D 0%, rgb(14 33 61 / 0.92) 42%, rgb(14 33 61 / 0.34) 68%, transparent 100%);
+        background:
+          linear-gradient(to bottom in oklch, oklch(0.24 0.065 255 / 0.80) 0%, oklch(0.24 0.065 255 / 0) 22%),
+          linear-gradient(to top in oklch, oklch(0.24 0.065 255) 0%, oklch(0.24 0.065 255 / 0.92) 42%, oklch(0.24 0.065 255 / 0.32) 70%, oklch(0.24 0.065 255 / 0) 100%);
+      }
+
+      .service-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .site-footer {
+        padding-bottom: 96px;
+      }
+
+      .mobile-sticky-bar {
+        display: grid;
+        grid-template-columns: 1fr 1.45fr;
+        gap: 10px;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 50;
+        padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+        background-color: rgb(14 33 61 / 0.96);
+        backdrop-filter: blur(12px);
+        border-top: 1px solid var(--border-dark);
+      }
+
+      .mobile-bar-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border-radius: 10px;
+        font-size: var(--text-sm);
+        font-weight: 700;
+      }
+
+      .mobile-bar-call {
+        background-color: var(--bay-mid);
+        border: 1px solid var(--border-dark);
+        color: var(--ink-light);
+      }
+
+      .mobile-bar-wa {
+        background-color: var(--wa);
+        color: var(--ink-light);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .hero-trust,
+      .hero h1,
+      .hero-lead,
+      .hero-cta-wrap,
+      .planner-bench[data-dir="next"] .planner-col-left,
+      .planner-bench[data-dir="next"] .planner-col-right,
+      .planner-bench[data-dir="prev"] .planner-col-left,
+      .planner-bench[data-dir="prev"] .planner-col-right {
+        animation: none !important;
+      }
+
+      .btn-primary,
+      .btn-wa,
+      .btn-copy,
+      .btn-outline,
+      .seg-tab,
+      .nav-call,
+      .mobile-bar-btn,
+      .faq-icon,
+      details.faq-item::details-content,
+      .icon-swap svg {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="brand-wordmark">Hakan Usta Oto Tamir Bakım</a>
+      <nav class="header-nav" aria-label="Ana gezinme">
+        <a href="#planlayici">Kontrol Planlayıcı</a>
+        <a href="#atolye">Hizmetler</a>
+        <a href="#konum">Konum ve Saatler</a>
+      </nav>
+      <a class="nav-call" href="tel:+905324055644" aria-label="Telefon ile ara: +90 532 405 56 44">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        <span class="nav-call-full">+90 532 405 56 44</span>
+        <span class="nav-call-short">Ara</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="Atölye Girişi">
+      <div class="hero-media">
+        <img src="assets/workshop-bay.jpg" alt="Hakan Usta Oto Tamir Bakım hidrolik lift ve mekanik servis alanı" width="1440" height="810" fetchpriority="high">
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-content">
+          <p class="hero-trust" data-anim="hero-trust">Şaşmaz, Etimesgut · 4.7★ (32 Yorum)</p>
+          <h1 data-anim="hero-title">Şaşmaz'da Doğru Arıza Tespiti ve Garantili Mekanik Bakım</h1>
+          <p class="hero-lead" data-anim="hero-lead">Dizel ve benzinli araçlarda şeffaf inceleme, net iş planı ve zamanında teslim.</p>
+          <div class="hero-cta-wrap" data-anim="hero-cta">
+            <a class="btn-primary" href="https://wa.me/905324055644?text=Merhaba%20Hakan%20Usta%2C%20arac%C4%B1m%20i%C3%A7in%20ar%C4%B1za%20tespiti%20ve%20randevu%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+              <span>WhatsApp Arıza &amp; Randevu</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="planlayici">
+      <div class="container">
+        <div class="section-head">
+          <h2>Mekanik Kontrol ve Bakım Planlayıcı</h2>
+          <p>Hizmet başlığını seçin, lift kontrol adımlarını işaretleyin ve doğrudan atölyeye iletilecek WhatsApp mesajını oluşturun.</p>
+        </div>
+
+        <div class="planner-controls">
+          <div class="seg-group" role="tablist" aria-label="Servis Kategorileri" data-anim="planner-tabs">
+            <button type="button" class="seg-tab" role="tab" aria-selected="true" data-service="motor">Motor Tamiri</button>
+            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-service="bakim">Periyodik Bakım</button>
+            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-service="ariza">Mekanik Arıza</button>
+            <button type="button" class="seg-tab" role="tab" aria-selected="false" data-service="fren">Ön Takım &amp; Fren</button>
+          </div>
+        </div>
+
+        <div class="planner-bench" id="plannerBench" data-anim="planner-panel" data-dir="next" role="tabpanel">
+          <div class="planner-col-left">
+            <h3 class="planner-service-title" id="plannerTitle">Dizel ve Benzinli Motor Tamiri</h3>
+            <p class="planner-service-desc" id="plannerDesc">Kompresyon ölçümü, soğutma ve yağlama devresi kontrolü ile arızanın kaynağını parça değiştirmeden önce netleştiriyoruz.</p>
+            <p class="checklist-caption">Atölye Kontrol Adımları (Eklemek istediklerinizi seçin)</p>
+            <ul class="check-list" id="plannerChecklist"></ul>
+          </div>
+
+          <div class="planner-col-right">
+            <div>
+              <div class="meta-row">
+                <span class="meta-label">Atölye Çalışma Penceresi</span>
+                <strong class="meta-value" id="plannerWindow">1 ile 3 İş Günü</strong>
+              </div>
+              <div class="meta-row" style="margin-top: 14px;">
+                <span class="meta-label">Atölye Saatleri</span>
+                <strong class="meta-value">Pazartesi–Cumartesi: 08:00–19:00</strong>
+              </div>
+              <div style="margin-top: 20px;">
+                <p class="wa-preview-label">Hazırlanan WhatsApp Mesajı</p>
+                <p class="wa-preview-box" id="waPreviewText"></p>
+              </div>
+            </div>
+
+            <a class="btn-wa" id="plannerWaBtn" href="https://wa.me/905324055644" target="_blank" rel="noopener noreferrer">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+              <span>Seçilen Kontrolü WhatsApp'tan Gönder</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-light" id="atolye">
+      <div class="container">
+        <div class="workshop-grid">
+          <div class="workshop-bay-panel" data-anim="workshop-card">
+            <h2>Şaşmaz'da Düzenli Lift Alanı ve Şeffaf İşçilik</h2>
+            <p>Hakan Usta Oto Tamir Bakım bünyesinde yapılan her işlem, araç liftte incelendikten sonra sürücüye parça ve işçilik detayı aktarılarak başlatılır.</p>
+            <div class="bay-facts">
+              <div class="bay-fact-row">
+                <span>Bölge</span>
+                <strong>Şaşmaz, Etimesgut, Ankara</strong>
+              </div>
+              <div class="bay-fact-row">
+                <span>Değerlendirme</span>
+                <strong>4.7★ (32 Yorum)</strong>
+              </div>
+              <div class="bay-fact-row">
+                <span>Telefon</span>
+                <a href="tel:+905324055644">+90 532 405 56 44</a>
+              </div>
+              <div class="bay-fact-row">
+                <span>E-posta</span>
+                <a href="mailto:hakanozuzun66@gmail.com">hakanozuzun66@gmail.com</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="service-rows">
+            <div class="service-row" data-anim="service-row">
+              <h3>Dizel ve Benzinli Motor Tamiri</h3>
+              <p>Silindir kapağı, triger seti, enjektör ve turbo hattı kontrolleri dahil olmak üzere motor mekanik onarımları.</p>
+            </div>
+            <div class="service-row" data-anim="service-row">
+              <h3>Periyodik Araç Bakımı</h3>
+              <p>Motor yağı, yağ ve hava filtreleri, yakıt filtresi, sıvı seviyeleri ve genel güvenlik kontrolleri.</p>
+            </div>
+            <div class="service-row" data-anim="service-row">
+              <h3>Mekanik Arıza Onarımı</h3>
+              <p>Ses, titreşim, çekiş düşüklüğü, soğutma suyu kaçağı ve debriyaj sistemi sorunlarının tespiti ve onarımı.</p>
+            </div>
+            <div class="service-row" data-anim="service-row">
+              <h3>Ön Takım ve Fren Servisi</h3>
+              <p>Fren balatası, disk değişimi, salıncak, rot başı, amortisör ve aks körüğü kontrolleri.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="sss">
+      <div class="container">
+        <div class="faq-grid">
+          <div class="faq-intro">
+            <h2>Sıkça Sorulan Sorular</h2>
+            <p>Servise gelmeden önce süreç, randevu ve teslim süresi hakkında en çok sorulan konular.</p>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item" data-anim="faq-item">
+              <summary>
+                <span>Randevu almadan arıza tespiti için gelebilir miyim?</span>
+                <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </summary>
+              <p class="faq-answer">Pazartesi–Cumartesi: 08:00–19:00 saatleri arasında atölyemize uğrayabilirsiniz. Lift yoğunluğuna göre beklememeniz için gelmeden önce WhatsApp veya telefon üzerinden bilgi vermeniz yeterlidir.</p>
+            </details>
+
+            <details class="faq-item" data-anim="faq-item">
+              <summary>
+                <span>Periyodik bakımda hangi kontroller yapılıyor?</span>
+                <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </summary>
+              <p class="faq-answer">Motor yağı ve filtre değişimlerinin yanında fren balata kalınlığı, alt takım boşlukları, antifriz derecesi ve kayış gerginliği liftte gözden geçirilir.</p>
+            </details>
+
+            <details class="faq-item" data-anim="faq-item">
+              <summary>
+                <span>Dizel ve benzinli motor arızalarında süreç nasıl işliyor?</span>
+                <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </summary>
+              <p class="faq-answer">İlk olarak arızanın mekanik kaynağı tespit edilir. Değişmesi gereken parçalar ve tahmini iş süresi size aktarılıp onayınız alındıktan sonra işleme başlanır.</p>
+            </details>
+
+            <details class="faq-item" data-anim="faq-item">
+              <summary>
+                <span>Ön takım ve fren servisi aynı gün tamamlanır mı?</span>
+                <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"></line>
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                </svg>
+              </summary>
+              <p class="faq-answer">Fren balata, disk ve standart ön takım parça değişimleri çoğunlukla aynı gün içinde 2 ile 4 saat aralığında tamamlanır.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band band-light" id="konum">
+      <div class="container">
+        <div class="location-layout" data-anim="location-panel">
+          <div class="location-col location-col-primary">
+            <div>
+              <h2>Atölye Konumu ve Yol Tarifi</h2>
+              <p class="address-text" id="workshopAddress">Bahçekapı, 2564. Sk. No:20, 06797 Etimesgut/Ankara, Türkiye</p>
+            </div>
+            <div class="location-actions">
+              <button type="button" class="btn-copy" id="copyAddressBtn" data-copied="false">
+                <span class="icon-swap" aria-hidden="true">
+                  <svg class="icon-default" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <svg class="icon-active" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </span>
+                <span id="copyBtnLabel">Adresi Kopyala</span>
+              </button>
+
+              <a class="btn-outline" href="https://www.google.com/maps?cid=13422143199108566992" target="_blank" rel="noopener noreferrer">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span>Google Haritalar'da Aç</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="location-col">
+            <h2>Çalışma Saatleri</h2>
+            <div class="hours-list">
+              <div class="hours-row">
+                <span>Hafta İçi ve Cumartesi</span>
+                <strong>Pazartesi–Cumartesi: 08:00–19:00</strong>
+              </div>
+              <div class="hours-row">
+                <span>Pazar</span>
+                <strong>Pazar: Kapalı</strong>
+              </div>
+              <div class="hours-row">
+                <span>Telefon ve WhatsApp</span>
+                <a href="tel:+905324055644">+90 532 405 56 44</a>
+              </div>
+              <div class="hours-row">
+                <span>E-posta</span>
+                <a href="mailto:hakanozuzun66@gmail.com">hakanozuzun66@gmail.com</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">Hakan Usta Oto Tamir Bakım</span>
+      <span>Şaşmaz, Etimesgut, Ankara · Pazartesi–Cumartesi: 08:00–19:00</span>
+    </div>
+  </footer>
+
+  <div class="mobile-sticky-bar" aria-label="Hızlı iletişim çubuğu">
+    <a class="mobile-bar-btn mobile-bar-call" href="tel:+905324055644">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      <span>Ara</span>
+    </a>
+    <a class="mobile-bar-btn mobile-bar-wa" href="https://wa.me/905324055644?text=Merhaba%20Hakan%20Usta%2C%20servis%20randevusu%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+      </svg>
+      <span>WhatsApp Randevu</span>
+    </a>
+  </div>
+
+  <script>
+    (function () {
+      const header = document.getElementById('siteHeader');
+      function updateHeader() {
+        header.setAttribute('data-scrolled', window.scrollY > 40 ? 'true' : 'false');
+      }
+      window.addEventListener('scroll', updateHeader, { passive: true });
+      updateHeader();
+
+      const SERVICES = {
+        motor: {
+          order: 0,
+          title: 'Dizel ve Benzinli Motor Tamiri',
+          desc: 'Kompresyon ölçümü, soğutma ve yağlama devresi kontrolü ile arızanın kaynağını parça değiştirmeden önce netleştiriyoruz.',
+          window: '1 ile 3 İş Günü',
+          steps: [
+            { label: 'Triger, zincir ve kayış grubu kontrolü', note: 'Lift Kontrolü' },
+            { label: 'Enjektör, turbo hattı ve kaçak testi', note: 'Basınç Ölçümü' },
+            { label: 'Silindir kapağı ve conta sızdırmazlık incelemesi', note: 'Motor Üst' },
+            { label: 'Soğutma sistemi ve termostat devresi kontrolü', note: 'Isı Dengesi' }
+          ]
+        },
+        bakim: {
+          order: 1,
+          title: 'Periyodik Araç Bakımı',
+          desc: 'Aracın üretici viskozite ve filtre standartlarına uygun yağ, filtre ve temel güvenlik kontrollerini tek oturumda tamamlıyoruz.',
+          window: '2 ile 3 Saat',
+          steps: [
+            { label: 'Motor yağı ve yağ filtresi değişimi', note: 'Standart Bakım' },
+            { label: 'Hava, polen ve yakıt filtresi kontrolü', note: 'Hava / Yakıt' },
+            { label: 'Fren hidroliği, antifriz ve cam suyu ölçümü', note: 'Sıvı Testi' },
+            { label: 'Alt takım ve lastik aşınma ön incelemesi', note: 'Güvenlik' }
+          ]
+        },
+        ariza: {
+          order: 2,
+          title: 'Mekanik Arıza Onarımı',
+          desc: 'Sürüş sırasında oluşan ses, titreşim, çekiş düşüklüğü veya vites geçiş problemlerini yol testi ve lift incelemesiyle çözüyoruz.',
+          window: 'Aynı Gün (08:00–19:00)',
+          steps: [
+            { label: 'Debriyaj baskı balata ve hidrolik kontrolü', note: 'Aktarma' },
+            { label: 'Motor takozu ve şanzıman kulağı boşluk kontrolü', note: 'Titreşim' },
+            { label: 'Egzoz hattı, manifold ve kaçak kontrolü', note: 'Ses / Kaçak' },
+            { label: 'Soğutma radyatörü ve devirdaim pompası testi', note: 'Hararet' }
+          ]
+        },
+        fren: {
+          order: 3,
+          title: 'Ön Takım ve Fren Servisi',
+          desc: 'Fren mesafesi ve direksiyon tepkisini doğrudan etkileyen yürüyen aksam parçalarını boşluk ve kalınlık ölçümüyle yeniliyoruz.',
+          window: '2 ile 4 Saat',
+          steps: [
+            { label: 'Ön ve arka fren balatası ile disk kalınlık ölçümü', note: 'Fren Hattı' },
+            { label: 'Salıncak, rot başı ve Z rot boşluk kontrolü', note: 'Ön Takım' },
+            { label: 'Amortisör, helezon ve takoz sızdırmazlık kontrolü', note: 'Süspansiyon' },
+            { label: 'Aks körüğü, bilye ve bijon tork kontrolü', note: 'Yürüyen Aksam' }
+          ]
+        }
+      };
+
+      const tabs = Array.from(document.querySelectorAll('.seg-tab'));
+      const bench = document.getElementById('plannerBench');
+      const titleEl = document.getElementById('plannerTitle');
+      const descEl = document.getElementById('plannerDesc');
+      const windowEl = document.getElementById('plannerWindow');
+      const checklistEl = document.getElementById('plannerChecklist');
+      const previewEl = document.getElementById('waPreviewText');
+      const waBtn = document.getElementById('plannerWaBtn');
+
+      let activeKey = 'motor';
+      let selectedSteps = new Set([0]);
+
+      function updateWhatsAppLink() {
+        const svc = SERVICES[activeKey];
+        const chosen = svc.steps
+          .filter((_, idx) => selectedSteps.has(idx))
+          .map((item) => item.label);
+        const detailText = chosen.length
+          ? ' Kontrol talebim: ' + chosen.join(', ') + '.'
+          : '';
+        const msg = 'Merhaba Hakan Usta, ' + svc.title + ' için bilgi ve randevu almak istiyorum.' + detailText;
+        previewEl.textContent = msg;
+        waBtn.href = 'https://wa.me/905324055644?text=' + encodeURIComponent(msg);
+      }
+
+      function renderService(key) {
+        const prevOrder = SERVICES[activeKey].order;
+        const nextOrder = SERVICES[key].order;
+        const dir = nextOrder >= prevOrder ? 'next' : 'prev';
+        activeKey = key;
+        selectedSteps = new Set([0]);
+
+        tabs.forEach((tab) => {
+          tab.setAttribute('aria-selected', tab.dataset.service === key ? 'true' : 'false');
+        });
+
+        bench.setAttribute('data-dir', dir);
+        // Restart CSS directional animation cleanly
+        bench.classList.remove('is-anim');
+        void bench.offsetWidth;
+        bench.classList.add('is-anim');
+
+        const svc = SERVICES[key];
+        titleEl.textContent = svc.title;
+        descEl.textContent = svc.desc;
+        windowEl.textContent = svc.window;
+
+        checklistEl.innerHTML = '';
+        svc.steps.forEach((step, idx) => {
+          const li = document.createElement('li');
+          li.className = 'check-item';
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'check-toggle';
+          btn.setAttribute('aria-pressed', selectedSteps.has(idx) ? 'true' : 'false');
+
+          const left = document.createElement('span');
+          left.className = 'check-left';
+
+          const box = document.createElement('span');
+          box.className = 'check-box';
+          box.setAttribute('aria-hidden', 'true');
+          box.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+
+          const labelSpan = document.createElement('span');
+          labelSpan.textContent = step.label;
+
+          left.appendChild(box);
+          left.appendChild(labelSpan);
+
+          const noteSpan = document.createElement('span');
+          noteSpan.className = 'check-note';
+          noteSpan.textContent = step.note;
+
+          btn.appendChild(left);
+          btn.appendChild(noteSpan);
+
+          btn.addEventListener('click', function () {
+            if (selectedSteps.has(idx)) {
+              selectedSteps.delete(idx);
+              btn.setAttribute('aria-pressed', 'false');
+            } else {
+              selectedSteps.add(idx);
+              btn.setAttribute('aria-pressed', 'true');
+            }
+            updateWhatsAppLink();
+          });
+
+          li.appendChild(btn);
+          checklistEl.appendChild(li);
+        });
+
+        updateWhatsAppLink();
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', function () {
+          if (tab.dataset.service !== activeKey) {
+            renderService(tab.dataset.service);
+          }
+        });
+      });
+
+      renderService('motor');
+
+      // 1-tap Adresi Kopyala with blurred icon-swap + fallback
+      const copyBtn = document.getElementById('copyAddressBtn');
+      const copyLabel = document.getElementById('copyBtnLabel');
+      const addressText = document.getElementById('workshopAddress').textContent.trim();
+      let copyTimer = null;
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+        } catch (err) {
+          /* ignore */
+        }
+        document.body.removeChild(ta);
+      }
+
+      copyBtn.addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(addressText).catch(function () {
+            fallbackCopy(addressText);
+          });
+        } else {
+          fallbackCopy(addressText);
+        }
+
+        copyBtn.setAttribute('data-copied', 'true');
+        copyLabel.textContent = 'Adres Kopyalandı';
+        if (copyTimer) clearTimeout(copyTimer);
+        copyTimer = setTimeout(function () {
+          copyBtn.setAttribute('data-copied', 'false');
+          copyLabel.textContent = 'Adresi Kopyala';
+        }, 2200);
+      });
+    })();
+  </script>
+</body>
+</html>

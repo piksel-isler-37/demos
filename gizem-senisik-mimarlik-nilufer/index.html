@@ -1,0 +1,1220 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Gizem Şenışık Mimarlık | Nilüfer, Bursa</title>
+  <meta name="description" content="Gizem Şenışık Mimarlık: Nilüfer / Bursa merkezli mimari proje, iç mimari tasarım, 3D görselleştirme ve anahtar teslim uygulama stüdyosu.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- ANIMATION_PLAN: {
+    "references": [
+      "scrolltide-ai-studio/patterns/layers.md",
+      "scrolltide-ai-studio/patterns/type.md",
+      "scrolltide-ai-studio/house-style.md"
+    ],
+    "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "durationRangeMs": [140, 240],
+    "gpuProperties": ["transform", "opacity", "scale", "filter"],
+    "hooks": {
+      "hero-trust": "Immediate entrance fade-up (180ms, cubic-bezier(0.22, 1, 0.36, 1))",
+      "hero-title": "Editorial Cormorant Garamond type reveal (220ms, cubic-bezier(0.22, 1, 0.36, 1))",
+      "hero-cta": "Tactile primary CTA entrance + press scale(0.97) (160ms)",
+      "hero-photo": "Full-bleed architectural photograph with subtle entrance settle (220ms)",
+      "services-grid": "Flat editorial service rows with hairline hover accent",
+      "scope-selector": "Proje Kapsamı & Süreç Seçici directional panel switch (200ms)",
+      "copy-address": "Blurred icon-swap (filter: blur(4px)) on 1-tap address copy (200ms)",
+      "faq-accordion": "Smooth details block-size accordion with interpolate-size: allow-keywords"
+    }
+  } -->
+  <style>
+    :root {
+      interpolate-size: allow-keywords;
+
+      --canvas: #131110;
+      --canvas: oklch(0.175 0.006 45);
+      --surface: #1D1917;
+      --surface: oklch(0.215 0.011 42);
+      --surface-elevated: #25201D;
+      --surface-elevated: oklch(0.25 0.014 42);
+
+      --ink: #EFEAE2;
+      --ink: oklch(0.935 0.012 75);
+      --muted: #A89F95;
+      --muted: oklch(0.715 0.018 65);
+
+      --accent: #9A553B;
+      --accent: oklch(0.505 0.095 38);
+      --vermilion: #B8292F;
+      --vermilion: oklch(0.495 0.175 24);
+
+      --border: rgb(239 234 226 / 0.12);
+      --border-strong: rgb(239 234 226 / 0.22);
+      --border-accent: rgb(154 85 59 / 0.45);
+
+      --font-display: "Cormorant Garamond", Georgia, serif;
+      --font-body: "Inter", system-ui, -apple-system, sans-serif;
+
+      --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
+      --r-outer: 14px;
+      --pad: 8px;
+      --r-inner: calc(var(--r-outer) - var(--pad));
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      background-color: var(--canvas);
+      color: var(--ink);
+    }
+
+    body {
+      margin: 0;
+      overflow-x: clip;
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--ink);
+      background-color: var(--canvas);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-style: normal;
+      text-wrap: balance;
+      letter-spacing: -0.01em;
+    }
+
+    p {
+      margin: 0;
+      text-wrap: pretty;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 48px));
+      margin-inline: auto;
+    }
+
+    /* Header */
+    .site-header {
+      position: fixed;
+      inset-block-start: 0;
+      inset-inline: 0;
+      z-index: 40;
+      padding-block: 16px;
+      background: rgb(19 17 16 / 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(1.1875rem, 1.8vw, 1.4375rem);
+      letter-spacing: 0.01em;
+      color: var(--ink);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--muted);
+      transition: color 180ms var(--ease-studio);
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--ink);
+    }
+
+    .btn-header {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: rgb(29 25 23 / 0.85);
+      color: var(--ink);
+      font-size: 0.875rem;
+      font-weight: 500;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: scale 150ms var(--ease-studio), background-color 180ms var(--ease-studio), border-color 180ms var(--ease-studio);
+    }
+
+    .btn-header:hover,
+    .btn-header:focus-visible {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn-header:active {
+      scale: 0.97;
+    }
+
+    /* Hero Stage */
+    .hero {
+      position: relative;
+      min-height: 100dvh;
+      display: flex;
+      align-items: flex-end;
+      padding-top: 112px;
+      padding-bottom: clamp(56px, 9vh, 104px);
+      background-color: var(--canvas);
+      overflow: hidden;
+    }
+
+    .hero-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 65% 55%;
+      display: block;
+      pointer-events: none;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        90deg,
+        rgb(19 17 16 / 0.90) 0%,
+        rgb(19 17 16 / 0.60) 48%,
+        rgb(19 17 16 / 0.18) 100%
+      );
+      background: linear-gradient(
+        90deg in oklch,
+        oklch(0.175 0.006 45 / 0.90) 0%,
+        oklch(0.175 0.006 45 / 0.60) 48%,
+        oklch(0.175 0.006 45 / 0.18) 100%
+      );
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 660px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .hero-trust {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+      animation: studioEnter 180ms var(--ease-studio) backwards;
+    }
+
+    .hero-trust strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .hero-title {
+      font-size: clamp(2.65rem, 6.4vw, 5.15rem);
+      line-height: 1.01;
+      color: var(--ink);
+      animation: studioEnter 220ms var(--ease-studio) 40ms backwards;
+    }
+
+    .hero-lead {
+      max-width: 52ch;
+      font-size: 1rem;
+      line-height: 1.65;
+      color: var(--muted);
+      animation: studioEnter 220ms var(--ease-studio) 70ms backwards;
+    }
+
+    .hero-actions {
+      padding-top: 6px;
+      animation: studioEnter 180ms var(--ease-studio) 100ms backwards;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      background-color: var(--accent);
+      color: var(--ink);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      transition: scale 150ms var(--ease-studio), background-color 180ms var(--ease-studio), border-color 180ms var(--ease-studio), transform 180ms var(--ease-studio);
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      background-color: #a95f43;
+      background-color: oklch(0.545 0.098 38);
+      border-color: var(--ink);
+    }
+
+    .btn-primary:active {
+      scale: 0.97;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 44px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background-color: transparent;
+      color: var(--ink);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: scale 150ms var(--ease-studio), background-color 180ms var(--ease-studio), border-color 180ms var(--ease-studio);
+    }
+
+    .btn-ghost:hover,
+    .btn-ghost:focus-visible {
+      background-color: var(--surface-elevated);
+      border-color: var(--ink);
+    }
+
+    .btn-ghost:active {
+      scale: 0.97;
+    }
+
+    @keyframes studioEnter {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Sections */
+    .section {
+      padding-block: clamp(64px, 8vw, 108px);
+      border-top: 1px solid var(--border);
+    }
+
+    .section-header {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 420px);
+      gap: 24px 48px;
+      align-items: end;
+      margin-bottom: 44px;
+    }
+
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3.125rem);
+      line-height: 1.06;
+      color: var(--ink);
+    }
+
+    .section-desc {
+      font-size: 1rem;
+      color: var(--muted);
+    }
+
+    /* Services Editorial List (No cards, no 01/02) */
+    .services-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .service-row {
+      display: grid;
+      grid-template-columns: minmax(220px, 320px) minmax(0, 1fr);
+      gap: 12px 48px;
+      padding-block: 26px;
+      border-bottom: 1px solid var(--border);
+      align-items: baseline;
+      transition: border-color 180ms var(--ease-studio);
+    }
+
+    .service-row:hover {
+      border-bottom-color: var(--border-accent);
+    }
+
+    .service-name {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.2vw, 1.875rem);
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .service-text {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 62ch;
+    }
+
+    /* Interactive Scope & Process Selector */
+    .scope-shell {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-outer);
+      padding: clamp(20px, 3.5vw, 36px);
+    }
+
+    .scope-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--pad);
+      padding: var(--pad);
+      background-color: var(--canvas);
+      border: 1px solid var(--border);
+      border-radius: var(--r-outer);
+      margin-bottom: 28px;
+    }
+
+    .scope-tab {
+      flex: 1 1 180px;
+      min-height: 44px;
+      padding: 10px 16px;
+      border: 1px solid transparent;
+      border-radius: var(--r-inner);
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.875rem;
+      font-weight: 500;
+      text-align: center;
+      transition: scale 150ms var(--ease-studio), background-color 180ms var(--ease-studio), color 180ms var(--ease-studio), border-color 180ms var(--ease-studio);
+    }
+
+    .scope-tab:hover {
+      color: var(--ink);
+    }
+
+    .scope-tab:active {
+      scale: 0.97;
+    }
+
+    .scope-tab[aria-selected="true"] {
+      background-color: var(--surface-elevated);
+      border-color: var(--border-accent);
+      color: var(--ink);
+    }
+
+    .scope-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.3fr);
+      gap: 32px 48px;
+      align-items: start;
+      animation: panelSlide 200ms var(--ease-studio);
+    }
+
+    @keyframes panelSlide {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .scope-summary h3 {
+      font-size: clamp(1.625rem, 2.6vw, 2.125rem);
+      line-height: 1.15;
+      margin-bottom: 12px;
+      color: var(--ink);
+    }
+
+    .scope-summary p {
+      font-size: 1rem;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .phase-timeline {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .phase-item {
+      display: grid;
+      grid-template-columns: 12px minmax(0, 1fr);
+      gap: 16px;
+      padding-block: 16px;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+
+    .phase-dot {
+      width: 8px;
+      height: 8px;
+      margin-top: 8px;
+      border-radius: 50%;
+      background-color: var(--vermilion);
+    }
+
+    .phase-title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 4px;
+    }
+
+    .phase-detail {
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    /* Studio & Location */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 32px 56px;
+      border-top: 1px solid var(--border);
+      padding-top: 32px;
+    }
+
+    .studio-block {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .studio-label {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .studio-value {
+      font-size: 1rem;
+      color: var(--ink);
+      line-height: 1.6;
+    }
+
+    .studio-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 8px;
+    }
+
+    .icon-swap {
+      position: relative;
+      display: inline-flex;
+      width: 18px;
+      height: 18px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-swap svg {
+      position: absolute;
+      inset: 0;
+      transition: opacity 200ms var(--ease-studio), transform 200ms var(--ease-studio), filter 200ms var(--ease-studio);
+    }
+
+    .icon-swap .icon-active {
+      opacity: 0;
+      transform: scale(0.85);
+      filter: blur(4px);
+    }
+
+    [data-copied="true"] .icon-swap .icon-default {
+      opacity: 0;
+      transform: scale(0.85);
+      filter: blur(4px);
+    }
+
+    [data-copied="true"] .icon-swap .icon-active {
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0);
+    }
+
+    [data-copied="true"] {
+      border-color: var(--accent);
+      background-color: var(--surface-elevated);
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-block: 22px;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-plus {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      color: var(--muted);
+      transition: transform 220ms var(--ease-studio), color 180ms var(--ease-studio);
+    }
+
+    .faq-item[open] .faq-plus {
+      transform: rotate(45deg);
+      color: var(--accent);
+    }
+
+    .faq-item::details-content {
+      display: block;
+      block-size: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: block-size 240ms var(--ease-studio), opacity 200ms var(--ease-studio), content-visibility 240ms allow-discrete;
+    }
+
+    .faq-item[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+
+    .faq-body {
+      padding-bottom: 22px;
+      max-width: 68ch;
+      font-size: 1rem;
+      color: var(--muted);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding-block: 36px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px 28px;
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a:hover,
+    .footer-links a:focus-visible {
+      color: var(--ink);
+    }
+
+    /* Sticky Mobile Thumb-Zone Bar */
+    .mobile-bar {
+      display: none;
+    }
+
+    @media (max-width: 860px) {
+      .section-header,
+      .service-row,
+      .scope-panel,
+      .studio-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .site-footer {
+        padding-bottom: calc(92px + env(safe-area-inset-bottom));
+      }
+
+      .mobile-bar {
+        position: fixed;
+        inset-block-end: 0;
+        inset-inline: 0;
+        z-index: 45;
+        display: grid;
+        grid-template-columns: 1fr 1.35fr;
+        gap: 10px;
+        padding: 10px 16px max(12px, env(safe-area-inset-bottom));
+        background: rgb(19 17 16 / 0.92);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-top: 1px solid var(--border);
+      }
+
+      .mobile-bar a {
+        min-height: 48px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-size: 0.9375rem;
+        font-weight: 600;
+        transition: scale 150ms var(--ease-studio);
+      }
+
+      .mobile-bar a:active {
+        scale: 0.97;
+      }
+
+      .mobile-call {
+        border: 1px solid var(--border-strong);
+        background: var(--surface);
+        color: var(--ink);
+      }
+
+      .mobile-wa {
+        border: 1px solid var(--accent);
+        background: var(--accent);
+        color: var(--ink);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        width: calc(100% - 32px);
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 88px;
+        padding-bottom: 96px;
+      }
+
+      .hero-scrim {
+        background: linear-gradient(
+          180deg,
+          rgb(19 17 16 / 0.18) 0%,
+          rgb(19 17 16 / 0.62) 48%,
+          rgb(19 17 16 / 0.94) 100%
+        );
+        background: linear-gradient(
+          180deg in oklch,
+          oklch(0.175 0.006 45 / 0.18) 0%,
+          oklch(0.175 0.006 45 / 0.62) 48%,
+          oklch(0.175 0.006 45 / 0.94) 100%
+        );
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .scope-panel {
+        animation: none;
+      }
+    }
+
+    /* Focus Ring */
+    :focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 3px;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand-wordmark">Gizem Şenışık Mimarlık</a>
+      <nav class="nav-links" aria-label="Ana menü">
+        <a href="#hizmetler">Hizmetler</a>
+        <a href="#surec">Süreç</a>
+        <a href="#studyo">Stüdyo</a>
+        <a href="#sss">SSS</a>
+      </nav>
+      <a
+        class="btn-header"
+        href="https://wa.me/905382495653?text=Merhaba%2C%20Gizem%20%C5%9Een%C4%B1%C5%9F%C4%B1k%20Mimarlık%20ile%20proje%20g%C3%B6r%C3%BC%C5%9Fmesi%20planlamak%20istiyorum."
+        target="_blank"
+        rel="noopener noreferrer"
+      >WhatsApp</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero" class="hero">
+      <img src="assets/hero.jpg" alt="Gizem Şenışık Mimarlık çağdaş koyu ahşap ve taş iç mekan tasarımı" class="hero-photo" data-anim="hero-photo" loading="eager" decoding="async">
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="container">
+        <div class="hero-content">
+          <p class="hero-trust tabular" data-anim="hero-trust">
+            <strong>Nilüfer</strong> · 5.0 ★ (26 Google Yorumu)
+          </p>
+          <h1 class="hero-title" data-anim="hero-title">
+            Mekanlara Karakter<br>Katan Mimari Denge
+          </h1>
+          <p class="hero-lead">
+            Nilüfer ve Bursa genelinde konut ve ticari mekanlar için mimari proje, iç mimari tasarım, 3D görselleştirme ve anahtar teslim uygulama.
+          </p>
+          <div class="hero-actions" data-anim="hero-cta">
+            <a
+              class="btn-primary"
+              href="https://wa.me/905382495653?text=Merhaba%2C%20Gizem%20%C5%9Een%C4%B1%C5%9F%C4%B1k%20Mimarlık%20ile%20proje%20g%C3%B6r%C3%BC%C5%9Fmesi%20planlamak%20istiyorum."
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+              WhatsApp Proje Görüşmesi
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="hizmetler" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Mimari ve İç Mimari Hizmetler</h2>
+          <p class="section-desc">
+            İlk rölöveden saha teslimine kadar malzeme, ışık ve işlev dengesini tek çatı altında kurguluyoruz.
+          </p>
+        </div>
+
+        <div class="services-list" data-anim="services-grid">
+          <article class="service-row">
+            <h3 class="service-name">Mimari Proje</h3>
+            <p class="service-text">
+              Arsa verileri, imar koşulları ve kullanıcı ihtiyaçlarına göre ölçeklenebilir, uygulanabilir mimari planlama ve teknik çizimler.
+            </p>
+          </article>
+          <article class="service-row">
+            <h3 class="service-name">İç Mimari Tasarım</h3>
+            <p class="service-text">
+              Konut ve ticari mekanlarda ahşap, doğal taş ve aydınlatma katmanlarını bir araya getiren özgün iç mekan kurgusu.
+            </p>
+          </article>
+          <article class="service-row">
+            <h3 class="service-name">3D Görselleştirme</h3>
+            <p class="service-text">
+              Uygulamaya geçmeden önce doku, renk ve gün ışığı davranışını netleştiren fotogerçekçi üç boyutlu mekan sunumları.
+            </p>
+          </article>
+          <article class="service-row">
+            <h3 class="service-name">Anahtar Teslim Uygulama</h3>
+            <p class="service-text">
+              Bütçe, iş programı ve saha koordinasyonunun stüdyo kontrolünde yönetildiği eksiksiz tadilat ve uygulama süreci.
+            </p>
+          </article>
+          <article class="service-row">
+            <h3 class="service-name">Danışmanlık</h3>
+            <p class="service-text">
+              Malzeme seçimi, mekan yerleşimi ve mevcut proje revizyonları için teknik ve estetik odaklı birebir mimari değerlendirme.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="surec" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Proje Kapsamı ve Süreç Seçici</h2>
+          <p class="section-desc">
+            İhtiyacınıza uygun kapsamı seçerek iş adımlarını inceleyin ve seçili başlıkla doğrudan proje görüşmesi başlatın.
+          </p>
+        </div>
+
+        <div class="scope-shell" data-anim="scope-selector">
+          <div class="scope-tabs" role="tablist" aria-label="Proje kapsamı seçimi">
+            <button type="button" class="scope-tab" role="tab" aria-selected="true" data-scope="konut">Konut İç Mimarisi</button>
+            <button type="button" class="scope-tab" role="tab" aria-selected="false" data-scope="ticari">Ticari &amp; Ofis Mekanı</button>
+            <button type="button" class="scope-tab" role="tab" aria-selected="false" data-scope="konsept">3D Konsept &amp; Rölöve</button>
+            <button type="button" class="scope-tab" role="tab" aria-selected="false" data-scope="anahtar">Anahtar Teslim Uygulama</button>
+          </div>
+
+          <div class="scope-panel" id="scope-panel" role="tabpanel" aria-live="polite">
+            <div class="scope-summary">
+              <h3 id="scope-heading">Konut İç Mimarisi</h3>
+              <p id="scope-summary-text">
+                Yaşam alışkanlıklarınıza göre planlanan, sabit mobilya detaylarından aydınlatma senaryolarına kadar bütünlüklü ev tasarımı.
+              </p>
+              <a
+                id="scope-wa-cta"
+                class="btn-primary"
+                href="https://wa.me/905382495653?text=Merhaba%2C%20Gizem%20%C5%9Een%C4%B1%C5%9F%C4%B1k%20Mimarlık%20ile%20Konut%20%C4%B0%C3%A7%20Mimarisi%20hakk%C4%B1nda%20proje%20g%C3%B6r%C3%BC%C5%9Fmesi%20planlamak%20istiyorum."
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Seçili Kapsamla WhatsApp’tan Yaz
+              </a>
+            </div>
+            <ul class="phase-timeline" id="scope-phases"></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="studyo" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Stüdyo ve İletişim</h2>
+          <p class="section-desc">
+            Nilüfer / Bursa stüdyomuzda randevu ile proje görüşmesi gerçekleştiriyoruz.
+          </p>
+        </div>
+
+        <div class="studio-grid">
+          <div class="studio-block">
+            <span class="studio-label">Adres</span>
+            <p class="studio-value" id="studio-address">
+              Fatih Sultan Mehmet Bulvarı, Cumhuriyet Mah., Workinton, 16140 Nilüfer/Bursa, Türkiye
+            </p>
+            <div class="studio-actions">
+              <button
+                type="button"
+                id="copy-address-btn"
+                class="btn-ghost"
+                data-anim="copy-address"
+                data-copied="false"
+              >
+                <span class="icon-swap" aria-hidden="true">
+                  <svg class="icon-default" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <svg class="icon-active" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </span>
+                <span id="copy-address-label">Adresi Kopyala</span>
+              </button>
+              <a
+                class="btn-ghost"
+                href="https://maps.google.com/?cid=1781319342560660830"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Google Haritalar’da Aç
+              </a>
+            </div>
+          </div>
+
+          <div class="studio-block">
+            <span class="studio-label">Çalışma Saatleri ve Doğrudan İletişim</span>
+            <p class="studio-value tabular">
+              Pazartesi, Cuma 09:00–18:00 · Cumartesi 10:00–18:00 · Pazar Kapalı
+            </p>
+            <p class="studio-value tabular">
+              Telefon &amp; WhatsApp: <a href="tel:+905382495653">+90 538 249 56 53</a>
+            </p>
+            <p class="studio-value">
+              Instagram: <a href="https://www.instagram.com/gizemsenisikmimarlik/" target="_blank" rel="noopener noreferrer">@gizemsenisikmimarlik</a> · 5.0 ★ (26 Google Yorumu)
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sss" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Sıkça Sorulan Sorular</h2>
+          <p class="section-desc">
+            İlk görüşme, projelendirme takvimi ve uygulama süreci hakkında temel bilgiler.
+          </p>
+        </div>
+
+        <div class="faq-list" data-anim="faq-accordion">
+          <details class="faq-item">
+            <summary>
+              <span>İlk proje görüşmesi için hangi bilgileri paylaşmalıyım?</span>
+              <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </summary>
+            <div class="faq-body">
+              Mekanın konumu, yaklaşık metrekaresi, mevcut durum fotoğrafları veya mimari planı ile hedeflediğiniz kullanım amacını WhatsApp üzerinden paylaşmanız yeterlidir.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Sadece tasarım ve 3D görselleştirme hizmeti alabilir miyim?</span>
+              <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </summary>
+            <div class="faq-body">
+              Evet. Uygulama ekibiniz hazırsa yalnızca rölöve, iç mimari tasarım, teknik uygulama çizimleri ve 3D görselleştirme paketi olarak ilerleyebiliriz.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Anahtar teslim uygulama süreci hangi ilçeleri kapsıyor?</span>
+              <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </summary>
+            <div class="faq-body">
+              Nilüfer başta olmak üzere Bursa genelinde konut ve ticari mekanlar için anahtar teslim saha uygulaması yürütüyoruz. Proje ve danışmanlık hizmetlerimiz farklı şehirler için de uygundur.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Stüdyoda yüz yüze görüşme için randevu gerekli mi?</span>
+              <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </summary>
+            <div class="faq-body">
+              Saha ziyaretleri nedeniyle Workinton Nilüfer stüdyomuzdaki görüşmeleri önceden randevu planlayarak gerçekleştiriyoruz. WhatsApp üzerinden uygun gün ve saati netleştirebilirsiniz.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Gizem Şenışık Mimarlık · Nilüfer / Bursa</span>
+      <div class="footer-links">
+        <a href="https://www.instagram.com/gizemsenisikmimarlik/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://maps.google.com/?cid=1781319342560660830" target="_blank" rel="noopener noreferrer">Google Haritalar</a>
+        <a href="tel:+905382495653" class="tabular">+90 538 249 56 53</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="region" aria-label="Hızlı iletişim">
+    <a class="mobile-call" href="tel:+905382495653">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      Ara
+    </a>
+    <a
+      class="mobile-wa"
+      href="https://wa.me/905382495653?text=Merhaba%2C%20Gizem%20%C5%9Een%C4%B1%C5%9F%C4%B1k%20Mimarlık%20ile%20proje%20g%C3%B6r%C3%BC%C5%9Fmesi%20planlamak%20istiyorum."
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+      </svg>
+      WhatsApp
+    </a>
+  </div>
+
+  <script>
+    (function () {
+      // 1. Proje Kapsamı & Süreç Seçici
+      const SCOPES = {
+        konut: {
+          title: "Konut İç Mimarisi",
+          summary: "Yaşam alışkanlıklarınıza göre planlanan, sabit mobilya detaylarından aydınlatma senaryolarına kadar bütünlüklü ev tasarımı.",
+          waText: "Merhaba, Gizem Şenışık Mimarlık ile Konut İç Mimarisi hakkında proje görüşmesi planlamak istiyorum.",
+          phases: [
+            { title: "Yerinde Keşif ve Rölöve", detail: "Mevcut mekan ölçümleri, tesisat noktaları ve doğal ışık yönünün tespiti." },
+            { title: "Yerleşim ve Konsept Sunumu", detail: "Yaşam akışına uygun plan alternatifleri, ahşap ve taş malzeme paleti." },
+            { title: "3D Görselleştirme ve İmalat Çizimleri", detail: "Özel mobilya, tavan ve aydınlatma detaylarının teknik çizim seti." },
+            { title: "Uygulama Kontrolü", detail: "Seçilen malzemelerin sahada birebir uygulanması için teknik takip." }
+          ]
+        },
+        ticari: {
+          title: "Ticari & Ofis Mekanı",
+          summary: "Marka kimliğini mekana taşıyan, akustik konforu ve dolaşım verimliliğini öne çıkaran ofis, klinik ve mağaza kurguları.",
+          waText: "Merhaba, Gizem Şenışık Mimarlık ile Ticari & Ofis Mekanı projesi hakkında görüşmek istiyorum.",
+          phases: [
+            { title: "İhtiyaç Programı ve Kapasite Analizi", detail: "Ekip sayısı, misafir karşılama alanı ve çalışma zonlarının belirlenmesi." },
+            { title: "Kurumsal Kimlik ve Mekan Kurgusu", detail: "Marka atmosferine uygun yüzey dokuları ve yönlendirme kurgusu." },
+            { title: "Aydınlatma ve Akustik Detaylar", detail: "Çalışma konforunu destekleyen lineer aydınlatma ve ses yalıtım çözümleri." },
+            { title: "Uygulama ve Açılış Takvimi", detail: "İş programına sadık saha koordinasyonu ve zamanında teslim." }
+          ]
+        },
+        konsept: {
+          title: "3D Konsept & Rölöve",
+          summary: "Uygulama öncesinde tüm kararları netleştirmek isteyenler için ölçülü rölöve, malzeme önerisi ve fotogerçekçi 3D görselleştirme.",
+          waText: "Merhaba, Gizem Şenışık Mimarlık ile 3D Konsept & Rölöve hizmeti hakkında görüşmek istiyorum.",
+          phases: [
+            { title: "Hassas Rölöve Çıkarımı", detail: "Mevcut yapı elemanlarının ve ölçülerinin dijital ortama aktarılması." },
+            { title: "Fonksiyonel Yerleşim Planı", detail: "Mobilya ölçüleri ve geçiş koridorlarının netleştirilmesi." },
+            { title: "Fotogerçekçi 3D Renderlar", detail: "Gün ve akşam ışığı senaryolarıyla gerçeğe yakın mekan görselleri." },
+            { title: "Malzeme ve Renk Reçetesi", detail: "Uygulama ekibinin kullanabileceği yüzey, kod ve detay listesi." }
+          ]
+        },
+        anahtar: {
+          title: "Anahtar Teslim Uygulama",
+          summary: "Tasarım, malzeme tedariki, usta koordinasyonu ve saha denetiminin tek merkezden yönetildiği eksiksiz uygulama süreci.",
+          waText: "Merhaba, Gizem Şenışık Mimarlık ile Anahtar Teslim Uygulama hakkında proje görüşmesi planlamak istiyorum.",
+          phases: [
+            { title: "Keşif, Metraj ve Bütçe Planı", detail: "Kalem bazlı iş kapsamının ve yaklaşık uygulama takviminin çıkarılması." },
+            { title: "Tasarım ve Teknik Onay", detail: "Tüm yüzey, dolap ve aydınlatma kararlarının uygulama öncesi sabitlenmesi." },
+            { title: "Saha İmalat ve Kalite Kontrol", detail: "Altyapı, marangoz, taş ve boya ekiplerinin stüdyo denetiminde çalışması." },
+            { title: "Son Kontrol ve Teslim", detail: "Detay temizliği ve teknik kontrollerin ardından mekanın kullanıma açılması." }
+          ]
+        }
+      };
+
+      const tabs = document.querySelectorAll(".scope-tab");
+      const panel = document.getElementById("scope-panel");
+      const headingEl = document.getElementById("scope-heading");
+      const summaryEl = document.getElementById("scope-summary-text");
+      const phasesEl = document.getElementById("scope-phases");
+      const waCtaEl = document.getElementById("scope-wa-cta");
+
+      function renderScope(key) {
+        const data = SCOPES[key] || SCOPES.konut;
+        headingEl.textContent = data.title;
+        summaryEl.textContent = data.summary;
+        waCtaEl.href = "https://wa.me/905382495653?text=" + encodeURIComponent(data.waText);
+
+        phasesEl.innerHTML = data.phases.map(function (phase) {
+          return (
+            '<li class="phase-item">' +
+              '<span class="phase-dot" aria-hidden="true"></span>' +
+              '<div>' +
+                '<div class="phase-title">' + phase.title + '</div>' +
+                '<div class="phase-detail">' + phase.detail + '</div>' +
+              '</div>' +
+            '</li>'
+          );
+        }).join("");
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          const key = tab.getAttribute("data-scope");
+          tabs.forEach(function (t) {
+            t.setAttribute("aria-selected", t === tab ? "true" : "false");
+          });
+          panel.style.animation = "none";
+          void panel.offsetWidth;
+          panel.style.animation = "";
+          renderScope(key);
+        });
+      });
+
+      renderScope("konut");
+
+      // 3. 1-Tap Address Copy with Blurred Icon-Swap + Textarea Fallback
+      const copyBtn = document.getElementById("copy-address-btn");
+      const copyLabel = document.getElementById("copy-address-label");
+      const addressText = "Fatih Sultan Mehmet Bulvarı, Cumhuriyet Mah., Workinton, 16140 Nilüfer/Bursa, Türkiye";
+      let copyTimer = 0;
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        let ok = false;
+        try {
+          ok = document.execCommand("copy");
+        } catch (e) {
+          ok = false;
+        }
+        document.body.removeChild(ta);
+        return ok;
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener("click", async function () {
+          let copied = false;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            try {
+              await navigator.clipboard.writeText(addressText);
+              copied = true;
+            } catch (e) {
+              copied = fallbackCopy(addressText);
+            }
+          } else {
+            copied = fallbackCopy(addressText);
+          }
+
+          if (copied) {
+            copyBtn.setAttribute("data-copied", "true");
+            copyLabel.textContent = "Adres Kopyalandı";
+            if (copyTimer) clearTimeout(copyTimer);
+            copyTimer = setTimeout(function () {
+              copyBtn.setAttribute("data-copied", "false");
+              copyLabel.textContent = "Adresi Kopyala";
+            }, 2400);
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

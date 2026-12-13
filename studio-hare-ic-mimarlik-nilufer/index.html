@@ -1,0 +1,1063 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Studio Hare İç Mimarlık | Nilüfer, Bursa</title>
+  <meta name="description" content="Nilüfer, Bursa merkezli Studio Hare İç Mimarlık: konsept iç mekan ve yenileme projeleri, ofis, kafe ve showroom tasarımı, teknik çizim, aydınlatma ve malzeme danışmanlığı.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      interpolate-size: allow-keywords;
+      --bg: #EDEAE4;
+      --bg: oklch(0.93 0.009 80);
+      --surface: #E2DDD4;
+      --surface: oklch(0.89 0.012 78);
+      --surface-2: #D8CFC2;
+      --surface-2: oklch(0.84 0.018 75);
+      --ink: #181715;
+      --ink: oklch(0.20 0.006 70);
+      --muted: #4E4A45;
+      --muted: oklch(0.41 0.010 70);
+      --accent: #B8522E;
+      --accent: oklch(0.54 0.145 38);
+      --wa: #1B7A43;
+      --wa: oklch(0.51 0.14 148);
+      --wa-hover: #166537;
+      --wa-hover: oklch(0.46 0.135 148);
+      --border: rgb(24 23 21 / 0.12);
+      --border: oklch(0.20 0.006 70 / 0.12);
+      --border-strong: rgb(184 82 46 / 0.42);
+      --border-strong: oklch(0.54 0.145 38 / 0.42);
+      --shadow-card: 0 1px 2px rgb(24 20 16 / 0.06), 0 10px 26px -4px rgb(24 20 16 / 0.07);
+      --font-display: "Oswald", sans-serif;
+      --font-body: "Inter", system-ui, -apple-system, sans-serif;
+      --text-heading: clamp(1.5rem, 2.6vw, 2.25rem);
+      --text-body: 1rem;
+      --text-sm: 0.875rem;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --r-outer: 14px;
+      --pad: 5px;
+      --r-inner: calc(var(--r-outer) - var(--pad));
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.55;
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      text-wrap: balance;
+      font-family: var(--font-display);
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      margin: 0;
+      text-wrap: pretty;
+      font-size: var(--text-body);
+      max-width: 65ch;
+    }
+
+    a { color: inherit; }
+
+    .tnum { font-variant-numeric: tabular-nums; }
+
+    .container {
+      width: min(1240px, calc(100% - 40px));
+      margin-inline: auto;
+    }
+
+    /* Header */
+    .site-header {
+      position: fixed;
+      inset-block-start: 0;
+      inset-inline: 0;
+      z-index: 40;
+      padding-block: 16px;
+      border-bottom: 1px solid transparent;
+      transition: background-color 220ms var(--ease-out), border-color 220ms var(--ease-out), backdrop-filter 220ms var(--ease-out);
+    }
+
+    .site-header[data-scrolled="true"] {
+      background-color: rgb(237 234 228 / 0.90);
+      background-color: oklch(0.93 0.009 80 / 0.90);
+      backdrop-filter: blur(12px);
+      border-bottom-color: var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .nav-group {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--ink);
+      opacity: 0.84;
+      transition: opacity 160ms var(--ease-out), color 160ms var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      opacity: 1;
+      color: var(--accent);
+    }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding-inline: 16px;
+      border-radius: 999px;
+      background-color: var(--ink);
+      color: var(--bg);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      touch-action: manipulation;
+      transition: scale 150ms ease-out, background-color 180ms var(--ease-out);
+    }
+
+    .header-cta:hover { background-color: var(--accent); }
+    .header-cta:active { scale: 0.97; }
+
+    /* Hero - Typographic Maximalism Poster Stage */
+    .hero {
+      position: relative;
+      min-height: 100dvh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-x: clip;
+      overflow-y: hidden;
+      padding-block: 88px 40px;
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 58%;
+      display: block;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        180deg,
+        rgb(237 234 228 / 0.96) 0%,
+        rgb(237 234 228 / 0.86) 30%,
+        rgb(237 234 228 / 0.12) 56%,
+        rgb(237 234 228 / 0.86) 80%,
+        rgb(237 234 228 / 0.96) 100%
+      );
+      background: linear-gradient(
+        180deg in oklch,
+        oklch(0.93 0.009 80 / 0.96) 0%,
+        oklch(0.93 0.009 80 / 0.86) 30%,
+        oklch(0.93 0.009 80 / 0.12) 56%,
+        oklch(0.93 0.009 80 / 0.86) 80%,
+        oklch(0.93 0.009 80 / 0.96) 100%
+      );
+    }
+
+    .hero-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding-top: 12px;
+    }
+
+    .trust-line {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .trust-line .accent-score {
+      color: var(--accent);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.85rem, 7.6vw, 6.25rem);
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      color: var(--ink);
+      max-width: 15ch;
+    }
+
+    .hero h1 .accent-word {
+      color: var(--accent);
+    }
+
+    .hero-bottom {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      padding-top: 24px;
+    }
+
+    .hero-copy {
+      font-size: 1.0625rem;
+      line-height: 1.5;
+      font-weight: 500;
+      color: var(--ink);
+      max-width: 44ch;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 12px 26px;
+      border-radius: 999px;
+      background-color: var(--wa);
+      color: #F7F5F0;
+      font-family: var(--font-body);
+      font-size: var(--text-body);
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid rgb(24 23 21 / 0.12);
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: scale 150ms ease-out, background-color 180ms var(--ease-out);
+    }
+
+    .btn-primary:hover { background-color: var(--wa-hover); }
+    .btn-primary:active { scale: 0.97; }
+
+    /* Sections */
+    .section {
+      padding-block: clamp(56px, 8vw, 96px);
+      scroll-margin-top: 84px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Asymmetric Editorial Scope Section */
+    .asymmetric-grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 48px;
+      align-items: start;
+    }
+
+    .editorial-lead {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .editorial-lead h2 {
+      font-size: var(--text-heading);
+      line-height: 1.18;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .editorial-lead p {
+      color: var(--muted);
+    }
+
+    .studio-hours-note {
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+
+    .scope-panel-wrap {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-outer);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      background-color: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--r-outer);
+      padding: var(--pad);
+      width: 100%;
+    }
+
+    .seg-tab {
+      flex: 1 1 auto;
+      min-height: 48px;
+      padding: 10px 16px;
+      border: 0;
+      border-radius: var(--r-inner);
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: scale 150ms ease-out, background-color 180ms var(--ease-out), color 180ms var(--ease-out);
+    }
+
+    .seg-tab[aria-selected="true"] {
+      background-color: var(--ink);
+      color: var(--bg);
+    }
+
+    .seg-tab:hover:not([aria-selected="true"]) {
+      color: var(--ink);
+    }
+
+    .seg-tab:active { scale: 0.97; }
+
+    .scope-body h3 {
+      font-size: 1.5rem;
+      line-height: 1.18;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+
+    .scope-body p {
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .scope-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .scope-list li {
+      padding-block: 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: var(--text-body);
+      color: var(--ink);
+    }
+
+    /* Hairline Editorial Service Index */
+    .section-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .section-title-row h2 {
+      font-size: var(--text-heading);
+      text-transform: uppercase;
+      line-height: 1.18;
+    }
+
+    .section-title-row p {
+      color: var(--muted);
+    }
+
+    .service-index {
+      border-top: 1px solid var(--border);
+    }
+
+    .service-row {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 24px;
+      padding-block: 26px;
+      border-bottom: 1px solid var(--border);
+      align-items: baseline;
+      transition: background-color 180ms var(--ease-out);
+    }
+
+    .service-row h3 {
+      font-size: 1.375rem;
+      line-height: 1.2;
+      color: var(--ink);
+      transition: color 180ms var(--ease-out);
+    }
+
+    .service-row:hover h3 {
+      color: var(--accent);
+    }
+
+    .service-row p {
+      color: var(--muted);
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      min-height: 56px;
+      padding-block: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      font-size: var(--text-body);
+      font-weight: 600;
+      color: var(--ink);
+      touch-action: manipulation;
+    }
+
+    .faq-item summary::-webkit-details-marker { display: none; }
+
+    .faq-icon {
+      flex-shrink: 0;
+      color: var(--accent);
+      transition: transform 220ms var(--ease-out);
+    }
+
+    .faq-item[open] .faq-icon {
+      transform: rotate(45deg);
+    }
+
+    .faq-body {
+      overflow: hidden;
+      block-size: 0;
+      opacity: 0;
+      transition: block-size 240ms var(--ease-out), opacity 220ms var(--ease-out), content-visibility 240ms allow-discrete;
+    }
+
+    .faq-item[open] .faq-body {
+      block-size: auto;
+      opacity: 1;
+    }
+
+    .faq-body p {
+      padding-bottom: 20px;
+      color: var(--muted);
+    }
+
+    /* Contact & Closing Band */
+    .contact-split {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .address-block {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .address-text {
+      font-family: var(--font-display);
+      font-size: var(--text-heading);
+      line-height: 1.2;
+      color: var(--ink);
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: scale 150ms ease-out, background-color 180ms var(--ease-out), border-color 180ms var(--ease-out);
+    }
+
+    .btn-ghost:hover {
+      background-color: var(--surface-2);
+      border-color: var(--border-strong);
+    }
+
+    .btn-ghost:active { scale: 0.97; }
+
+    /* Blurred Icon Swap */
+    .icon-swap {
+      position: relative;
+      width: 18px;
+      height: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-swap svg {
+      position: absolute;
+      inset: 0;
+      transition: opacity 200ms ease, transform 200ms ease, filter 200ms ease;
+    }
+
+    .icon-swap .icon-active {
+      opacity: 0;
+      transform: scale(0.85);
+      filter: blur(4px);
+    }
+
+    [data-copied="true"] .icon-swap .icon-default {
+      opacity: 0;
+      transform: scale(0.85);
+      filter: blur(4px);
+    }
+
+    [data-copied="true"] .icon-swap .icon-active {
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0);
+      color: var(--accent);
+    }
+
+    .info-table {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--border);
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding-block: 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: var(--text-sm);
+    }
+
+    .info-row dt { color: var(--muted); }
+    .info-row dd {
+      margin: 0;
+      color: var(--ink);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    .info-row dd a {
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1px;
+    }
+
+    .info-row dd a:hover { border-bottom-color: var(--accent); }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding-block: 28px;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mobile-bar {
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      .asymmetric-grid,
+      .service-row,
+      .contact-split {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body { padding-bottom: 76px; }
+      .hero {
+        padding-block: 80px 96px;
+      }
+      .hero-media img {
+        object-position: 48% 58%;
+      }
+      .hero h1 {
+        font-size: clamp(2.5rem, 11vw, 3.6rem);
+      }
+      .mobile-bar {
+        position: fixed;
+        inset-block-end: 0;
+        inset-inline: 0;
+        z-index: 50;
+        display: grid;
+        grid-template-columns: 1.4fr 1fr;
+        gap: 10px;
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+        background-color: rgb(237 234 228 / 0.95);
+        background-color: oklch(0.93 0.009 80 / 0.95);
+        backdrop-filter: blur(12px);
+        border-top: 1px solid var(--border);
+      }
+      .mobile-bar a {
+        min-height: 48px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        font-size: var(--text-sm);
+        font-weight: 600;
+        text-decoration: none;
+        touch-action: manipulation;
+      }
+      .mobile-bar .m-wa {
+        background-color: var(--wa);
+        color: #F7F5F0;
+      }
+      .mobile-bar .m-map {
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+        color: var(--ink);
+      }
+    }
+
+    @media (max-width: 520px) {
+      .nav-links { display: none; }
+      .brand { font-size: 1.25rem; }
+      .scope-panel-wrap { padding: 18px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- ANIMATION_PLAN: {
+    "stage": "stage_1_cold_preview",
+    "archetype": "maximalism",
+    "hooks": [
+      {"id": "hero-poster", "trigger": "load", "effect": "poster_stagger_scale_097"},
+      {"id": "scope-builder", "trigger": "click", "effect": "tab_panel_swap"},
+      {"id": "service-index", "trigger": "scroll_stage2", "effect": "hairline_row_reveal"},
+      {"id": "faq-accordion", "trigger": "toggle", "effect": "interpolate_size_accordion"},
+      {"id": "footer-poster", "trigger": "click", "effect": "blurred_icon_swap"}
+    ]
+  } -->
+
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a class="brand" href="#ust">Studio Hare</a>
+      <nav class="nav-group" aria-label="Ana gezinme">
+        <div class="nav-links">
+          <a href="#kapsam">Kapsam</a>
+          <a href="#projeler">Hizmetler</a>
+          <a href="#sss">SSS</a>
+          <a href="#iletisim">İletişim</a>
+        </div>
+        <a class="header-cta" href="https://wa.me/905417203327" target="_blank" rel="noopener noreferrer">
+          WhatsApp
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="ust">
+    <section class="hero" aria-label="Giriş">
+      <div class="hero-media">
+        <img src="assets/hero.jpg" decoding="sync" fetchpriority="high" alt="Studio Hare İç Mimarlık Nilüfer galeri mekanı">
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="container hero-top" data-anim="hero-poster">
+        <p class="trust-line tnum">
+          Nilüfer, Bursa · <span class="accent-score">4.2★</span> Google Puanı (6 yorum)
+        </p>
+        <h1>Mekana <span class="accent-word">Karakter</span> Katan İç Mimari</h1>
+      </div>
+
+      <div class="container hero-bottom">
+        <p class="hero-copy">
+          Konut yenilemeden ofis ve showroom tasarımına teknik çizim, aydınlatma ve uygulama tek çatı altında.
+        </p>
+        <a class="btn-primary" href="https://wa.me/905417203327" target="_blank" rel="noopener noreferrer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+          WhatsApp ile Randevu Al
+        </a>
+      </div>
+    </section>
+
+    <section class="section" id="kapsam">
+      <div class="container asymmetric-grid">
+        <div class="editorial-lead">
+          <h2>Proje kapsamınızı belirleyin</h2>
+          <p>İhtiyacınız ister kapsamlı bir konut yenilemesi ister ticari showroom veya yalnızca teknik aydınlatma planlaması olsun, çalışma modelimizi seçerek detayları görün.</p>
+          <p class="studio-hours-note tnum">
+            Nilüfer stüdyo saatleri: Pazartesi - Cumartesi 09:00–18:30
+          </p>
+        </div>
+
+        <div class="scope-panel-wrap" data-anim="scope-builder">
+          <div class="segmented" role="tablist" aria-label="Proje türü seçimi">
+            <button class="seg-tab" role="tab" aria-selected="true" data-scope="konut" type="button">Konut &amp; Yenileme</button>
+            <button class="seg-tab" role="tab" aria-selected="false" data-scope="ticari" type="button">Ofis &amp; Showroom</button>
+            <button class="seg-tab" role="tab" aria-selected="false" data-scope="danismanlik" type="button">Aydınlatma &amp; Teknik</button>
+          </div>
+
+          <div class="scope-body" role="tabpanel">
+            <h3 id="scopeTitle">Konsept İç Mekan &amp; Yenileme Projeleri</h3>
+            <p id="scopeDesc">Mevcut yaşam alanlarını güncel ihtiyaçlara göre yeniden planlıyor, malzeme ve doku dengesini netleştirerek uygulamaya hazır hale getiriyoruz.</p>
+            <ul class="scope-list" id="scopeList">
+              <li>Yerleşim planı ve mekansal akış kurgusu</li>
+              <li>Doğal taş, ahşap ve tekstil malzeme seçimleri</li>
+              <li>Saha uygulama takibi ve usta koordinasyonu</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projeler">
+      <div class="container">
+        <div class="section-title-row">
+          <h2>Uzmanlık alanlarımız</h2>
+          <p>Studio Hare İç Mimarlık bünyesinde yürütülen dört ana tasarım ve uygulama başlığı.</p>
+        </div>
+
+        <div class="service-index" data-anim="service-index">
+          <article class="service-row">
+            <h3>Konsept İç Mekan &amp; Yenileme Projeleri</h3>
+            <p>Konut ve yaşam alanlarında yıkım kararlarından son yüzey kaplamalarına kadar tutarlı bir tasarım dili kuruyoruz.</p>
+          </article>
+          <article class="service-row">
+            <h3>Ofis, Kafe &amp; Showroom Tasarımı</h3>
+            <p>Bursa'daki ticari mekanlar için marka kimliğini yansıtan, akustik ve oturma düzeni dengeli mekanlar tasarlıyoruz.</p>
+          </article>
+          <article class="service-row">
+            <h3>Teknik Çizim &amp; Aydınlatma Planlaması</h3>
+            <p>Elektrik, tavan, zemin ve mobilya kesit paftalarını şantiyede hata payını ortadan kaldıracak netlikte hazırlıyoruz.</p>
+          </article>
+          <article class="service-row">
+            <h3>Malzeme Danışmanlığı &amp; Uygulama</h3>
+            <p>Doğru yüzey, armatür ve mobilya tedariğini bütçe ve teslim takvimi doğrultusunda yönetiyoruz.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sss">
+      <div class="container">
+        <div class="section-title-row">
+          <h2>Sıkça sorulan sorular</h2>
+          <p>Nilüfer ofisimizde başlayan proje süreçleri hakkında temel bilgiler.</p>
+        </div>
+
+        <div class="faq-list" data-anim="faq-accordion">
+          <details class="faq-item">
+            <summary>
+              <span>Ofis, kafe veya showroom projeleri ne kadar sürede planlanır?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </summary>
+            <div class="faq-body">
+              <p>Metrekare ve teknik altyapı ihtiyacına bağlı olarak konsept tasarım ve uygulama çizimleri ilk keşif sonrasında belirlenen net iş programıyla tamamlanır.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Aydınlatma ve teknik çizim paketi tek başına alınabilir mi?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </summary>
+            <div class="faq-body">
+              <p>Evet. Uygulama ekibiniz hazırsa yalnızca tavan, elektrik buat, aydınlatma senaryosu ve mobilya imalat çizimlerini içeren teknik proje dosyası hazırlayabiliriz.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Malzeme danışmanlığı neleri kapsıyor?</span>
+              <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </summary>
+            <div class="faq-body">
+              <p>Zemin kaplamaları, duvar dokuları, sabit mobilya kapakları ve aydınlatma armatürlerinin renk, doku ve dayanım uyumunun birlikte seçilmesini kapsar.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="iletisim">
+      <div class="container">
+        <div class="section-title-row">
+          <h2>İletişim ve stüdyo</h2>
+          <p>Projenizi konuşmak için İzmir Yolu üzerindeki ofisimize uğrayabilir veya WhatsApp'tan yazabilirsiniz.</p>
+        </div>
+
+        <div class="contact-split" data-anim="footer-poster">
+          <div class="address-block">
+            <p class="address-text" id="studioAddress">29 Ekim, İzmir Yolu Cd No: 377/C, 16120 Nilüfer/Bursa</p>
+            <div class="action-row">
+              <button class="btn-ghost" id="copyAddressBtn" type="button" data-copied="false">
+                <span class="icon-swap" aria-hidden="true">
+                  <svg class="icon-default" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <svg class="icon-active" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </span>
+                <span id="copyLabel">Adresi Kopyala</span>
+              </button>
+
+              <a class="btn-ghost" href="https://maps.google.com/?cid=18153998343720580087" target="_blank" rel="noopener noreferrer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                Google Haritalar
+              </a>
+
+              <a class="btn-primary" href="https://wa.me/905417203327" target="_blank" rel="noopener noreferrer">
+                WhatsApp ile Yazın
+              </a>
+            </div>
+          </div>
+
+          <dl class="info-table tnum">
+            <div class="info-row">
+              <dt>Telefon</dt>
+              <dd><a href="tel:+905417203327">0541 720 33 27</a></dd>
+            </div>
+            <div class="info-row">
+              <dt>Instagram</dt>
+              <dd><a href="https://instagram.com/hareicmimarlik" target="_blank" rel="noopener noreferrer">@hareicmimarlik</a></dd>
+            </div>
+            <div class="info-row">
+              <dt>Pazartesi - Cumartesi</dt>
+              <dd>09:00–18:30</dd>
+            </div>
+            <div class="info-row">
+              <dt>Pazar</dt>
+              <dd>Kapalı</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Studio Hare İç Mimarlık</span>
+      <span class="tnum">Nilüfer, Bursa · 0541 720 33 27</span>
+    </div>
+  </footer>
+
+  <nav class="mobile-bar" aria-label="Hızlı iletişim">
+    <a class="m-wa" href="https://wa.me/905417203327" target="_blank" rel="noopener noreferrer">WhatsApp Randevu</a>
+    <a class="m-map" href="https://maps.google.com/?cid=18153998343720580087" target="_blank" rel="noopener noreferrer">Yol Tarifi</a>
+  </nav>
+
+  <script>
+    (function () {
+      const header = document.getElementById("siteHeader");
+      const onScroll = () => {
+        if (window.scrollY > 24) {
+          header.setAttribute("data-scrolled", "true");
+        } else {
+          header.removeAttribute("data-scrolled");
+        }
+      };
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      const scopes = {
+        konut: {
+          title: "Konsept İç Mekan & Yenileme Projeleri",
+          desc: "Mevcut yaşam alanlarını güncel ihtiyaçlara göre yeniden planlıyor, malzeme ve doku dengesini netleştirerek uygulamaya hazır hale getiriyoruz.",
+          items: [
+            "Yerleşim planı ve mekansal akış kurgusu",
+            "Doğal taş, ahşap ve tekstil malzeme seçimleri",
+            "Saha uygulama takibi ve usta koordinasyonu"
+          ]
+        },
+        ticari: {
+          title: "Ofis, Kafe & Showroom Tasarımı",
+          desc: "Ticari mekanlarda marka kimliğini öne çıkaran vitrin, servis ve çalışma düzenlerini estetik ve ergonomik ölçülerle kurguluyoruz.",
+          items: [
+            "Fonksiyonel oturma, teşhir ve kasa yerleşimi",
+            "Akustik konfor ve yoğun kullanıma uygun yüzey seçimi",
+            "Uygulama paftaları ve açılış öncesi kontrol"
+          ]
+        },
+        danismanlik: {
+          title: "Teknik Çizim & Aydınlatma Planlaması",
+          desc: "Şantiye aşamasında sürpriz yaşamamak için tavan, elektrik, ıslak hacim ve özel mobilya detaylarını eksiksiz teknik paftalara dönüştürüyoruz.",
+          items: [
+            "Katmanlı aydınlatma ve anahtarlama senaryoları",
+            "Birebir ölçülü sabit mobilya kesit ve görünüşleri",
+            "Malzeme ve ürün tedarik danışmanlığı"
+          ]
+        }
+      };
+
+      const tabs = document.querySelectorAll(".seg-tab");
+      const titleEl = document.getElementById("scopeTitle");
+      const descEl = document.getElementById("scopeDesc");
+      const listEl = document.getElementById("scopeList");
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const key = tab.getAttribute("data-scope");
+          const data = scopes[key];
+          if (!data) return;
+          tabs.forEach((t) => t.setAttribute("aria-selected", t === tab ? "true" : "false"));
+          titleEl.textContent = data.title;
+          descEl.textContent = data.desc;
+          listEl.innerHTML = data.items.map((item) => `<li>${item}</li>`).join("");
+        });
+      });
+
+      const copyBtn = document.getElementById("copyAddressBtn");
+      const copyLabel = document.getElementById("copyLabel");
+      const addressText = document.getElementById("studioAddress").textContent.trim();
+
+      function markCopied() {
+        copyBtn.setAttribute("data-copied", "true");
+        copyLabel.textContent = "Adres Kopyalandı";
+        window.setTimeout(() => {
+          copyBtn.setAttribute("data-copied", "false");
+          copyLabel.textContent = "Adresi Kopyala";
+        }, 2200);
+      }
+
+      copyBtn.addEventListener("click", () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(addressText).then(markCopied).catch(() => {
+            fallbackCopy(addressText);
+          });
+        } else {
+          fallbackCopy(addressText);
+        }
+      });
+
+      function fallbackCopy(text) {
+        const area = document.createElement("textarea");
+        area.value = text;
+        area.setAttribute("readonly", "");
+        area.style.position = "fixed";
+        area.style.opacity = "0";
+        document.body.appendChild(area);
+        area.select();
+        try {
+          document.execCommand("copy");
+          markCopied();
+        } catch (e) {}
+        document.body.removeChild(area);
+      }
+    })();
+  </script>
+</body>
+</html>

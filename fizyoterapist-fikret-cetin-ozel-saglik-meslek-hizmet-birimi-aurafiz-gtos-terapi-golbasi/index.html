@@ -1,0 +1,1459 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fizyoterapist Fikret Çetin Özel Sağlık Meslek Hizmet Birimi (AuraFiz GTOS Terapi) | Gölbaşı, Ankara</title>
+  <meta name="description" content="Gölbaşı, Ankara'da Fzt. Fikret Çetin yönetimindeki AuraFiz GTOS Terapi ile ameliyatsız omurga değerlendirmesi, GTOS Terapi, bel ve boyun fıtığı rehabilitasyonu ve manuel terapi.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      interpolate-size: allow-keywords;
+
+      /* Hex fallbacks */
+      --bg: #EAF2EC;
+      --surface: #DDE8E0;
+      --surface-elevated: #F3F8F4;
+      --ink: #122B22;
+      --ink-muted: #355346;
+      --accent: #166B4F;
+      --accent-hover: #125840;
+      --oak: #8A5C38;
+      --wa: #15803D;
+      --wa-hover: #126B33;
+      --border: rgba(18, 43, 34, 0.12);
+      --border-strong: rgba(18, 43, 34, 0.22);
+      --header-scrolled: rgba(234, 242, 236, 0.92);
+      --shadow-card: 0 1px 2px rgba(18, 43, 34, 0.06), 0 12px 28px -6px rgba(18, 43, 34, 0.08);
+      --shadow-stage: 0 2px 6px rgba(18, 43, 34, 0.06), 0 24px 48px -14px rgba(18, 43, 34, 0.14);
+
+      /* Typography (2 families total, 3 body sizes below hero) */
+      --font-display: "Newsreader", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+
+      --text-h2: clamp(1.625rem, 2.8vw, 2.25rem);
+      --text-body: 1.0625rem;
+      --text-sm: 0.875rem;
+
+      /* Radii & Motion */
+      --r-outer: 16px;
+      --pad: 5px;
+      --r-inner: calc(var(--r-outer) - var(--pad));
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --dur-micro: 180ms;
+      --dur-enter: 320ms;
+    }
+
+    @supports (color: oklch(0.95 0.014 148)) {
+      :root {
+        --bg: oklch(0.95 0.014 148);
+        --surface: oklch(0.91 0.018 148);
+        --surface-elevated: oklch(0.97 0.010 148);
+        --ink: oklch(0.24 0.040 162);
+        --ink-muted: oklch(0.40 0.036 160);
+        --accent: oklch(0.47 0.095 162);
+        --accent-hover: oklch(0.40 0.095 162);
+        --oak: oklch(0.50 0.075 55);
+        --wa: oklch(0.51 0.140 148);
+        --wa-hover: oklch(0.45 0.140 148);
+        --border: oklch(0.24 0.040 162 / 0.12);
+        --border-strong: oklch(0.24 0.040 162 / 0.22);
+        --header-scrolled: oklch(0.95 0.014 148 / 0.92);
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      overflow-x: clip;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: var(--text-body);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      text-wrap: balance;
+      color: var(--ink);
+    }
+
+    p {
+      margin: 0;
+      text-wrap: pretty;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: min(100% - 32px, 1180px);
+      margin-inline: auto;
+    }
+
+    section[id] {
+      scroll-margin-top: 84px;
+    }
+
+    /* Borderless Header bleeding over y = 0 hero canvas */
+    .site-header {
+      position: fixed;
+      inset-block-start: 0;
+      inset-inline: 0;
+      z-index: 40;
+      padding-block: 14px;
+      border-bottom: 1px solid transparent;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), backdrop-filter var(--dur-micro) var(--ease-out);
+    }
+
+    .site-header.is-scrolled {
+      background-color: var(--header-scrolled);
+      border-bottom-color: var(--border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      white-space: nowrap;
+      color: var(--ink);
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      text-decoration: none;
+      color: var(--ink-muted);
+      padding-block: 8px;
+      transition: color var(--dur-micro) var(--ease-out);
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--ink);
+    }
+
+    .header-action {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding-inline: 14px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--accent);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      white-space: nowrap;
+      touch-action: manipulation;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), scale 150ms ease-out;
+    }
+
+    .header-action:hover,
+    .header-action:focus-visible {
+      background-color: var(--surface);
+      border-color: var(--accent);
+    }
+
+    .header-action:active {
+      scale: 0.97;
+    }
+
+    @media (min-width: 768px) {
+      .nav-links {
+        display: flex;
+      }
+      .header-action {
+        min-height: 44px;
+        padding-inline: 18px;
+      }
+    }
+
+    /* Tactile Buttons */
+    .btn-wa,
+    .btn-ghost,
+    .seg-tab,
+    .copy-btn {
+      font-family: var(--font-sans);
+      touch-action: manipulation;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out), scale 150ms ease-out;
+    }
+
+    .btn-wa:active,
+    .btn-ghost:active,
+    .seg-tab:active,
+    .copy-btn:active {
+      scale: 0.97;
+    }
+
+    .btn-wa {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background-color: var(--wa);
+      color: #F4FAF6;
+      font-size: var(--text-body);
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 2px 6px rgba(18, 43, 34, 0.14);
+    }
+
+    .btn-wa:hover,
+    .btn-wa:focus-visible {
+      background-color: var(--wa-hover);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background-color: transparent;
+      color: var(--ink);
+      font-size: var(--text-body);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .btn-ghost:hover,
+    .btn-ghost:focus-visible {
+      background-color: var(--surface);
+      border-color: var(--accent);
+    }
+
+    /* Hero: Centered Mint-Sage Sanctuary + Wide Stage */
+    .hero {
+      position: relative;
+      overflow-x: clip;
+      padding-block-start: clamp(74px, 7.5vw, 86px);
+      padding-block-end: clamp(36px, 4.5vw, 56px);
+      background:
+        radial-gradient(960px 480px at 50% 0%, #F4F9F5 0%, transparent 72%),
+        var(--bg);
+      background:
+        radial-gradient(960px 480px at 50% 0% in oklch, oklch(0.98 0.008 148) 0%, transparent 72%),
+        var(--bg);
+    }
+
+    .hero-copy-block {
+      max-width: 960px;
+      margin-inline: auto;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-trust-line {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 12px;
+      margin-bottom: 8px;
+      letter-spacing: 0.01em;
+    }
+
+    .hero h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2.1rem, 4.35vw, 3.85rem);
+      font-weight: 500;
+      line-height: 1.03;
+      letter-spacing: -0.025em;
+      max-width: 24ch;
+    }
+
+    .hero-sub {
+      margin-top: 4px;
+      max-width: 54ch;
+      font-size: var(--text-body);
+      color: var(--ink-muted);
+    }
+
+    .hero-cta-wrap {
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-legal-note {
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+
+    .hero-stage {
+      width: min(94%, 1320px);
+      margin: clamp(20px, 2.8vw, 28px) auto 0;
+      border-radius: clamp(16px, 2vw, 24px);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      box-shadow: var(--shadow-stage);
+    }
+
+    .hero-stage img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      object-position: center 65%;
+    }
+
+    @media (min-width: 768px) {
+      .hero-stage img {
+        aspect-ratio: 16 / 7.4;
+        object-position: center 75%;
+      }
+    }
+
+    /* Section Base */
+    .section {
+      padding-block: clamp(52px, 7vw, 92px);
+      border-top: 1px solid var(--border);
+    }
+
+    .section-surface {
+      background-color: var(--surface);
+    }
+
+    .section-head {
+      max-width: 66ch;
+    }
+
+    .section-head h2 {
+      font-family: var(--font-display);
+      font-size: var(--text-h2);
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head p {
+      margin-top: 10px;
+      color: var(--ink-muted);
+    }
+
+    /* Interactive Segmented Protocol Switcher (Zero nested card cages) */
+    .segmented-shell {
+      margin-top: 28px;
+      padding: var(--pad);
+      border-radius: var(--r-outer);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    @media (min-width: 820px) {
+      .segmented-shell {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .seg-tab {
+      min-height: 48px;
+      padding: 10px 14px;
+      border: 1px solid transparent;
+      border-radius: var(--r-inner);
+      background-color: transparent;
+      color: var(--ink-muted);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      text-align: center;
+      line-height: 1.25;
+    }
+
+    .seg-tab:hover,
+    .seg-tab:focus-visible {
+      color: var(--ink);
+      background-color: rgba(243, 248, 244, 0.55);
+    }
+
+    .seg-tab[aria-selected="true"] {
+      background-color: var(--surface-elevated);
+      color: var(--ink);
+      border-color: var(--border);
+      box-shadow: 0 1px 2px rgba(18, 43, 34, 0.08);
+    }
+
+    .protocol-panel {
+      margin-top: 28px;
+      border-top: 1px solid var(--border-strong);
+      border-bottom: 1px solid var(--border-strong);
+      padding-block: clamp(24px, 3.5vw, 38px);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      transition: opacity var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .protocol-panel.is-switching {
+      opacity: 0.45;
+      transform: translateY(4px);
+    }
+
+    @media (min-width: 900px) {
+      .protocol-panel {
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+        gap: 48px;
+        align-items: start;
+      }
+    }
+
+    .protocol-summary h3 {
+      font-size: var(--text-body);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+    }
+
+    .protocol-summary p {
+      margin-top: 10px;
+      color: var(--ink-muted);
+      max-width: 58ch;
+    }
+
+    .protocol-meta {
+      margin-top: 20px;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 560px) {
+      .protocol-meta {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+    }
+
+    .meta-label {
+      display: block;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+
+    .meta-value {
+      display: block;
+      margin-top: 2px;
+      font-size: var(--text-body);
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .protocol-cta-row {
+      margin-top: 24px;
+    }
+
+    .protocol-steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--border);
+    }
+
+    .protocol-steps li {
+      padding-block: 16px;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 28px minmax(0, 1fr);
+      gap: 12px;
+      align-items: baseline;
+    }
+
+    .step-index {
+      font-size: var(--text-sm);
+      font-weight: 700;
+      color: var(--oak);
+    }
+
+    .step-title {
+      display: block;
+      font-size: var(--text-body);
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .step-desc {
+      display: block;
+      margin-top: 4px;
+      font-size: var(--text-body);
+      color: var(--ink-muted);
+    }
+
+    /* Clinical Method & Services Hairline Split */
+    .approach-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    @media (min-width: 900px) {
+      .approach-grid {
+        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.15fr);
+        gap: 56px;
+        align-items: start;
+      }
+    }
+
+    .approach-copy h2 {
+      font-family: var(--font-display);
+      font-size: var(--text-h2);
+      font-weight: 500;
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+
+    .approach-copy p {
+      margin-top: 14px;
+      color: var(--ink-muted);
+      max-width: 52ch;
+    }
+
+    .approach-oak-note {
+      margin-top: 20px;
+      padding-left: 16px;
+      border-left: 2px solid var(--oak);
+      font-size: var(--text-body);
+      color: var(--ink);
+    }
+
+    .service-ledger {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--border-strong);
+    }
+
+    .service-ledger li {
+      padding-block: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .service-ledger h3 {
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .service-ledger p {
+      margin-top: 4px;
+      color: var(--ink-muted);
+      max-width: 58ch;
+    }
+
+    /* Smooth FAQ Accordion (interpolate-size: allow-keywords) */
+    .faq-list {
+      margin-top: 26px;
+      border-top: 1px solid var(--border-strong);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      min-height: 48px;
+      padding-block: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      touch-action: manipulation;
+      font-size: var(--text-body);
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-chevron {
+      flex-shrink: 0;
+      color: var(--accent);
+      transition: transform 220ms var(--ease-out);
+    }
+
+    .faq-item[open] .faq-chevron {
+      transform: rotate(45deg);
+    }
+
+    .faq-item::details-content {
+      block-size: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: block-size 260ms var(--ease-out), opacity 220ms var(--ease-out), content-visibility 260ms allow-discrete;
+    }
+
+    .faq-item[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+
+    .faq-answer {
+      padding-bottom: 18px;
+      max-width: 64ch;
+      color: var(--ink-muted);
+    }
+
+    /* Location, Copy Address & Contact Band */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+    }
+
+    @media (min-width: 900px) {
+      .contact-grid {
+        grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+        gap: 48px;
+        align-items: start;
+      }
+    }
+
+    .contact-list {
+      margin-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    .contact-row {
+      padding-block: 14px;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4px;
+    }
+
+    @media (min-width: 560px) {
+      .contact-row {
+        grid-template-columns: 150px minmax(0, 1fr);
+        gap: 16px;
+        align-items: baseline;
+      }
+    }
+
+    .contact-key {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .contact-val {
+      font-size: var(--text-body);
+      color: var(--ink);
+    }
+
+    .contact-val a {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--border-strong);
+      transition: text-decoration-color var(--dur-micro) var(--ease-out);
+    }
+
+    .contact-val a:hover {
+      text-decoration-color: var(--accent);
+    }
+
+    .contact-actions {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface-elevated);
+      color: var(--ink);
+      font-size: var(--text-body);
+      font-weight: 600;
+    }
+
+    .copy-btn:hover,
+    .copy-btn:focus-visible {
+      border-color: var(--accent);
+      background-color: var(--surface);
+    }
+
+    .copy-btn[data-copied="true"] {
+      border-color: var(--wa);
+      color: var(--wa);
+    }
+
+    .icon-swap {
+      position: relative;
+      width: 18px;
+      height: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-swap svg {
+      position: absolute;
+      inset: 0;
+      transition: opacity 200ms ease, transform 200ms ease, filter 200ms ease;
+    }
+
+    .icon-swap .icon-active {
+      opacity: 0;
+      transform: scale(0.85);
+      filter: blur(4px);
+    }
+
+    .copy-btn[data-copied="true"] .icon-swap .icon-default {
+      opacity: 0;
+      transform: scale(0.85);
+      filter: blur(4px);
+    }
+
+    .copy-btn[data-copied="true"] .icon-swap .icon-active {
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0);
+    }
+
+    .appointment-box {
+      padding: clamp(24px, 3vw, 34px);
+      border-radius: var(--r-outer);
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-card);
+    }
+
+    .appointment-box h3 {
+      font-size: var(--text-body);
+      font-weight: 700;
+    }
+
+    .appointment-box p {
+      margin-top: 10px;
+      color: var(--ink-muted);
+    }
+
+    .appointment-rating {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .appointment-box .btn-wa {
+      margin-top: 20px;
+      width: 100%;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding-block: 32px calc(92px + env(safe-area-inset-bottom));
+      background-color: var(--bg);
+    }
+
+    @media (min-width: 768px) {
+      .site-footer {
+        padding-block: 36px;
+      }
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-title {
+      font-family: var(--font-display);
+      font-size: var(--text-body);
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .footer-meta {
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+
+    /* Sticky Mobile Thumb-Zone Bar */
+    .mobile-bar {
+      position: fixed;
+      inset-block-end: 0;
+      inset-inline: 0;
+      z-index: 45;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      background-color: var(--header-scrolled);
+      border-top: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    .mobile-bar .btn-wa {
+      padding-inline: 16px;
+      font-size: var(--text-sm);
+    }
+
+    .mobile-bar .btn-ghost {
+      padding-inline: 16px;
+      font-size: var(--text-sm);
+      background-color: var(--surface-elevated);
+    }
+
+    @media (min-width: 768px) {
+      .mobile-bar {
+        display: none;
+      }
+    }
+
+    /* Stage 1 QA-Safe Hero Entrances (never gated at opacity: 0 on scroll) */
+    @keyframes heroSoftRise {
+      from {
+        opacity: 0;
+        transform: scale(0.97) translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    [data-anim="hero-headline"] {
+      animation: heroSoftRise var(--dur-enter) var(--ease-out) backwards;
+    }
+
+    [data-anim="hero-copy"] {
+      animation: heroSoftRise var(--dur-enter) var(--ease-out) 70ms backwards;
+    }
+
+    [data-anim="hero-media"] {
+      animation: heroSoftRise var(--dur-enter) var(--ease-out) 110ms backwards;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      [data-anim="hero-headline"],
+      [data-anim="hero-copy"],
+      [data-anim="hero-media"] {
+        animation: none;
+      }
+      .site-header,
+      .btn-wa,
+      .btn-ghost,
+      .seg-tab,
+      .copy-btn,
+      .protocol-panel,
+      .faq-chevron,
+      .faq-item::details-content,
+      .icon-swap svg {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#ust" class="brand">AuraFiz GTOS Terapi</a>
+      <nav class="nav-links" aria-label="Sayfa gezintisi">
+        <a href="#protokoller">Protokoller</a>
+        <a href="#yaklasim">Yaklaşım</a>
+        <a href="#sss">S.S.S.</a>
+        <a href="#iletisim">İletişim</a>
+      </nav>
+      <a href="https://wa.me/905374900694" class="header-action" target="_blank" rel="noopener noreferrer">Ön Görüşme</a>
+    </div>
+  </header>
+
+  <main id="ust">
+    <section class="hero">
+      <div class="container hero-copy-block">
+        <h1 data-anim="hero-headline">Gölbaşı'nda Ameliyatsız Omurga ve GTOS Terapi Yaklaşımı</h1>
+        <div data-anim="hero-copy">
+          <p class="hero-trust-line tabular">Gölbaşı, Ankara · 5.0★ (41 Yorum)</p>
+          <p class="hero-sub">Fzt. Fikret Çetin yönetimindeki AuraFiz ile ağrı kaynağına odaklı değerlendirme ve kişiye özel terapi seansları.</p>
+          <div class="hero-cta-wrap">
+            <a class="btn-wa" href="https://wa.me/905374900694?text=Merhaba%2C%20AuraFiz%20GTOS%20Terapi%20hakk%C4%B1nda%20%C3%B6n%20g%C3%B6r%C3%BC%C5%9Fme%20randevusu%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">
+              <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+              <span>WhatsApp Ön Görüşme</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <figure class="hero-stage" data-anim="hero-media">
+        <img src="assets/therapy-sanctuary.jpg" alt="AuraFiz GTOS Terapi Gölbaşı kliniğinde gün ışığı alan doğal meşe ve adaçayı yeşili tedavi odası">
+      </figure>
+    </section>
+
+    <section class="section" id="protokoller" data-anim="protocol-switcher">
+      <div class="container">
+        <div class="section-head">
+          <h2>Şikayetinize göre değerlendirme protokolü</h2>
+          <p>Uygulama alanını seçerek ilk değerlendirme akışını ve doğrudan ön görüşme mesajını inceleyebilirsiniz.</p>
+        </div>
+
+        <div class="segmented-shell" role="tablist" aria-label="Fizyoterapi protokolleri">
+          <button type="button" class="seg-tab" role="tab" aria-selected="true" data-protocol="gtos">GTOS Terapi</button>
+          <button type="button" class="seg-tab" role="tab" aria-selected="false" data-protocol="fitik">Bel &amp; Boyun Fıtığı</button>
+          <button type="button" class="seg-tab" role="tab" aria-selected="false" data-protocol="manuel">Manuel Terapi</button>
+          <button type="button" class="seg-tab" role="tab" aria-selected="false" data-protocol="program">Kişiye Özel Program</button>
+        </div>
+
+        <div class="protocol-panel" id="protocol-panel" role="tabpanel" aria-live="polite" data-anim="protocol-panel">
+          <div class="protocol-summary">
+            <h3 id="proto-title">GTOS Terapi Protokolü</h3>
+            <p id="proto-desc">Yumuşak doku kaynaklı spazm, tetik nokta ve hareket kısıtlılıklarında non-invaziv nöromüsküler gevşeme protokolü uygulanır.</p>
+            <div class="protocol-meta">
+              <div>
+                <span class="meta-label">Önerilen Seans Süresi</span>
+                <span class="meta-value tabular" id="proto-duration">45 dakika</span>
+              </div>
+              <div>
+                <span class="meta-label">Değerlendirme Odağı</span>
+                <span class="meta-value" id="proto-focus">Kas iskelet ve sinir doku uyumu</span>
+              </div>
+            </div>
+            <div class="protocol-cta-row">
+              <a id="proto-wa" class="btn-wa" href="https://wa.me/905374900694?text=Merhaba%2C%20GTOS%20Terapi%20protokol%C3%BC%20hakk%C4%B1nda%20%C3%B6n%20g%C3%B6r%C3%BC%C5%9Fme%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">
+                <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                </svg>
+                <span id="proto-wa-label">GTOS Terapi için Bilgi Al</span>
+              </a>
+            </div>
+          </div>
+
+          <ol class="protocol-steps" id="proto-steps">
+            <li>
+              <span class="step-index tabular">1.</span>
+              <div>
+                <span class="step-title">Fiziksel Muayene ve Ağrı Haritalama</span>
+                <span class="step-desc">Doku sertliği, hareket açıklığı ve duruş dengesi seans başında ölçülür.</span>
+              </div>
+            </li>
+            <li>
+              <span class="step-index tabular">2.</span>
+              <div>
+                <span class="step-title">GTOS Tekniği ile Derin Doku Uygulaması</span>
+                <span class="step-desc">Cerrahi müdahale veya ilaç olmadan gerilim odağına kontrollü basınç uygulanır.</span>
+              </div>
+            </li>
+            <li>
+              <span class="step-index tabular">3.</span>
+              <div>
+                <span class="step-title">Koruyucu Hareket Planı</span>
+                <span class="step-desc">Seans sonrası kazanılan hareket aralığını korumak için günlük ergonomik öneriler paylaşılır.</span>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-surface" id="yaklasim" data-anim="clinical-approach">
+      <div class="container approach-grid">
+        <div class="approach-copy">
+          <h2>Sakin klinik ortamda birebir fizyoterapi takibi</h2>
+          <p>Fizyoterapist Fikret Çetin Özel Sağlık Meslek Hizmet Birimi (AuraFiz GTOS Terapi), Gölbaşı'nda her danışana ayrılmış sessiz ve düzenli bir tedavi atmosferi sunar.</p>
+          <p class="approach-oak-note">Her seans kalabalık cihaz salonları yerine doğrudan fizyoterapist değerlendirmesi ve birebir uygulamaya ayrılır.</p>
+        </div>
+
+        <ul class="service-ledger" aria-label="Sunulan fizyoterapi hizmetleri">
+          <li>
+            <h3>GTOS Terapi</h3>
+            <p>Kas, fasya ve sinir dokusundaki kronik gerginlikleri hedefleyen ameliyatsız özel terapi yaklaşımı.</p>
+          </li>
+          <li>
+            <h3>Bel ve Boyun Fıtığı Rehabilitasyonu</h3>
+            <p>Omurga üzerindeki mekanik baskıyı azaltmaya ve günlük hareket güvenini artırmaya yönelik seanslar.</p>
+          </li>
+          <li>
+            <h3>Manuel Terapi</h3>
+            <p>Eklem kısıtlılıkları ve yumuşak doku blokajları için tamamen el ile uygulanan hassas mobilizasyon teknikleri.</p>
+          </li>
+          <li>
+            <h3>Kişiye Özel Fizyoterapi Programı</h3>
+            <p>Meslek duruşu, ağrı geçmişi ve fiziksel hedeflere göre aşamalı olarak güncellenen egzersiz planlaması.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="sss" data-anim="faq-accordion">
+      <div class="container">
+        <div class="section-head">
+          <h2>Sıkça sorulan sorular</h2>
+          <p>İlk ziyaret ve seans planlaması hakkında en sık merak edilen başlıklar.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>
+              <span>GTOS Terapi ve manuel terapi seansları nasıl planlanır?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              <p>İlk randevuda ayrıntılı fiziksel değerlendirme yapılır. Şikayetin kaynağına göre GTOS Terapi, manuel terapi veya kişiye özel egzersiz programı belirlenir.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Bel ve boyun fıtığı şikayetlerinde ön görüşme gerekli midir?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              <p>Evet. Mevcut bulgularınızı ve günlük hareket kısıtlarınızı doğru değerlendirebilmek için randevu öncesinde kısa bir WhatsApp ön görüşmesi yapılır.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Çalışma saatleriniz ve randevu düzeniniz nasıldır?</span>
+              <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              <p class="tabular">Pazartesi–Cumartesi: 11:00–21:00 saatleri arasında yalnızca randevulu birebir seanslar düzenlenir. Pazar günleri birimimiz kapalıdır.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="iletisim" data-anim="location-band">
+      <div class="container contact-grid">
+        <div>
+          <div class="section-head">
+            <h2>Gölbaşı'nda kolay ulaşım</h2>
+            <p>Seğmenler Mahallesi, Cumhuriyet Caddesi üzerindeki birimimize tek dokunuşla yol tarifi alabilirsiniz.</p>
+          </div>
+
+          <div class="contact-list">
+            <div class="contact-row">
+              <span class="contact-key">Adres</span>
+              <span class="contact-val" id="clinic-address">Seğmenler Mah., Cumhuriyet Cad. No:86/A-B, 06830 Gölbaşı/Ankara</span>
+            </div>
+            <div class="contact-row">
+              <span class="contact-key">Çalışma Saatleri</span>
+              <span class="contact-val tabular">Pazartesi–Cumartesi: 11:00–21:00 · Pazar: Kapalı</span>
+            </div>
+            <div class="contact-row">
+              <span class="contact-key">Telefon / WhatsApp</span>
+              <span class="contact-val tabular"><a href="tel:+905374900694">+90 537 490 06 94</a></span>
+            </div>
+            <div class="contact-row">
+              <span class="contact-key">E-posta</span>
+              <span class="contact-val"><a href="mailto:aurafizyoterapi@gmail.com">aurafizyoterapi@gmail.com</a></span>
+            </div>
+          </div>
+
+          <div class="contact-actions">
+            <button type="button" class="copy-btn" id="copy-address-btn" data-copied="false" aria-live="polite">
+              <span class="icon-swap" aria-hidden="true">
+                <svg class="icon-default" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <svg class="icon-active" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12"></polyline>
+                </svg>
+              </span>
+              <span id="copy-btn-label">Adresi Kopyala</span>
+            </button>
+
+            <a class="btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Fizyoterapist%20Fikret%20%C3%87etin%20%C3%96zel%20Sa%C4%9Fl%C4%B1k%20Meslek%20Hizmet%20Birimi%20G%C3%B6lba%C5%9F%C4%B1%20Ankara" target="_blank" rel="noopener noreferrer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+              <span>Google Haritalar'da Aç</span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="appointment-box" aria-label="Randevu ve değerlendirme özeti">
+          <h3>Ön Değerlendirme ve Randevu</h3>
+          <p>Bel, boyun veya kas iskelet şikayetlerinizi kısaca paylaşarak uygun seans saatleri hakkında doğrudan yanıt alabilirsiniz.</p>
+          <p class="appointment-rating tabular">Google Değerlendirmesi: 5.0★ (41 Yorum)</p>
+          <a class="btn-wa" href="https://wa.me/905374900694?text=Merhaba%2C%20Fizyoterapist%20Fikret%20%C3%87etin%20AuraFiz%20GTOS%20Terapi%20i%C3%A7in%20randevu%20olu%C5%9Fturmak%20istiyorum." target="_blank" rel="noopener noreferrer">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+            <span>WhatsApp ile Randevu Al</span>
+          </a>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-title">Fizyoterapist Fikret Çetin Özel Sağlık Meslek Hizmet Birimi (AuraFiz GTOS Terapi)</p>
+      <p class="footer-meta tabular">Seğmenler Mah., Cumhuriyet Cad. No:86/A-B, 06830 Gölbaşı/Ankara · Pazartesi–Cumartesi: 11:00–21:00 · Pazar: Kapalı</p>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" aria-label="Hızlı mobil iletişim">
+    <a class="btn-wa" href="https://wa.me/905374900694?text=Merhaba%2C%20AuraFiz%20GTOS%20Terapi%20hakk%C4%B1nda%20%C3%B6n%20g%C3%B6r%C3%BC%C5%9Fme%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+      </svg>
+      <span>WhatsApp Ön Görüşme</span>
+    </a>
+    <a class="btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Fizyoterapist%20Fikret%20%C3%87etin%20%C3%96zel%20Sa%C4%9Fl%C4%B1k%20Meslek%20Hizmet%20Birimi%20G%C3%B6lba%C5%9F%C4%B1%20Ankara" target="_blank" rel="noopener noreferrer">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+        <circle cx="12" cy="10" r="3"></circle>
+      </svg>
+      <span>Yol Tarifi</span>
+    </a>
+  </div>
+
+  <!-- ANIMATION_PLAN: {
+    "stage": "stage_1_cold_preview",
+    "cadence": "Calm architectural reveal matching sunlit sage plaster and natural oak interior",
+    "reducedMotionRule": "@media (prefers-reduced-motion: reduce) removes keyframes and transitions while keeping every section visible at opacity: 1",
+    "cssTokens": {
+      "durationMicro": "180ms",
+      "durationEntrance": "320ms",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+    },
+    "targets": [
+      {
+        "hook": "hero-headline",
+        "stage1Behavior": "Initial load 320ms scale(0.97) + translateY(8px) to rest via CSS keyframes backwards",
+        "stage2Behavior": "Staggered line reveal with slight letter-spacing settle on initial paint",
+        "properties": ["opacity", "transform"]
+      },
+      {
+        "hook": "hero-copy",
+        "stage1Behavior": "70ms staggered CSS reveal with tactile 0.97 active press on primary WhatsApp button",
+        "stage2Behavior": "Sequenced follow-through entrance synchronized with hero-headline",
+        "properties": ["opacity", "transform"]
+      },
+      {
+        "hook": "hero-media",
+        "stage1Behavior": "110ms staggered reveal anchoring the wide studio photograph above the fold",
+        "stage2Behavior": "Subtle scroll-linked vertical parallax within container bounds (<= 24px)",
+        "properties": ["opacity", "transform"]
+      },
+      {
+        "hook": "protocol-switcher",
+        "stage1Behavior": "Segmented tabs switch active indicator cleanly with 180ms color/border transition and scale(0.97) press",
+        "stage2Behavior": "Animated sliding indicator pill inside segmented-shell using transform",
+        "properties": ["transform", "background-color", "border-color"]
+      },
+      {
+        "hook": "protocol-panel",
+        "stage1Behavior": "Crisp 180ms opacity and 4px vertical settle when switching between the 4 protocols",
+        "stage2Behavior": "Directional +/-16px horizontal slide based on previous vs next tab index",
+        "properties": ["opacity", "transform"]
+      },
+      {
+        "hook": "clinical-approach",
+        "stage1Behavior": "Static at opacity: 1 for instant mobile readability and clean hairline rhythm",
+        "stage2Behavior": "Sequential stagger across the 4 hairline service ledger rows on viewport entry",
+        "properties": ["opacity", "transform"]
+      },
+      {
+        "hook": "faq-accordion",
+        "stage1Behavior": "Native details disclosure with interpolate-size: allow-keywords and 220ms plus-icon rotation",
+        "stage2Behavior": "Retains native smooth block-size disclosure with subtle answer stagger",
+        "properties": ["block-size", "opacity", "transform"]
+      },
+      {
+        "hook": "location-band",
+        "stage1Behavior": "Blurred 4px icon-swap feedback on 1-tap Adresi Kopyala button",
+        "stage2Behavior": "Staggered entrance for contact rows paired with blurred copy confirmation",
+        "properties": ["opacity", "transform", "filter"]
+      }
+    ]
+  } -->
+
+  <script>
+    (function () {
+      const header = document.getElementById("site-header");
+      const updateHeader = () => {
+        if (!header) return;
+        header.classList.toggle("is-scrolled", window.scrollY > 18);
+      };
+      window.addEventListener("scroll", updateHeader, { passive: true });
+      updateHeader();
+
+      const protocols = {
+        gtos: {
+          title: "GTOS Terapi Protokolü",
+          desc: "Yumuşak doku kaynaklı spazm, tetik nokta ve hareket kısıtlılıklarında non-invaziv nöromüsküler gevşeme protokolü uygulanır.",
+          duration: "45 dakika",
+          focus: "Kas iskelet ve sinir doku uyumu",
+          waLabel: "GTOS Terapi için Bilgi Al",
+          waText: "Merhaba, GTOS Terapi protokolü hakkında ön görüşme almak istiyorum.",
+          steps: [
+            {
+              title: "Fiziksel Muayene ve Ağrı Haritalama",
+              desc: "Doku sertliği, hareket açıklığı ve duruş dengesi seans başında ölçülür."
+            },
+            {
+              title: "GTOS Tekniği ile Derin Doku Uygulaması",
+              desc: "Cerrahi müdahale veya ilaç olmadan gerilim odağına kontrollü basınç uygulanır."
+            },
+            {
+              title: "Koruyucu Hareket Planı",
+              desc: "Seans sonrası kazanılan hareket aralığını korumak için günlük ergonomik öneriler paylaşılır."
+            }
+          ]
+        },
+        fitik: {
+          title: "Bel ve Boyun Fıtığı Rehabilitasyonu",
+          desc: "Omurga segmentlerindeki mekanik yüklenmeyi azaltmaya ve sinir kökü hassasiyetini yönetmeye odaklı aşamalı takip yürütülür.",
+          duration: "50 dakika",
+          focus: "Omurga stabilizasyonu ve ağrı kontrolü",
+          waLabel: "Fıtık Rehabilitasyonu için Bilgi Al",
+          waText: "Merhaba, Bel ve Boyun Fıtığı Rehabilitasyonu hakkında ön görüşme almak istiyorum.",
+          steps: [
+            {
+              title: "Rapor ve Hareket Sınırı İncelemesi",
+              desc: "Mevcut MR bulguları ile günlük oturma, eğilme ve uyku konforu birlikte değerlendirilir."
+            },
+            {
+              title: "Dekompresyon ve Yük Azaltma Seansı",
+              desc: "Çevre kas spazmını çözen yumuşak doku ve kontrollü mobilizasyon teknikleri uygulanır."
+            },
+            {
+              title: "Güvenli Yüklenme Egzersizleri",
+              desc: "Bel ve boyun derin stabilizatör kaslarını destekleyen bireysel ev rutini verilir."
+            }
+          ]
+        },
+        manuel: {
+          title: "Manuel Terapi Protokolü",
+          desc: "Eklem sertliği, blokaj ve postür kaynaklı mekanik ağrılarda cihaz kullanmadan el ile hassas mobilizasyon uygulanır.",
+          duration: "45 dakika",
+          focus: "Eklem hareket açıklığı ve doku esnekliği",
+          waLabel: "Manuel Terapi için Bilgi Al",
+          waText: "Merhaba, Manuel Terapi seansları hakkında ön görüşme almak istiyorum.",
+          steps: [
+            {
+              title: "Biyomekanik Eklem Analizi",
+              desc: "Hareket sırasında kısıtlanan eklem açıları ve telafi eden kas grupları tespit edilir."
+            },
+            {
+              title: "El ile Mobilizasyon ve Gevşetme",
+              desc: "Kişinin toleransına uygun hız ve derinlikte eklem kaydırma ve fasya gevşetme yapılır."
+            },
+            {
+              title: "Aktivasyon ve Duruş Düzeltme",
+              desc: "Açılan hareket açıklığının korunması için hedef kas grupları aktive edilir."
+            }
+          ]
+        },
+        program: {
+          title: "Kişiye Özel Fizyoterapi Programı",
+          desc: "Masa başı çalışma, spor sonrası yüklenme veya kronik ağrı öyküsüne göre haftalık takip ritmi sıfırdan kurgulanır.",
+          duration: "50 dakika",
+          focus: "Kişisel kapasite ve uzun vadeli koruma",
+          waLabel: "Kişiye Özel Program için Bilgi Al",
+          waText: "Merhaba, Kişiye Özel Fizyoterapi Programı hakkında ön görüşme almak istiyorum.",
+          steps: [
+            {
+              title: "Yaşam Tarzı ve Postür Tarama",
+              desc: "Günlük çalışma düzeni, tekrarlayan hareketler ve ağrı tetikleyicileri analiz edilir."
+            },
+            {
+              title: "Karma Terapi ve Egzersiz Seansı",
+              desc: "Gerektiğinde manuel teknikler ile kontrollü kuvvetlendirme egzersizleri birleştirilir."
+            },
+            {
+              title: "Aşamalı İlerleme Takibi",
+              desc: "Her seans başında gelişim kaydedilerek program zorluk düzeyi güncellenir."
+            }
+          ]
+        }
+      };
+
+      const tabs = document.querySelectorAll(".seg-tab");
+      const panel = document.getElementById("protocol-panel");
+      const protoTitle = document.getElementById("proto-title");
+      const protoDesc = document.getElementById("proto-desc");
+      const protoDuration = document.getElementById("proto-duration");
+      const protoFocus = document.getElementById("proto-focus");
+      const protoWa = document.getElementById("proto-wa");
+      const protoWaLabel = document.getElementById("proto-wa-label");
+      const protoSteps = document.getElementById("proto-steps");
+
+      const renderProtocol = (key) => {
+        const data = protocols[key];
+        if (!data || !panel) return;
+        panel.classList.add("is-switching");
+        window.setTimeout(() => {
+          protoTitle.textContent = data.title;
+          protoDesc.textContent = data.desc;
+          protoDuration.textContent = data.duration;
+          protoFocus.textContent = data.focus;
+          protoWaLabel.textContent = data.waLabel;
+          protoWa.href = "https://wa.me/905374900694?text=" + encodeURIComponent(data.waText);
+
+          protoSteps.replaceChildren();
+          data.steps.forEach((step, idx) => {
+            const li = document.createElement("li");
+            const num = document.createElement("span");
+            num.className = "step-index tabular";
+            num.textContent = (idx + 1) + ".";
+            const body = document.createElement("div");
+            const title = document.createElement("span");
+            title.className = "step-title";
+            title.textContent = step.title;
+            const desc = document.createElement("span");
+            desc.className = "step-desc";
+            desc.textContent = step.desc;
+            body.appendChild(title);
+            body.appendChild(desc);
+            li.appendChild(num);
+            li.appendChild(body);
+            protoSteps.appendChild(li);
+          });
+          panel.classList.remove("is-switching");
+        }, 90);
+      };
+
+      tabs.forEach((tab) => {
+        tab.addEventListener("click", () => {
+          const key = tab.getAttribute("data-protocol");
+          tabs.forEach((t) => t.setAttribute("aria-selected", String(t === tab)));
+          renderProtocol(key);
+        });
+      });
+
+      const copyBtn = document.getElementById("copy-address-btn");
+      const copyLabel = document.getElementById("copy-btn-label");
+      const addressText = "Seğmenler Mah., Cumhuriyet Cad. No:86/A-B, 06830 Gölbaşı/Ankara";
+      let copyTimer = null;
+
+      const setCopiedState = () => {
+        if (!copyBtn || !copyLabel) return;
+        copyBtn.setAttribute("data-copied", "true");
+        copyLabel.textContent = "Adres Kopyalandı";
+        window.clearTimeout(copyTimer);
+        copyTimer = window.setTimeout(() => {
+          copyBtn.setAttribute("data-copied", "false");
+          copyLabel.textContent = "Adresi Kopyala";
+        }, 2200);
+      };
+
+      if (copyBtn) {
+        copyBtn.addEventListener("click", async () => {
+          let ok = false;
+          if (navigator.clipboard && window.isSecureContext) {
+            try {
+              await navigator.clipboard.writeText(addressText);
+              ok = true;
+            } catch (_) {
+              ok = false;
+            }
+          }
+          if (!ok) {
+            const ta = document.createElement("textarea");
+            ta.value = addressText;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+              ok = document.execCommand("copy");
+            } catch (_) {
+              ok = false;
+            }
+            document.body.removeChild(ta);
+          }
+          if (ok) {
+            setCopiedState();
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

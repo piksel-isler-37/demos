@@ -1,0 +1,991 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nora Pilates | Ümitköy, Ankara</title>
+  <meta name="description" content="Ankara Ümitköy Mutlukent'te Reformer, Cadillac, Düet, Hamile ve Klinik Pilates seansları. 5.0★ (36 yorum) ile huzurlu stüdyo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      interpolate-size: allow-keywords;
+      --bg: #161117;
+      --bg: oklch(0.185 0.018 330);
+      --surface: #211A23;
+      --surface: oklch(0.235 0.022 330);
+      --surface-2: #2B222E;
+      --surface-2: oklch(0.275 0.024 330);
+      --ink: #F1ECE6;
+      --ink: oklch(0.945 0.010 70);
+      --ink-muted: #C2B8B0;
+      --ink-muted: oklch(0.78 0.014 65);
+      --accent: #9A4C6B;
+      --accent: oklch(0.49 0.10 355);
+      --accent-hover: #833D59;
+      --accent-hover: oklch(0.43 0.10 355);
+      --accent-ink: #FAF7F4;
+      --accent-ink: oklch(0.98 0.005 70);
+      --line: rgb(241 236 230 / 0.14);
+      --line: oklch(0.945 0.010 70 / 0.14);
+      --line-strong: rgb(241 236 230 / 0.28);
+      --line-strong: oklch(0.945 0.010 70 / 0.28);
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+      --text-body: 1rem;
+      --text-sm: 0.875rem;
+      --text-h2: clamp(1.95rem, 3.5vw, 3rem);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --scroll-progress: 0;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      background-color: var(--bg);
+      color: var(--ink);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: var(--text-body);
+      line-height: 1.6;
+      background-color: var(--bg);
+      color: var(--ink);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wrap {
+      width: min(1240px, 100% - 44px);
+      margin-inline: auto;
+    }
+
+    /* Hairline scroll progress */
+    .scroll-rail {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      z-index: 90;
+      pointer-events: none;
+    }
+    .scroll-rail-bar {
+      width: 100%;
+      height: 100%;
+      background-color: var(--accent);
+      transform-origin: left center;
+      transform: scaleX(var(--scroll-progress, 0));
+      will-change: transform;
+    }
+
+    /* Navbar (B): Floating Frosted-Glass Capsule Dock */
+    .dock-header {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(920px, calc(100% - 32px));
+      z-index: 50;
+      background-color: rgb(22 17 23 / 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 10px 8px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand-wordmark {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+    .nav-links a {
+      padding-block: 6px;
+      transition: color 170ms var(--ease-out);
+    }
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+    .dock-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 0 18px;
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background-color 170ms var(--ease-out), scale 140ms var(--ease-out);
+    }
+    .dock-cta:hover {
+      background-color: var(--accent-hover);
+    }
+    .dock-cta:active {
+      scale: 0.97;
+    }
+
+    /* Hero (B): Asymmetric Full-Bleed Cinematic */
+    .hero-cinema {
+      position: relative;
+      min-height: 100dvh;
+      display: flex;
+      align-items: flex-end;
+      padding-top: 110px;
+      padding-bottom: clamp(40px, 6vw, 76px);
+      overflow: hidden;
+      overflow-x: clip;
+    }
+    .hero-cinema-media {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+    .hero-cinema-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 54% 32%;
+      will-change: transform;
+    }
+    .hero-cinema-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background:
+        linear-gradient(to top, rgb(22 17 23 / 0.94) 0%, rgb(22 17 23 / 0.56) 44%, rgb(22 17 23 / 0.16) 100%),
+        linear-gradient(100deg, rgb(22 17 23 / 0.78) 0%, rgb(22 17 23 / 0.25) 55%, transparent 100%);
+      background:
+        linear-gradient(to top in oklch, oklch(0.185 0.018 330 / 0.94) 0%, oklch(0.185 0.018 330 / 0.56) 44%, oklch(0.185 0.018 330 / 0.16) 100%),
+        linear-gradient(100deg in oklch, oklch(0.185 0.018 330 / 0.78) 0%, oklch(0.185 0.018 330 / 0.25) 55%, transparent 100%);
+      pointer-events: none;
+    }
+    .hero-cinema-content {
+      position: relative;
+      z-index: 3;
+      width: min(1240px, 100% - 44px);
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      animation: cinemaSettle 360ms var(--ease-out) backwards;
+    }
+    .trust-line {
+      margin: 0;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+    .hero-h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.55rem, 5.8vw, 5.1rem);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+      max-width: 16ch;
+      color: var(--ink);
+    }
+    .hero-copy {
+      margin: 0;
+      color: var(--ink-muted);
+      max-width: 46ch;
+      text-wrap: pretty;
+    }
+    .hero-action {
+      margin-top: 8px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 26px;
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      font-family: var(--font-body);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: scale 140ms var(--ease-out), background-color 170ms var(--ease-out), border-color 170ms var(--ease-out);
+    }
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
+    }
+    .btn-primary:active {
+      scale: 0.97;
+    }
+
+    /* Sections */
+    .section {
+      padding-block: clamp(56px, 7vw, 100px);
+      border-top: 1px solid var(--line);
+      scroll-margin-top: 92px;
+    }
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 20px 48px;
+      align-items: end;
+      margin-bottom: clamp(32px, 4vw, 48px);
+    }
+    h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: var(--text-h2);
+      font-weight: 500;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+    }
+    .section-lead {
+      margin: 0;
+      color: var(--ink-muted);
+      max-width: 52ch;
+      text-wrap: pretty;
+    }
+
+    /* Moody Showcase Grid */
+    .cinema-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 0.88fr;
+      gap: clamp(22px, 3.2vw, 44px);
+      align-items: start;
+    }
+    .cinema-card {
+      margin: 0;
+      background-color: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .cinema-frame {
+      overflow: hidden;
+      aspect-ratio: 16 / 10;
+    }
+    .cinema-frame.portrait {
+      aspect-ratio: 4 / 5;
+    }
+    .cinema-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      will-change: transform;
+    }
+    .cinema-caption {
+      padding: 20px 24px 24px;
+      border-top: 1px solid var(--line);
+    }
+    .cinema-caption h3 {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+    .cinema-caption p {
+      margin: 0;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+
+    /* Interactive Seans & Hedef x Seviye Secici */
+    .selector-band {
+      background-color: var(--surface);
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding-block: clamp(56px, 7vw, 96px);
+      scroll-margin-top: 92px;
+    }
+    .selector-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: clamp(26px, 4vw, 52px);
+      align-items: start;
+    }
+    .control-group {
+      margin-bottom: 24px;
+    }
+    .control-label {
+      display: block;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--ink);
+    }
+    .segment-track {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .segment-input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+    .segment-label {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0 18px;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--ink);
+      background-color: var(--bg);
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      cursor: pointer;
+      touch-action: manipulation;
+      user-select: none;
+      transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), border-color 160ms var(--ease-out), scale 140ms var(--ease-out);
+    }
+    .segment-label:hover {
+      border-color: var(--ink);
+    }
+    .segment-label:active {
+      scale: 0.97;
+    }
+    .segment-input:checked + .segment-label {
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      border-color: var(--accent);
+    }
+    .segment-input:focus-visible + .segment-label {
+      outline: 2px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    .selector-summary {
+      padding: clamp(24px, 3vw, 34px);
+      background-color: var(--surface-2);
+      border: 1px solid var(--line-strong);
+      border-radius: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .summary-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+    .summary-desc {
+      margin: 0;
+      color: var(--ink-muted);
+      text-wrap: pretty;
+    }
+    .summary-meta {
+      padding-block: 12px;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+    .summary-meta strong {
+      color: var(--ink);
+    }
+
+    /* FAQ <details> */
+    .faq-list {
+      border-top: 1px solid var(--line);
+      max-width: 78ch;
+    }
+    .faq-item {
+      border-bottom: 1px solid var(--line);
+    }
+    .faq-item summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 56px;
+      padding-block: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+    .faq-plus {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      transition: transform 220ms var(--ease-out);
+    }
+    .faq-item[open] .faq-plus {
+      transform: rotate(45deg);
+    }
+    .faq-body {
+      overflow: hidden;
+      block-size: 0;
+      opacity: 0;
+      transition: block-size 260ms var(--ease-out), opacity 220ms var(--ease-out), content-visibility 260ms allow-discrete;
+    }
+    .faq-item[open] .faq-body {
+      block-size: auto;
+      opacity: 1;
+    }
+    .faq-body p {
+      margin: 0 0 18px;
+      color: var(--ink-muted);
+      max-width: 65ch;
+    }
+
+    /* Contact & Footer */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: clamp(24px, 4vw, 48px);
+      align-items: start;
+    }
+    .info-rows {
+      border-top: 1px solid var(--line);
+    }
+    .info-row {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: 14px;
+      padding-block: 16px;
+      border-bottom: 1px solid var(--line);
+      align-items: baseline;
+    }
+    .info-key {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+    .info-val {
+      margin: 0;
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 20px;
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink);
+      background-color: transparent;
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: scale 140ms var(--ease-out), background-color 170ms var(--ease-out), border-color 170ms var(--ease-out);
+    }
+    .btn-ghost:hover {
+      background-color: var(--surface);
+      border-color: var(--ink);
+    }
+    .btn-ghost:active {
+      scale: 0.97;
+    }
+
+    .icon-swap {
+      position: relative;
+      width: 18px;
+      height: 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .icon-swap svg {
+      position: absolute;
+      inset: 0;
+      transition: opacity 200ms ease, transform 200ms ease, filter 200ms ease;
+    }
+    .icon-swap .icon-active {
+      opacity: 0;
+      transform: scale(0.85);
+      filter: blur(4px);
+    }
+    [data-copied="true"] .icon-swap .icon-default {
+      opacity: 0;
+      transform: scale(0.85);
+      filter: blur(4px);
+    }
+    [data-copied="true"] .icon-swap .icon-active {
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0);
+    }
+
+    .footer-bar {
+      padding-block: 28px;
+      border-top: 1px solid var(--line);
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px 24px;
+    }
+
+    .mobile-bar {
+      display: none;
+    }
+
+    @keyframes cinemaSettle {
+      from {
+        opacity: 0.99;
+        transform: translate3d(0, 14px, 0) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .nav-links {
+        display: none;
+      }
+      .dock-header {
+        top: 12px;
+        padding: 6px 8px 6px 18px;
+      }
+      .hero-cinema {
+        padding-bottom: 112px;
+      }
+      .hero-cinema-media img {
+        object-position: 72% 34%;
+      }
+      .section-head,
+      .cinema-grid,
+      .selector-layout,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .info-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+      body {
+        padding-bottom: 84px;
+      }
+      .mobile-bar {
+        display: flex;
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 60;
+        background-color: rgb(22 17 23 / 0.94);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-top: 1px solid var(--line);
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+        gap: 10px;
+      }
+      .mobile-bar .btn-primary {
+        flex: 1;
+        padding-inline: 14px;
+      }
+      .mobile-bar .btn-ghost {
+        padding-inline: 16px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+      [data-scroll-depth] {
+        transform: none !important;
+      }
+    }
+  </style>
+  <!-- ANIMATION_PLAN: {
+    "stage": "stage_1_deep_moody_cinematic",
+    "scrollEngine": "single-rAF GPU progress rail + subtle cinematic image depth",
+    "reducedMotion": "Windows MinAnimate=0 safe; zero initial opacity:0; parallax disabled under prefers-reduced-motion",
+    "hooks": {
+      "scroll-progress-rail": "2px top plum-rose hairline scaleX driven by scroll progress",
+      "hero-cinema-lockup": "360ms cinemaSettle entrance on load",
+      "hero-parallax-frame": "subtle 1.0 to 1.045 scroll-linked scale on assets/hero.jpg",
+      "showcase-depth-1": "subtle translateY(-10px..10px) scroll parallax on assets/showcase-1.jpg",
+      "showcase-depth-2": "subtle translateY(10px..-10px) scroll parallax on assets/showcase-2.jpg",
+      "session-selector": "capsule segment toggle updating dynamic WhatsApp CTA",
+      "faq-accordion": "interpolate-size: allow-keywords smooth block-size accordion"
+    }
+  } -->
+</head>
+<body>
+  <div class="scroll-rail" aria-hidden="true">
+    <div class="scroll-rail-bar" data-anim="scroll-progress-rail"></div>
+  </div>
+
+  <header class="dock-header">
+    <a href="#" class="brand-wordmark">Nora Pilates</a>
+    <nav class="nav-links" aria-label="Ana gezinme">
+      <a href="#studyo">Stüdyo</a>
+      <a href="#seans-secici">Seanslar</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+    <a class="dock-cta" href="https://wa.me/905465452342?text=Merhaba%2C%20Nora%20Pilates%20%C3%9Cmitk%C3%B6y%20st%C3%BCdyosunda%20deneme%20seans%C4%B1%20i%C3%A7in%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">Randevu Al</a>
+  </header>
+
+  <main>
+    <section class="hero-cinema">
+      <div class="hero-cinema-media">
+        <img src="assets/hero.jpg" alt="Nora Pilates Ümitköy sakin akşam atmosferinde pilates ve esneme pratiği" decoding="sync" fetchpriority="high" data-scroll-depth="hero" data-anim="hero-parallax-frame">
+      </div>
+      <div class="hero-cinema-scrim" aria-hidden="true"></div>
+
+      <div class="hero-cinema-content" data-anim="hero-cinema-lockup">
+        <p class="trust-line tabular">Ankara, Ümitköy · 5.0★ (36 Google yorumu)</p>
+        <h1 class="hero-h1">Ümitköy'de nefesle buluşan sakin güç</h1>
+        <p class="hero-copy">Mutlukent'te gürültüden uzak, dingin bir ritimde Reformer, Cadillac ve klinik pilates seansları.</p>
+        <div class="hero-action">
+          <a class="btn-primary" href="https://wa.me/905465452342?text=Merhaba%2C%20Nora%20Pilates%20%C3%9Cmitk%C3%B6y%20st%C3%BCdyosunda%20deneme%20seans%C4%B1%20planlamak%20istiyorum." target="_blank" rel="noopener noreferrer">Deneme Seansı Planla</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="studyo" class="wrap section">
+      <div class="section-head">
+        <h2>Bedenin ritmine saygılı pratik</h2>
+        <p class="section-lead">Mutlu Köy Sitesi'ndeki stüdyomuzda her dersi günün temposunu yavaşlatan, odaklanmış bir hareket deneyimine dönüştürüyoruz.</p>
+      </div>
+
+      <div class="cinema-grid">
+        <figure class="cinema-card">
+          <div class="cinema-frame">
+            <img src="assets/showcase-1.jpg" alt="Nora Pilates Ümitköy birebir reformer çalışması" decoding="sync" data-scroll-depth="up" data-anim="showcase-depth-1">
+          </div>
+          <figcaption class="cinema-caption">
+            <h3>Reformer ve Düet Seanslar</h3>
+            <p>Nefes farkındalığı, derin kas kontrolü ve esnekliği birlikte geliştiren kişiye özel akışlar.</p>
+          </figcaption>
+        </figure>
+
+        <figure class="cinema-card">
+          <div class="cinema-frame portrait">
+            <img src="assets/showcase-2.jpg" alt="Nora Pilates Cadillac ve klinik pilates uygulaması" decoding="sync" data-scroll-depth="down" data-anim="showcase-depth-2">
+          </div>
+          <figcaption class="cinema-caption">
+            <h3>Cadillac, Hamile ve Klinik</h3>
+            <p>Omurga sağlığını destekleyen, eklemleri koruyan kontrollü yay direnci ve güvenli hareket.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section id="seans-secici" class="selector-band" data-anim="session-selector">
+      <div class="wrap selector-layout">
+        <div>
+          <h2>Seansınızı kişiselleştirin</h2>
+          <p class="section-lead" style="margin-top: 12px; margin-bottom: 26px;">Hedeflediğiniz seans türünü ve seviyenizi seçin, WhatsApp üzerinden size uygun saati hemen netleştirelim.</p>
+
+          <div class="control-group" role="radiogroup" aria-label="Program türü">
+            <span class="control-label">Seans ve Hedef</span>
+            <div class="segment-track">
+              <input class="segment-input" type="radio" name="program" id="p-reformer" value="Reformer" checked>
+              <label class="segment-label" for="p-reformer">Reformer</label>
+
+              <input class="segment-input" type="radio" name="program" id="p-cadillac" value="Cadillac">
+              <label class="segment-label" for="p-cadillac">Cadillac</label>
+
+              <input class="segment-input" type="radio" name="program" id="p-duet" value="Düet">
+              <label class="segment-label" for="p-duet">Düet</label>
+
+              <input class="segment-input" type="radio" name="program" id="p-hamile" value="Hamile">
+              <label class="segment-label" for="p-hamile">Hamile</label>
+
+              <input class="segment-input" type="radio" name="program" id="p-klinik" value="Klinik">
+              <label class="segment-label" for="p-klinik">Klinik</label>
+            </div>
+          </div>
+
+          <div class="control-group" role="radiogroup" aria-label="Seviye">
+            <span class="control-label">Seviye</span>
+            <div class="segment-track">
+              <input class="segment-input" type="radio" name="level" id="l-baslangic" value="Başlangıç" checked>
+              <label class="segment-label" for="l-baslangic">Başlangıç</label>
+
+              <input class="segment-input" type="radio" name="level" id="l-orta" value="Orta">
+              <label class="segment-label" for="l-orta">Orta</label>
+
+              <input class="segment-input" type="radio" name="level" id="l-ileri" value="İleri">
+              <label class="segment-label" for="l-ileri">İleri</label>
+            </div>
+          </div>
+        </div>
+
+        <aside class="selector-summary" aria-live="polite">
+          <h3 class="summary-title" id="sel-title">Reformer · Başlangıç</h3>
+          <p class="summary-desc" id="sel-desc">Nefes eşliğinde merkez bölgeyi uyandıran, postürü destekleyen güvenli başlangıç akışı.</p>
+          <div class="summary-meta tabular">
+            <span>Seans Süresi: <strong>50 dakika</strong></span>
+            <span>Ümitköy, Çankaya</span>
+          </div>
+          <a id="sel-wa-cta" class="btn-primary" href="https://wa.me/905465452342?text=Merhaba%2C%20Reformer%20(Ba%C5%9Flang%C4%B1%C3%A7)%20deneme%20seans%C4%B1%20i%C3%A7in%20uygun%20saatleri%20%C3%B6%C4%9Frenebilir%20miyim%3F" target="_blank" rel="noopener noreferrer">WhatsApp ile Saat Sor</a>
+        </aside>
+      </div>
+    </section>
+
+    <section class="wrap section" data-anim="faq-accordion">
+      <div class="section-head">
+        <h2>Sıkça sorulan sorular</h2>
+        <p class="section-lead">Ümitköy stüdyomuzu ziyaret etmeden önce bilmek isteyecekleriniz.</p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>
+            <span>Pazar günleri seans yapılıyor mu?</span>
+            <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </summary>
+          <div class="faq-body">
+            <p>Pazartesi'den Cumartesi'ye 08:30–20:30 saatleri arasında düzenli olarak açığız. Pazar günleri ise önceden planlanan randevular için hizmet veriyoruz.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>Hamile ve klinik pilates için ön görüşme gerekir mi?</span>
+            <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </summary>
+          <div class="faq-body">
+            <p>Evet, gebelik haftanız veya doktorunuzun önerdiği hareket sınırları doğrultusunda ilk seansta kısa bir değerlendirme yaparak programı size özel hazırlıyoruz.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>İlk deneme seansına nasıl hazırlanmalıyım?</span>
+            <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </summary>
+          <div class="faq-body">
+            <p>Esnek ve rahat spor kıyafetleri ile kaydırmaz çorap getirmeniz yeterlidir. Ders öncesinde ağır öğünlerden kaçınmanızı öneririz.</p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="iletisim" class="wrap section">
+      <div class="section-head">
+        <h2>Ümitköy stüdyo ve iletişim</h2>
+        <p class="section-lead">Mutlukent'teki stüdyomuza ulaşım, çalışma saatleri ve doğrudan iletişim kanalları.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="info-rows tabular">
+          <div class="info-row">
+            <span class="info-key">Adres</span>
+            <p class="info-val" id="studio-address">Mutlu Köy Sitesi, Mutlukent, 1957. Sk. No:26, 06013 Çankaya/Ankara</p>
+          </div>
+          <div class="info-row">
+            <span class="info-key">Telefon</span>
+            <p class="info-val"><a href="tel:+905465452342">0546 545 23 42</a></p>
+          </div>
+          <div class="info-row">
+            <span class="info-key">Çalışma Saatleri</span>
+            <p class="info-val">Pazartesi - Cumartesi: 08:30–20:30<br>Pazar: Randevulu</p>
+          </div>
+          <div class="info-row">
+            <span class="info-key">Instagram</span>
+            <p class="info-val"><a href="https://www.instagram.com/norapilatesyoga/" target="_blank" rel="noopener noreferrer">@norapilatesyoga</a></p>
+          </div>
+        </div>
+
+        <div>
+          <p class="section-lead">Adresi tek dokunuşla kopyalayabilir, harita üzerinden yol tarifi alabilir veya Instagram sayfamızı inceleyebilirsiniz.</p>
+          <div class="action-row">
+            <button type="button" class="btn-ghost" id="copy-address-btn" data-copied="false">
+              <span class="icon-swap" aria-hidden="true">
+                <svg class="icon-default" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="icon-active" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg>
+              </span>
+              <span id="copy-label">Adresi Kopyala</span>
+            </button>
+            <a class="btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Nora+Pilates+Mutlukent+1957.+Sk.+No:26+%C3%87ankaya+Ankara" target="_blank" rel="noopener noreferrer">Haritada Aç</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer-bar tabular">
+    <span>Nora Pilates · Ümitköy, Çankaya / Ankara</span>
+    <span>5.0★ Google Puanı (36 yorum)</span>
+  </footer>
+
+  <div class="mobile-bar" aria-label="Hızlı iletişim">
+    <a class="btn-primary" href="https://wa.me/905465452342?text=Merhaba%2C%20Nora%20Pilates%20%C3%9Cmitk%C3%B6y%20deneme%20seans%C4%B1%20i%C3%A7in%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">WhatsApp Randevu</a>
+    <a class="btn-ghost" href="https://www.google.com/maps/search/?api=1&query=Nora+Pilates+Mutlukent+1957.+Sk.+No:26+%C3%87ankaya+Ankara" target="_blank" rel="noopener noreferrer">Yol Tarifi</a>
+  </div>
+
+  <script>
+    (function () {
+      const programDetails = {
+        "Reformer": "Nefes ve yay direnciyle merkez bölgeyi güçlendiren dengeli akış.",
+        "Cadillac": "Asılı barlar eşliğinde omurga esnekliği ve eklem rahatlaması.",
+        "Düet": "Partneriniz veya arkadaşınızla aynı anda uyum içinde ikili seans.",
+        "Hamile": "Gebelik sürecine uygun nefes, pelvik taban ve duruş desteği.",
+        "Klinik": "Bel, boyun ve eklem hassasiyetlerine özel kontrollü rehabilitasyon."
+      };
+
+      const levelNotes = {
+        "Başlangıç": "Temel hizalanma, nefes koordinasyonu ve yumuşak adaptasyon.",
+        "Orta": "Akıcı geçişler, artan direnç ve denge kontrolü.",
+        "İleri": "İleri koordinasyon, derin stabilizasyon ve tam vücut akışı."
+      };
+
+      const titleEl = document.getElementById("sel-title");
+      const descEl = document.getElementById("sel-desc");
+      const ctaEl = document.getElementById("sel-wa-cta");
+
+      function updateSelector() {
+        const prog = document.querySelector('input[name="program"]:checked')?.value || "Reformer";
+        const lvl = document.querySelector('input[name="level"]:checked')?.value || "Başlangıç";
+        titleEl.textContent = prog + " · " + lvl;
+        descEl.textContent = programDetails[prog] + " " + levelNotes[lvl];
+        const msg = "Merhaba, " + prog + " (" + lvl + ") deneme seansı için uygun saatleri öğrenebilir miyim?";
+        ctaEl.href = "https://wa.me/905465452342?text=" + encodeURIComponent(msg);
+      }
+
+      document.querySelectorAll('input[name="program"], input[name="level"]').forEach(function (input) {
+        input.addEventListener("change", updateSelector);
+      });
+
+      const copyBtn = document.getElementById("copy-address-btn");
+      const copyLabel = document.getElementById("copy-label");
+      const addrText = document.getElementById("studio-address").textContent.trim();
+
+      copyBtn.addEventListener("click", function () {
+        const finishCopy = function () {
+          copyBtn.setAttribute("data-copied", "true");
+          copyLabel.textContent = "Adres Kopyalandı";
+          setTimeout(function () {
+            copyBtn.setAttribute("data-copied", "false");
+            copyLabel.textContent = "Adresi Kopyala";
+          }, 2200);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(addrText).then(finishCopy).catch(function () {
+            fallbackCopy(addrText);
+            finishCopy();
+          });
+        } else {
+          fallbackCopy(addrText);
+          finishCopy();
+        }
+      });
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      /* Single-rAF Scrolltide Choreography (Windows MinAnimate=0 Safe) */
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const depthEls = Array.from(document.querySelectorAll("[data-scroll-depth]"));
+      let ticking = false;
+
+      function onFrame() {
+        ticking = false;
+        const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        const progress = Math.min(1, Math.max(0, window.scrollY / docH));
+        document.documentElement.style.setProperty("--scroll-progress", progress.toFixed(4));
+
+        if (reduced) return;
+        const vh = window.innerHeight || 900;
+        for (let i = 0; i < depthEls.length; i++) {
+          const el = depthEls[i];
+          const mode = el.getAttribute("data-scroll-depth");
+          const rect = el.getBoundingClientRect();
+          const centerOffset = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
+          const clamped = Math.max(-1, Math.min(1, centerOffset));
+          if (mode === "hero") {
+            const scale = 1 + Math.max(0, -clamped) * 0.045;
+            el.style.transform = "scale(" + scale.toFixed(4) + ")";
+          } else if (mode === "up") {
+            el.style.transform = "translate3d(0, " + (clamped * -12).toFixed(2) + "px, 0) scale(1.03)";
+          } else if (mode === "down") {
+            el.style.transform = "translate3d(0, " + (clamped * 12).toFixed(2) + "px, 0) scale(1.03)";
+          }
+        }
+      }
+
+      window.addEventListener("scroll", function () {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(onFrame);
+        }
+      }, { passive: true });
+      onFrame();
+    })();
+  </script>
+</body>
+</html>

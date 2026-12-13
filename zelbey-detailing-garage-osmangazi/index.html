@@ -1,0 +1,1497 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zelbey Detailing Garage | Osmangazi, Bursa</title>
+  <meta name="description" content="Zelbey Detailing Garage, Osmangazi Bursa Muradiye'de 3 aşamalı pasta polish, seramik kaplama, demir tozu temizliği ve detaylı iç temizlik sunar.">
+  <meta name="theme-color" content="#0A0B0E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      interpolate-size: allow-keywords;
+
+      --bg: #0A0B0E;
+      --bg: oklch(0.11 0.008 260);
+      --surface: #14161B;
+      --surface: oklch(0.17 0.010 260);
+      --surface-step: #1B1E25;
+      --surface-step: oklch(0.21 0.012 260);
+      --ink: #F2F0EC;
+      --ink: oklch(0.95 0.006 85);
+      --muted: #A6AAB4;
+      --muted: oklch(0.73 0.012 260);
+      --accent: #D6242E;
+      --accent: oklch(0.56 0.21 25);
+      --accent-hover: #E3353F;
+      --accent-hover: oklch(0.60 0.21 25);
+      --wa: #16803D;
+      --wa: oklch(0.51 0.14 148);
+      --wa-hover: #1B9548;
+      --wa-hover: oklch(0.56 0.14 148);
+
+      --border: rgb(242 240 236 / 0.14);
+      --border: oklch(0.95 0.006 85 / 0.14);
+      --border-soft: rgb(242 240 236 / 0.08);
+      --border-soft: oklch(0.95 0.006 85 / 0.08);
+
+      --font-display: 'Syne', 'Plus Jakarta Sans', system-ui, sans-serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+
+      --text-heading: clamp(1.75rem, 3.1vw, 2.5rem);
+      --text-body: 1rem;
+      --text-sm: 0.875rem;
+
+      --r-outer: 18px;
+      --pad: 6px;
+      --r-inner: calc(var(--r-outer) - var(--pad));
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      background-color: var(--bg);
+      color: var(--ink);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-body);
+      font-size: var(--text-body);
+      line-height: 1.6;
+      color: var(--ink);
+      background-color: var(--bg);
+      font-variant-numeric: tabular-nums;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    h1, h2, h3, p, ul, ol {
+      margin: 0;
+    }
+
+    h1, h2, h3 {
+      text-wrap: balance;
+    }
+
+    p {
+      text-wrap: pretty;
+      max-width: 65ch;
+    }
+
+    button, a.btn-primary, a.btn-secondary, a.mobile-btn, .seg-item, summary {
+      touch-action: manipulation;
+    }
+
+    .container {
+      width: min(1240px, 100% - 40px);
+      margin-inline: auto;
+    }
+
+    section[id] {
+      scroll-margin-top: 84px;
+    }
+
+    /* Borderless Top Navigation */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      padding: 18px 0;
+      transition: background-color 200ms var(--ease-out), border-color 200ms var(--ease-out), padding 200ms var(--ease-out);
+      border-bottom: 1px solid transparent;
+    }
+
+    .site-header.is-scrolled {
+      background-color: rgb(10 11 14 / 0.88);
+      background-color: oklch(0.11 0.008 260 / 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom-color: var(--border);
+      padding: 12px 0;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: 1.125rem;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      padding: 8px 2px;
+      white-space: nowrap;
+      transition: color 160ms var(--ease-out);
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--ink);
+    }
+
+    .nav-phone {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .nav-phone-short {
+      display: none;
+    }
+
+    /* Full-Bleed Jet Obsidian Coupe Hero */
+    .hero {
+      position: relative;
+      min-height: 100dvh;
+      display: flex;
+      align-items: flex-end;
+      padding: 112px 0 68px;
+      overflow-x: clip;
+      background-color: var(--bg);
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 22% center;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, rgb(10 11 14 / 0.08) 0%, rgb(10 11 14 / 0.22) 38%, rgb(10 11 14 / 0.78) 58%, rgb(10 11 14 / 0.94) 100%),
+        linear-gradient(180deg, rgb(10 11 14 / 0.56) 0%, transparent 24%, transparent 72%, #0A0B0E 100%);
+      background:
+        linear-gradient(90deg in oklch, oklch(0.11 0.008 260 / 0.08) 0%, oklch(0.11 0.008 260 / 0.22) 38%, oklch(0.11 0.008 260 / 0.78) 58%, oklch(0.11 0.008 260 / 0.94) 100%),
+        linear-gradient(180deg in oklch, oklch(0.11 0.008 260 / 0.56) 0%, transparent 24%, transparent 72%, oklch(0.11 0.008 260) 100%);
+    }
+
+    .hero-content-wrap {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+    }
+
+    .hero-zone {
+      margin-left: auto;
+      width: min(560px, 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
+      animation: heroReveal 320ms var(--ease-out) backwards;
+    }
+
+    .hero-trust {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: 0.01em;
+    }
+
+    .hero-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.25rem, 4.3vw, 3.85rem);
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      animation: heroReveal 340ms var(--ease-out) 60ms backwards;
+    }
+
+    .hero-copy {
+      font-size: var(--text-body);
+      color: var(--muted);
+      line-height: 1.62;
+      max-width: 48ch;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 24px;
+      border-radius: 12px;
+      background-color: var(--accent);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: var(--text-body);
+      font-weight: 700;
+      border: 1px solid rgb(255 255 255 / 0.16);
+      border-color: oklch(0.95 0.006 85 / 0.16);
+      cursor: pointer;
+      transition: scale 150ms var(--ease-out), background-color 180ms var(--ease-out), border-color 180ms var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      background-color: var(--accent-hover);
+      border-color: rgb(255 255 255 / 0.28);
+      border-color: oklch(0.95 0.006 85 / 0.28);
+    }
+
+    .btn-primary:active {
+      scale: 0.97;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 12px;
+      background-color: var(--surface-step);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: scale 150ms var(--ease-out), background-color 180ms var(--ease-out), border-color 180ms var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary:focus-visible {
+      background-color: #232730;
+      background-color: oklch(0.25 0.014 260);
+      border-color: rgb(242 240 236 / 0.28);
+      border-color: oklch(0.95 0.006 85 / 0.28);
+    }
+
+    .btn-secondary:active {
+      scale: 0.97;
+    }
+
+    .horizon-rule {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 1px;
+      z-index: 3;
+      background: linear-gradient(90deg, transparent 0%, #D6242E 58%, rgb(214 36 46 / 0.14) 100%);
+      background: linear-gradient(90deg in oklch, transparent 0%, oklch(0.56 0.21 25) 58%, oklch(0.56 0.21 25 / 0.14) 100%);
+    }
+
+    .horizon-glow {
+      position: absolute;
+      right: 8%;
+      bottom: -36px;
+      width: 440px;
+      height: 110px;
+      z-index: 1;
+      pointer-events: none;
+      background: radial-gradient(ellipse at center, rgb(214 36 46 / 0.22) 0%, transparent 72%);
+      background: radial-gradient(ellipse at center, oklch(0.56 0.21 25 / 0.22) 0%, transparent 72%);
+    }
+
+    /* Sections Shared */
+    .section {
+      padding: 84px 0;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+      gap: 24px 48px;
+      align-items: end;
+      margin-bottom: 40px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: var(--text-heading);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+    }
+
+    .section-desc {
+      font-size: var(--text-body);
+      color: var(--muted);
+    }
+
+    /* Interactive Configurator */
+    .config-shell {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-outer);
+      overflow: hidden;
+    }
+
+    .config-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 24px;
+      border-bottom: 1px solid var(--border);
+      background-color: var(--surface-step);
+    }
+
+    .control-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      min-width: 0;
+      flex: 1 1 auto;
+    }
+
+    .control-label {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .seg-track {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: var(--pad);
+      border-radius: var(--r-outer);
+      background-color: var(--bg);
+      border: 1px solid var(--border-soft);
+      max-width: 100%;
+    }
+
+    .seg-item {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      min-height: 48px;
+      padding: 10px 16px;
+      border-radius: var(--r-inner);
+      cursor: pointer;
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), scale 140ms var(--ease-out);
+      text-align: left;
+    }
+
+    .seg-item:hover {
+      color: var(--ink);
+    }
+
+    .seg-item:active {
+      scale: 0.97;
+    }
+
+    .seg-item[aria-selected="true"],
+    .seg-item[aria-checked="true"] {
+      background-color: var(--surface-step);
+      color: var(--ink);
+      box-shadow: inset 0 0 0 1px var(--border);
+    }
+
+    .seg-item[aria-selected="true"] {
+      box-shadow: inset 0 -2px 0 0 var(--accent), inset 0 0 0 1px var(--border);
+    }
+
+    .config-stage {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+    }
+
+    .stage-layers {
+      padding: 28px 24px;
+      border-right: 1px solid var(--border);
+    }
+
+    .stage-head {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-soft);
+      margin-bottom: 18px;
+    }
+
+    .stage-title {
+      font-family: var(--font-display);
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .stage-subtitle {
+      font-size: var(--text-body);
+      color: var(--muted);
+    }
+
+    .layer-list {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .layer-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 12px;
+      border-bottom: 1px solid var(--border-soft);
+      border-left: 2px solid transparent;
+      transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out), opacity 180ms var(--ease-out);
+    }
+
+    .layer-row:last-child {
+      border-bottom: 0;
+    }
+
+    .layer-row.is-active {
+      border-left-color: var(--accent);
+      background-color: rgb(242 240 236 / 0.03);
+      background-color: oklch(0.95 0.006 85 / 0.03);
+    }
+
+    .layer-row.is-standby {
+      opacity: 0.48;
+    }
+
+    .layer-name {
+      font-weight: 600;
+      font-size: var(--text-body);
+      color: var(--ink);
+    }
+
+    .layer-note {
+      font-size: var(--text-sm);
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .layer-state {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .layer-row.is-standby .layer-state {
+      color: var(--muted);
+    }
+
+    .stage-summary {
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      background-color: rgb(10 11 14 / 0.35);
+      background-color: oklch(0.11 0.008 260 / 0.35);
+    }
+
+    .summary-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: var(--text-body);
+    }
+
+    .summary-key {
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+
+    .summary-val {
+      font-weight: 600;
+      color: var(--ink);
+      text-align: right;
+    }
+
+    .summary-note {
+      font-size: var(--text-sm);
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .summary-cta {
+      width: 100%;
+    }
+
+    /* 5-Step Studio Process Table */
+    .process-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .process-item {
+      display: grid;
+      grid-template-columns: minmax(220px, 0.9fr) minmax(0, 1.5fr);
+      gap: 16px 40px;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+      transition: border-color 180ms var(--ease-out);
+    }
+
+    .process-item:hover {
+      border-bottom-color: rgb(214 36 46 / 0.45);
+      border-bottom-color: oklch(0.56 0.21 25 / 0.45);
+    }
+
+    .process-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: var(--text-body);
+      color: var(--ink);
+    }
+
+    .process-desc {
+      font-size: var(--text-body);
+      color: var(--muted);
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      border-top: 1px solid var(--border);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 48px;
+      padding: 20px 0;
+      font-weight: 600;
+      font-size: var(--text-body);
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-plus {
+      flex-shrink: 0;
+      color: var(--muted);
+      transition: transform 200ms var(--ease-out), color 180ms var(--ease-out);
+    }
+
+    .faq-item[open] .faq-plus {
+      transform: rotate(45deg);
+      color: var(--accent);
+    }
+
+    .faq-body {
+      overflow: hidden;
+      block-size: 0;
+      opacity: 0;
+      content-visibility: allow-discrete;
+      transition: block-size 220ms var(--ease-out), opacity 200ms var(--ease-out);
+    }
+
+    .faq-item[open] .faq-body {
+      block-size: auto;
+      opacity: 1;
+    }
+
+    .faq-body p {
+      padding-bottom: 22px;
+      font-size: var(--text-body);
+      color: var(--muted);
+    }
+
+    /* Location & Contact */
+    .location-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 32px 48px;
+      align-items: start;
+    }
+
+    .info-rows {
+      border-top: 1px solid var(--border);
+    }
+
+    .info-row {
+      display: grid;
+      grid-template-columns: 150px minmax(0, 1fr);
+      gap: 12px 24px;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border-soft);
+      align-items: start;
+    }
+
+    .info-key {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .info-val {
+      font-size: var(--text-body);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .info-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    .icon-swap {
+      position: relative;
+      display: inline-flex;
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    .icon-swap svg {
+      position: absolute;
+      inset: 0;
+      transition: opacity 200ms ease, transform 200ms ease, filter 200ms ease;
+    }
+
+    .icon-swap .icon-active {
+      opacity: 0;
+      transform: scale(0.85);
+      filter: blur(4px);
+    }
+
+    [data-copied="true"] .icon-swap .icon-default {
+      opacity: 0;
+      transform: scale(0.85);
+      filter: blur(4px);
+    }
+
+    [data-copied="true"] .icon-swap .icon-active {
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0);
+    }
+
+    .studio-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--accent);
+      border-radius: var(--r-outer);
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .studio-card-title {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: var(--text-body);
+      color: var(--ink);
+    }
+
+    .studio-card-copy {
+      font-size: var(--text-body);
+      color: var(--muted);
+    }
+
+    .studio-rating {
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink);
+      padding-top: 14px;
+      border-top: 1px solid var(--border-soft);
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 34px 0 48px;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-brand {
+      font-family: var(--font-display);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Sticky Mobile Bar */
+    .mobile-bar {
+      display: none;
+    }
+
+    @keyframes heroReveal {
+      from {
+        opacity: 0;
+        transform: scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @media (max-width: 960px) {
+      .section-head,
+      .config-stage,
+      .location-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stage-layers {
+        border-right: 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .process-item {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      body {
+        padding-bottom: 84px;
+      }
+
+      .container {
+        width: min(100% - 32px, 1240px);
+      }
+
+      .nav-links .nav-hide-mobile {
+        display: none;
+      }
+
+      .nav-inner {
+        gap: 10px;
+      }
+
+      .brand {
+        font-size: 0.9375rem;
+        letter-spacing: -0.03em;
+      }
+
+      .nav-phone-full {
+        display: none;
+      }
+
+      .nav-phone-short {
+        display: inline;
+      }
+
+      .hero {
+        min-height: 100dvh;
+        padding: 84px 0 102px;
+      }
+
+      .hero-media img {
+        object-position: 18% 22%;
+      }
+
+      .hero-scrim {
+        background:
+          linear-gradient(180deg, rgb(10 11 14 / 0.52) 0%, rgb(10 11 14 / 0.14) 24%, rgb(10 11 14 / 0.76) 50%, #0A0B0E 84%);
+        background:
+          linear-gradient(180deg in oklch, oklch(0.11 0.008 260 / 0.52) 0%, oklch(0.11 0.008 260 / 0.14) 24%, oklch(0.11 0.008 260 / 0.76) 50%, oklch(0.11 0.008 260) 84%);
+      }
+
+      .hero-zone {
+        margin-left: 0;
+        gap: 12px;
+      }
+
+      .hero-title {
+        font-size: clamp(1.85rem, 7.6vw, 2.45rem);
+      }
+
+      .section {
+        padding: 58px 0;
+      }
+
+      .config-controls {
+        padding: 16px;
+      }
+
+      .seg-track-packages {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        width: 100%;
+      }
+
+      .seg-track-vehicles {
+        width: 100%;
+      }
+
+      .seg-item {
+        flex: 1 1 auto;
+        text-align: center;
+        padding: 10px 10px;
+      }
+
+      .stage-layers,
+      .stage-summary {
+        padding: 20px 16px;
+      }
+
+      .info-row {
+        grid-template-columns: 1fr;
+        gap: 6px;
+      }
+
+      .mobile-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 45;
+        display: grid;
+        grid-template-columns: 1fr 1.35fr;
+        gap: 10px;
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+        background-color: rgb(10 11 14 / 0.94);
+        background-color: oklch(0.11 0.008 260 / 0.94);
+        backdrop-filter: blur(12px);
+        border-top: 1px solid var(--border);
+      }
+
+      .mobile-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 48px;
+        border-radius: 12px;
+        font-size: var(--text-sm);
+        font-weight: 700;
+        transition: scale 150ms var(--ease-out);
+      }
+
+      .mobile-btn:active {
+        scale: 0.97;
+      }
+
+      .mobile-btn-maps {
+        background-color: var(--surface-step);
+        color: var(--ink);
+        border: 1px solid var(--border);
+      }
+
+      .mobile-btn-wa {
+        background-color: var(--wa);
+        color: var(--ink);
+        border: 1px solid rgb(255 255 255 / 0.16);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .hero-zone,
+      .hero-title {
+        animation: none;
+      }
+
+      .faq-body,
+      .faq-plus,
+      .icon-swap svg,
+      .btn-primary,
+      .btn-secondary,
+      .seg-item {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">Zelbey Detailing Garage</a>
+      <nav class="nav-links" aria-label="Ana gezinme">
+        <a href="#paketler" class="nav-hide-mobile">Paketler</a>
+        <a href="#surec" class="nav-hide-mobile">Uygulama Akışı</a>
+        <a href="#konum" class="nav-hide-mobile">Konum</a>
+        <a href="tel:+905344953575" class="nav-phone"><span class="nav-phone-full">+90 534 495 35 75</span><span class="nav-phone-short">Ara</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" data-anim="hero-stage">
+      <div class="hero-media">
+        <img src="assets/crimson-mirror.jpg" alt="Zelbey Detailing Garage stüdyosunda seramik koruma uygulanmış parlak siyah coupe kaportası">
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="horizon-glow" aria-hidden="true"></div>
+      <div class="horizon-rule" data-anim="horizon-rule" aria-hidden="true"></div>
+
+      <div class="container hero-content-wrap">
+        <div class="hero-zone">
+          <p class="hero-trust">Osmangazi, Bursa · 5.0★ (9 Yorum)</p>
+          <h1 class="hero-title" data-anim="hero-headline">Bursa'da Kılcal Çiziksiz Ayna Parlaklığı ve Seramik Zırh</h1>
+          <p class="hero-copy">Muradiye stüdyomuzda 3 aşamalı pasta polish, seramik kaplama ve detaylı iç temizlik ile boya derinliğini koruyoruz.</p>
+          <a class="btn-primary" data-anim="hero-cta" href="https://wa.me/905344953575?text=Merhaba%20Zelbey%20Detailing%20Garage%2C%20arac%C4%B1m%20i%C3%A7in%20fiyat%20teklifi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+            </svg>
+            WhatsApp Fiyat Teklifi
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="paketler">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Aracınıza Özel Koruma Katmanını Belirleyin</h2>
+          <p class="section-desc">Uygulama paketini ve araç tipini seçin; stüdyo işlem kapsamını görüp doğrudan WhatsApp teklif talebi oluşturun.</p>
+        </div>
+
+        <div class="config-shell" data-anim="configurator-shell">
+          <div class="config-controls">
+            <div class="control-group">
+              <span class="control-label" id="pkg-label">Katman ve Uygulama Paketi</span>
+              <div class="seg-track seg-track-packages" role="tablist" aria-labelledby="pkg-label">
+                <button type="button" class="seg-item" role="tab" aria-selected="true" data-package="boya">Boya Düzeltme &amp; Pasta</button>
+                <button type="button" class="seg-item" role="tab" aria-selected="false" data-package="seramik">Seramik Koruma</button>
+                <button type="button" class="seg-item" role="tab" aria-selected="false" data-package="ic">İç &amp; Koltuk Sterilizasyon</button>
+                <button type="button" class="seg-item" role="tab" aria-selected="false" data-package="tam">Tam Bakım Seti</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label" id="seg-label">Araç Gövde Tipi</span>
+              <div class="seg-track seg-track-vehicles" role="radiogroup" aria-labelledby="seg-label">
+                <button type="button" class="seg-item" role="radio" aria-checked="true" data-vehicle="Sedan / Hatchback">Sedan / Hatchback</button>
+                <button type="button" class="seg-item" role="radio" aria-checked="false" data-vehicle="SUV / Crossover">SUV / Crossover</button>
+                <button type="button" class="seg-item" role="radio" aria-checked="false" data-vehicle="Özel & Ticari">Özel &amp; Ticari</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="config-stage" data-anim="configurator-stage">
+            <div class="stage-layers">
+              <div class="stage-head">
+                <h3 class="stage-title" id="stageTitle">Boya Düzeltme &amp; Pasta</h3>
+                <p class="stage-subtitle" id="stageDesc">Kılcal çizik, hare ve matlaşmayı gidermek için hazırlık ve 3 aşamalı polisaj akışı.</p>
+              </div>
+
+              <ul class="layer-list" id="layerList">
+                <li class="layer-row is-active" data-step="demir">
+                  <div>
+                    <div class="layer-name">Demir Tozu &amp; Zift Temizliği</div>
+                    <div class="layer-note">Metal partikül ve yol zifti arındırma</div>
+                  </div>
+                  <span class="layer-state">Dahil</span>
+                </li>
+                <li class="layer-row is-active" data-step="kil">
+                  <div>
+                    <div class="layer-name">Kil ile Boya Temizliği</div>
+                    <div class="layer-note">Vernik gözeneklerini pürüzsüzleştirme</div>
+                  </div>
+                  <span class="layer-state">Dahil</span>
+                </li>
+                <li class="layer-row is-active" data-step="pasta">
+                  <div>
+                    <div class="layer-name">3 Aşamalı Pasta Polish</div>
+                    <div class="layer-note">Kesim, ara kat ve hare giderici parlatma</div>
+                  </div>
+                  <span class="layer-state">Odak İşlem</span>
+                </li>
+                <li class="layer-row is-standby" data-step="seramik">
+                  <div>
+                    <div class="layer-name">Seramik Kaplama Uygulaması</div>
+                    <div class="layer-note">Hidrofobik ve UV dirençli boya mühürleme</div>
+                  </div>
+                  <span class="layer-state">Opsiyonel</span>
+                </li>
+                <li class="layer-row is-standby" data-step="ic">
+                  <div>
+                    <div class="layer-name">Detaylı İç &amp; Koltuk Yıkama</div>
+                    <div class="layer-note">Kabin tekstili, deri ve konsol hijyeni</div>
+                  </div>
+                  <span class="layer-state">Opsiyonel</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="stage-summary">
+              <div class="summary-rows">
+                <div class="summary-row">
+                  <span class="summary-key">Seçilen Paket</span>
+                  <span class="summary-val" id="summaryPackage">Boya Düzeltme &amp; Pasta</span>
+                </div>
+                <div class="summary-row">
+                  <span class="summary-key">Araç Segmenti</span>
+                  <span class="summary-val" id="summaryVehicle">Sedan / Hatchback</span>
+                </div>
+                <div class="summary-row">
+                  <span class="summary-key">Aktif Stüdyo Aşaması</span>
+                  <span class="summary-val" id="summaryCount">3 / 5 Aşama</span>
+                </div>
+                <p class="summary-note" id="summaryNote">Sedan ve hatchback gövde ölçülerine göre 3 aşamalı polisaj öncesi yüzey hazırlığı ile net fiyat ve süre randevu öncesinde paylaşılır.</p>
+              </div>
+
+              <a class="btn-primary summary-cta" id="configWaBtn" href="https://wa.me/905344953575?text=Merhaba%20Zelbey%20Detailing%20Garage%2C%20Sedan%20%2F%20Hatchback%20arac%C4%B1m%20i%C3%A7in%20Boya%20D%C3%BCzeltme%20%26%20Pasta%20hakk%C4%B1nda%20teklif%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">
+                Seçili Paket İçin Teklif Al
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="surec">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Stüdyoda Her Katman Ölçülü İlerler</h2>
+          <p class="section-desc">Zelbey Detailing Garage'da dış yüzey arındırmadan seramik kürlemeye ve kabin temizliğine kadar tüm uygulamalar sıralı ilerler.</p>
+        </div>
+
+        <div class="process-list" data-anim="process-timeline">
+          <article class="process-item">
+            <h3 class="process-name">Demir Tozu &amp; Zift Temizliği</h3>
+            <p class="process-desc">Jant ve kaporta yüzeyine yerleşen fren balata partikülleri, yol zifti ve reçine kalıntıları verniği çizmeden kimyasal olarak çözülür.</p>
+          </article>
+          <article class="process-item">
+            <h3 class="process-name">Kil ile Boya Temizliği</h3>
+            <p class="process-desc">Yıkamayla çıkmayan mikroskobik yüzey pürüzleri detailing kili ile alınarak polisaj süngerlerinin temiz zeminde çalışması sağlanır.</p>
+          </article>
+          <article class="process-item">
+            <h3 class="process-name">3 Aşamalı Pasta Polish</h3>
+            <p class="process-desc">Kalın kesim, orta parlatma ve hologram giderici son kat uygulamasıyla kılcal çizikler azaltılır, vernik parlaklığı netleştirilir.</p>
+          </article>
+          <article class="process-item">
+            <h3 class="process-name">Seramik Kaplama Uygulaması</h3>
+            <p class="process-desc">Yağdan arındırılan kusursuz boya yüzeyi, yüksek su iticilik ve dış etken direnci kazandıran seramik katman ile korumaya alınır.</p>
+          </article>
+          <article class="process-item">
+            <h3 class="process-name">Detaylı İç &amp; Koltuk Yıkama</h3>
+            <p class="process-desc">Koltuk döşemeleri, tavan, taban halısı, kapı panelleri ve trim aksamları yüzeye uygun pH dengeli ürünlerle derinlemesine temizlenir.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sss">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Uygulama Öncesi Merak Edilenler</h2>
+          <p class="section-desc">Randevu planlaması, hazırlık aşamaları ve stüdyo çalışma düzeni hakkında temel yanıtlar.</p>
+        </div>
+
+        <div class="faq-list" data-anim="faq-accordion">
+          <details class="faq-item">
+            <summary>
+              <span>Seramik kaplama öncesi neden demir tozu, kil ve pasta polish yapılır?</span>
+              <svg class="faq-plus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14"/>
+              </svg>
+            </summary>
+            <div class="faq-body">
+              <p>Seramik kaplama mevcut boya durumunu olduğu gibi mühürler. Öncesinde demir tozu, kil temizliği ve 3 aşamalı pasta polish yapıldığında kaplama temiz ve çiziksiz verniğe tutunarak derin ayna parlaklığı verir.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Fiyat ve işlem süresi araç tipine göre nasıl netleşir?</span>
+              <svg class="faq-plus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14"/>
+              </svg>
+            </summary>
+            <div class="faq-body">
+              <p>Seçtiğiniz paketi, aracınızın gövde tipini ve güncel boya durumunu WhatsApp üzerinden paylaştığınızda Muradiye stüdyomuz için net randevu saati ve fiyat bilgisi iletilir.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Sadece detaylı iç ve koltuk yıkama için randevu alabilir miyim?</span>
+              <svg class="faq-plus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14"/>
+              </svg>
+            </summary>
+            <div class="faq-body">
+              <p>Evet. Dış boya korumadan bağımsız olarak yalnızca detaylı iç temizlik ve koltuk yıkama paketi için de randevu oluşturabilirsiniz.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Stüdyo çalışma saatleriniz ve Osmangazi'deki konumunuz nedir?</span>
+              <svg class="faq-plus" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M12 5v14M5 12h14"/>
+              </svg>
+            </summary>
+            <div class="faq-body">
+              <p>Muradiye, Beşikçiler Cd. No: 49/A adresindeyiz. Pazartesi–Cumartesi: 09:00–18:00 saatleri arasında hizmet veriyoruz, Pazar günü kapalıyız.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="konum" data-anim="location-panel">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Muradiye Stüdyosunu Ziyaret Edin</h2>
+          <p class="section-desc">Osmangazi merkezdeki atölyemize tek dokunuşla yol tarifi alın veya açık adresi kopyalayın.</p>
+        </div>
+
+        <div class="location-grid">
+          <div class="info-rows">
+            <div class="info-row">
+              <span class="info-key">Adres</span>
+              <div class="info-val">
+                <span id="studioAddress">Muradiye, Beşikçiler Cd. No: 49/A, 16040 Osmangazi/Bursa, Türkiye</span>
+                <div class="info-actions">
+                  <button type="button" class="btn-secondary" id="copyAddressBtn" data-anim="copy-address" data-copied="false">
+                    <span class="icon-swap" aria-hidden="true">
+                      <svg class="icon-default" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="9" y="9" width="13" height="13" rx="2"/>
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                      </svg>
+                      <svg class="icon-active" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20 6L9 17l-5-5"/>
+                      </svg>
+                    </span>
+                    <span id="copyBtnLabel">Adresi Kopyala</span>
+                  </button>
+                  <a class="btn-secondary" href="https://www.google.com/maps?cid=3292117525263922263" target="_blank" rel="noopener noreferrer">
+                    Google Haritalar
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <span class="info-key">Çalışma Saatleri</span>
+              <div class="info-val">
+                <span>Pazartesi–Cumartesi: 09:00–18:00</span>
+                <span>Pazar: Kapalı</span>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <span class="info-key">Telefon &amp; WhatsApp</span>
+              <div class="info-val">
+                <a href="tel:+905344953575">+90 534 495 35 75</a>
+              </div>
+            </div>
+
+            <div class="info-row">
+              <span class="info-key">E-posta &amp; Sosyal</span>
+              <div class="info-val">
+                <a href="mailto:zelbeygarage@gmail.com">zelbeygarage@gmail.com</a>
+                <a href="https://www.instagram.com/zelbeydetailing/" target="_blank" rel="noopener noreferrer">@zelbeydetailing</a>
+              </div>
+            </div>
+          </div>
+
+          <aside class="studio-card">
+            <h3 class="studio-card-title">Boya Analizi ve Randevu</h3>
+            <p class="studio-card-copy">Aracınızın modelini ve düşündüğünüz uygulamayı WhatsApp üzerinden iletin, uygun gün ve katman planını birlikte belirleyelim.</p>
+            <a class="btn-primary" href="https://wa.me/905344953575?text=Merhaba%20Zelbey%20Detailing%20Garage%2C%20randevu%20ve%20boya%20analizi%20i%C3%A7in%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">
+              WhatsApp ile Randevu Al
+            </a>
+            <div class="studio-rating">Google Puanı: 5.0★ (9 Yorum)</div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">Zelbey Detailing Garage</span>
+      <span>Muradiye, Beşikçiler Cd. No: 49/A, 16040 Osmangazi/Bursa, Türkiye</span>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" role="region" aria-label="Hızlı iletişim">
+    <a class="mobile-btn mobile-btn-maps" href="https://www.google.com/maps?cid=3292117525263922263" target="_blank" rel="noopener noreferrer">
+      Yol Tarifi
+    </a>
+    <a class="mobile-btn mobile-btn-wa" href="https://wa.me/905344953575?text=Merhaba%20Zelbey%20Detailing%20Garage%2C%20fiyat%20teklifi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">
+      WhatsApp Teklif
+    </a>
+  </div>
+
+  <!-- ANIMATION_PLAN: {
+    "stage": "preview_v1",
+    "engine": "css-tactile-only-stage1",
+    "reducedMotion": "prefers-reduced-motion: reduce disables ambient transitions and hero entrance scaling while preserving configurator state and copy feedback",
+    "targets": {
+      "hero-stage": { "role": "Full-bleed obsidian coupe container", "stage1": "Static full-bleed framing", "stage2": "Subtle scroll-linked parallax depth on studio reflection" },
+      "hero-headline": { "role": "Display H1", "stage1": "340ms scale(0.97) to 1 entrance with backwards fill", "stage2": "Kinetic line reveal synced with studio light sweep" },
+      "hero-cta": { "role": "Primary WhatsApp CTA", "stage1": "150ms scale(0.97) tactile press", "stage2": "Magnetic pointer micro-offset within 6px bounds" },
+      "horizon-rule": { "role": "Crimson specular horizon hairline", "stage1": "Static crimson gradient horizon", "stage2": "Scroll-scrubbed specular highlight sweep" },
+      "configurator-shell": { "role": "Package and vehicle configurator shell", "stage1": "180ms segmented tab and radio state transitions", "stage2": "Spring-interpolated active track indicator" },
+      "configurator-stage": { "role": "Live 5-step process readout", "stage1": "180ms layer row opacity and crimson border highlight", "stage2": "Directional horizontal slide transition per selected tab" },
+      "process-timeline": { "role": "5-step studio process list", "stage1": "180ms hairline crimson accent on hover", "stage2": "Scroll-staggered reveal across the 5 studio stages" },
+      "faq-accordion": { "role": "Details FAQ group", "stage1": "interpolate-size allow-keywords block-size smooth expand", "stage2": "Sequential chevron rotation and opacity settle" },
+      "copy-address": { "role": "1-tap address copy button", "stage1": "200ms filter: blur(4px) icon-swap feedback", "stage2": "Same crisp blurred icon-swap contract" },
+      "location-panel": { "role": "Muradiye studio info and visit panel", "stage1": "Instant static availability and direct triggers", "stage2": "Subtle border luminance settle on scroll arrival" }
+    }
+  } -->
+
+  <script>
+    (function () {
+      var header = document.getElementById("siteHeader");
+      function syncHeader() {
+        if (!header) return;
+        if (window.scrollY > 24) {
+          header.classList.add("is-scrolled");
+        } else {
+          header.classList.remove("is-scrolled");
+        }
+      }
+      syncHeader();
+      window.addEventListener("scroll", syncHeader, { passive: true });
+
+      var PACKAGES = {
+        boya: {
+          title: "Boya Düzeltme & Pasta",
+          desc: "Kılcal çizik, hare ve matlaşmayı gidermek için hazırlık ve 3 aşamalı polisaj akışı.",
+          steps: {
+            demir: "Dahil",
+            kil: "Dahil",
+            pasta: "Odak İşlem",
+            seramik: "Opsiyonel",
+            ic: "Opsiyonel"
+          },
+          activeCount: "3 / 5 Aşama"
+        },
+        seramik: {
+          title: "Seramik Koruma",
+          desc: "Tam yüzey arındırma ve polisaj hazırlığı sonrası uzun ömürlü hidrofobik seramik mühürleme.",
+          steps: {
+            demir: "Dahil",
+            kil: "Dahil",
+            pasta: "Dahil",
+            seramik: "Odak İşlem",
+            ic: "Opsiyonel"
+          },
+          activeCount: "4 / 5 Aşama"
+        },
+        ic: {
+          title: "İç & Koltuk Sterilizasyon",
+          desc: "Kumaş koltuklar, deri trimler, tavan ve kabin yüzeyleri için pH dengeli derinlemesine hijyen.",
+          steps: {
+            demir: "Opsiyonel",
+            kil: "Opsiyonel",
+            pasta: "Opsiyonel",
+            seramik: "Opsiyonel",
+            ic: "Odak İşlem"
+          },
+          activeCount: "1 / 5 Odaklı"
+        },
+        tam: {
+          title: "Tam Bakım Seti",
+          desc: "Dış arındırma, 3 aşamalı pasta polish, seramik kaplama ve detaylı kabin yıkama tek programda.",
+          steps: {
+            demir: "Dahil",
+            kil: "Dahil",
+            pasta: "Dahil",
+            seramik: "Dahil",
+            ic: "Dahil"
+          },
+          activeCount: "5 / 5 Tam Set"
+        }
+      };
+
+      var VEHICLE_NOTES = {
+        "Sedan / Hatchback": "Sedan ve hatchback gövde ölçülerine göre uygulama süresi ve net fiyat randevu öncesinde paylaşılır.",
+        "SUV / Crossover": "SUV ve crossover araçların geniş panel ve kabin hacmine göre uygulama planı hazırlanır.",
+        "Özel & Ticari": "Özel seri boyalar ve ticari araçlar için yüzey kontrolü sonrası kişiye özel teklif sunulur."
+      };
+
+      var currentPkg = "boya";
+      var currentVehicle = "Sedan / Hatchback";
+
+      var pkgButtons = document.querySelectorAll('[data-package]');
+      var vehicleButtons = document.querySelectorAll('[data-vehicle]');
+      var layerRows = document.querySelectorAll('#layerList .layer-row');
+
+      var stageTitle = document.getElementById("stageTitle");
+      var stageDesc = document.getElementById("stageDesc");
+      var summaryPackage = document.getElementById("summaryPackage");
+      var summaryVehicle = document.getElementById("summaryVehicle");
+      var summaryCount = document.getElementById("summaryCount");
+      var summaryNote = document.getElementById("summaryNote");
+      var configWaBtn = document.getElementById("configWaBtn");
+
+      function renderConfig() {
+        var pkg = PACKAGES[currentPkg];
+        if (!pkg) return;
+
+        stageTitle.textContent = pkg.title;
+        stageDesc.textContent = pkg.desc;
+        summaryPackage.textContent = pkg.title;
+        summaryVehicle.textContent = currentVehicle;
+        summaryCount.textContent = pkg.activeCount;
+        summaryNote.textContent = VEHICLE_NOTES[currentVehicle] || "";
+
+        layerRows.forEach(function (row) {
+          var key = row.getAttribute("data-step");
+          var stateText = pkg.steps[key] || "Opsiyonel";
+          var stateEl = row.querySelector(".layer-state");
+          if (stateEl) stateEl.textContent = stateText;
+
+          if (stateText === "Opsiyonel") {
+            row.classList.remove("is-active");
+            row.classList.add("is-standby");
+          } else {
+            row.classList.add("is-active");
+            row.classList.remove("is-standby");
+          }
+        });
+
+        var msg = "Merhaba Zelbey Detailing Garage, " + currentVehicle + " aracım için " + pkg.title + " hakkında teklif almak istiyorum.";
+        configWaBtn.href = "https://wa.me/905344953575?text=" + encodeURIComponent(msg);
+      }
+
+      pkgButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          currentPkg = btn.getAttribute("data-package");
+          pkgButtons.forEach(function (b) {
+            b.setAttribute("aria-selected", b === btn ? "true" : "false");
+          });
+          renderConfig();
+        });
+      });
+
+      vehicleButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          currentVehicle = btn.getAttribute("data-vehicle");
+          vehicleButtons.forEach(function (b) {
+            b.setAttribute("aria-checked", b === btn ? "true" : "false");
+          });
+          renderConfig();
+        });
+      });
+
+      renderConfig();
+
+      var copyBtn = document.getElementById("copyAddressBtn");
+      var copyLabel = document.getElementById("copyBtnLabel");
+      var addressText = "Muradiye, Beşikçiler Cd. No: 49/A, 16040 Osmangazi/Bursa, Türkiye";
+      var copyTimer = null;
+
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+        } catch (err) {}
+        document.body.removeChild(ta);
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(addressText).catch(function () {
+              fallbackCopy(addressText);
+            });
+          } else {
+            fallbackCopy(addressText);
+          }
+
+          copyBtn.setAttribute("data-copied", "true");
+          if (copyLabel) copyLabel.textContent = "Adres Kopyalandı";
+          if (copyTimer) clearTimeout(copyTimer);
+          copyTimer = setTimeout(function () {
+            copyBtn.setAttribute("data-copied", "false");
+            if (copyLabel) copyLabel.textContent = "Adresi Kopyala";
+          }, 2200);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,2496 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kaplan Detailing — Emek, Odunpazarı / Eskişehir Oto Kuaför &amp; Seramik Kaplama</title>
+  <meta name="description" content="Kaplan Detailing — Emek, Odunpazarı / Eskişehir'de pasta cila ve boya koruma, seramik kaplama, detaylı iç-dış araç temizliği ve çizik giderme stüdyosu. 5.0★ (12 Yorum).">
+  <meta name="theme-color" content="#0B0C0F">
+
+  <style>
+    :root {
+      interpolate-size: allow-keywords;
+
+      /* 5-Swatch Controlled OKLCH Palette (with Hex Fallbacks) */
+      --bg-canvas: #0B0C0F;
+      --bg-canvas: oklch(0.12 0.008 260);
+
+      --bg-surface: #15171D;
+      --bg-surface: oklch(0.18 0.010 255);
+
+      --bg-surface-2: #1C1F27;
+      --bg-surface-2: oklch(0.21 0.012 255);
+
+      --ink: #F2EFE9;
+      --ink: oklch(0.95 0.008 85);
+
+      --ink-muted: #A3A8B4;
+      --ink-muted: oklch(0.73 0.015 260);
+
+      --accent: #E05A2B;
+      --accent: oklch(0.62 0.17 36);
+
+      --accent-amber: #F59E0B;
+      --accent-amber: oklch(0.77 0.16 72);
+
+      --wa: #16A34A;
+      --wa: oklch(0.62 0.17 148);
+      --wa-hover: #15803D;
+      --wa-hover: oklch(0.54 0.16 148);
+
+      --on-accent: #FAF8F5;
+      --on-accent: oklch(0.98 0.004 85);
+
+      /* Alpha Borders */
+      --border-subtle: rgb(255 255 255 / 0.10);
+      --border-subtle: oklch(0.98 0.005 80 / 0.10);
+      --border-strong: rgb(255 255 255 / 0.16);
+      --border-strong: oklch(0.98 0.005 80 / 0.16);
+      --border-accent: rgb(224 90 43 / 0.42);
+      --border-accent: oklch(0.62 0.17 36 / 0.42);
+
+      /* Concentric Radii */
+      --r-outer: 24px;
+      --pad-outer: 12px;
+      --r-inner: calc(var(--r-outer) - var(--pad-outer));
+      --r-card: 20px;
+      --pad-card: 10px;
+      --r-card-inner: calc(var(--r-card) - var(--pad-card));
+
+      /* Typography */
+      --font-sans: 'Segoe UI Variable Display', 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: ui-monospace, 'Cascadia Mono', 'SFMono-Regular', Consolas, monospace;
+
+      --max-w: 1240px;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      background: var(--bg-canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      overflow-x: clip;
+      background: var(--bg-canvas);
+      color: var(--ink);
+      line-height: 1.55;
+      padding-bottom: 84px;
+    }
+
+    @media (min-width: 769px) {
+      body {
+        padding-bottom: 0;
+      }
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      text-wrap: balance;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+    }
+
+    p {
+      margin: 0;
+      text-wrap: pretty;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    :is(section, [id]) {
+      scroll-margin-top: 84px;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: 18px;
+    }
+
+    @media (min-width: 768px) {
+      .wrap {
+        padding-inline: 32px;
+      }
+    }
+
+    /* Tactile Buttons (Rule 2.2) */
+    button, a.btn-primary, a.btn-ghost, a.btn-accent, a.chip-btn, .layer-btn, .veh-btn {
+      transition: scale 150ms ease-out, background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+      touch-action: manipulation;
+    }
+
+    button:active, a.btn-primary:active, a.btn-ghost:active, a.btn-accent:active, a.chip-btn:active, .layer-btn:active, .veh-btn:active {
+      scale: 0.97;
+    }
+
+    button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Top Architectural Hairline Studio Header */
+    .studio-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgb(11 12 15 / 0.84);
+      background: oklch(0.12 0.008 260 / 0.84);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      min-height: 66px;
+    }
+
+    .brand-lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-accent);
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .brand-sub {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (min-width: 480px) {
+      .brand-sub {
+        font-size: 0.68rem;
+        letter-spacing: 0.12em;
+      }
+    }
+
+    .studio-nav {
+      display: none;
+      align-items: center;
+      gap: 24px;
+    }
+
+    @media (min-width: 960px) {
+      .studio-nav {
+        display: flex;
+      }
+    }
+
+    .studio-nav a {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      transition: color 150ms ease;
+    }
+
+    .studio-nav a:hover {
+      color: var(--ink);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .header-hours-pill {
+      display: none;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+    }
+
+    @media (min-width: 1120px) {
+      .header-hours-pill {
+        display: inline-flex;
+      }
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 10px var(--accent);
+    }
+
+    .btn-header-wa {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 0 15px;
+      border-radius: 999px;
+      background: var(--wa);
+      color: var(--on-accent);
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .btn-header-wa:hover {
+      background: var(--wa-hover);
+    }
+
+    /* Hero Stage — Fluted Glassmorphism + Luminous Ember Bay Glow */
+    .hero-stage {
+      position: relative;
+      overflow-x: clip;
+      padding-block: 24px 48px;
+    }
+
+    @media (min-width: 960px) {
+      .hero-stage {
+        padding-block: 42px 72px;
+      }
+    }
+
+    /* Single Controlled Focal Glow (Rule 8) */
+    .hero-ember-glow {
+      position: absolute;
+      inset: -120px -10% auto auto;
+      width: min(820px, 110vw);
+      height: 620px;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(closest-side at 58% 45%, rgb(224 90 43 / 0.24), transparent 72%),
+        radial-gradient(closest-side at 42% 58%, rgb(245 158 11 / 0.14), transparent 68%);
+      background:
+        radial-gradient(closest-side at 58% 45%, oklch(0.62 0.17 36 / 0.24), transparent 72%),
+        radial-gradient(closest-side at 42% 58%, oklch(0.77 0.16 72 / 0.14), transparent 68%);
+      filter: blur(28px);
+    }
+
+    /* Subtle Checkered Bay Stone Floor Grid Echo in Upper Corner */
+    .bay-grid-pattern {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.28;
+      background-image:
+        linear-gradient(rgb(255 255 255 / 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(255 255 255 / 0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      -webkit-mask-image: radial-gradient(ellipse 75% 65% at 72% 32%, black 20%, transparent 78%);
+      mask-image: radial-gradient(ellipse 75% 65% at 72% 32%, black 20%, transparent 78%);
+    }
+
+    .hero-grid {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (min-width: 980px) {
+      .hero-grid {
+        grid-template-columns: 1.02fr 1.12fr;
+        gap: 40px;
+      }
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    /* 3-Second Mobile Trust Stack */
+    .trust-stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .trust-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .trust-pill--rating {
+      border-color: var(--border-accent);
+      color: var(--ink);
+      background: linear-gradient(135deg, #1a1514 0%, #241915 100%);
+      background: linear-gradient(135deg in oklch, oklch(0.18 0.015 36) 0%, oklch(0.22 0.035 36) 100%);
+    }
+
+    .trust-star {
+      color: var(--accent-amber);
+    }
+
+    .hero-crest-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .crest-badge-svg {
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+    }
+
+    .crest-caption {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .crest-kicker {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .crest-note {
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    .hero-title {
+      font-size: clamp(2.05rem, 5.2vw, 3.85rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.03;
+      color: var(--ink);
+    }
+
+    .hero-title .accent-word {
+      color: var(--accent);
+      display: inline-block;
+    }
+
+    .hero-lead {
+      font-size: 1rem;
+      color: var(--ink-muted);
+      max-width: 52ch;
+      line-height: 1.62;
+    }
+
+    @media (min-width: 768px) {
+      .hero-lead {
+        font-size: 1.06rem;
+      }
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 4px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 0 22px;
+      border-radius: 14px;
+      background: var(--wa);
+      color: var(--on-accent);
+      font-size: 0.96rem;
+      font-weight: 700;
+      box-shadow: 0 10px 28px -8px rgb(22 163 74 / 0.52);
+    }
+
+    .btn-primary:hover {
+      background: var(--wa-hover);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 50px;
+      padding: 0 18px;
+      border-radius: 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-surface-2);
+      border-color: var(--border-accent);
+    }
+
+    /* Right Hero Focal Centerpiece: Fluted-Glass Light Tunnel + Interactive Simulator */
+    .fluted-shell {
+      position: relative;
+      border-radius: var(--r-outer);
+      padding: var(--pad-outer);
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      overflow: hidden;
+    }
+
+    /* Architectural Bay Columns (Inspired by Kaplan's Terracotta-Orange Steel Shop Columns) */
+    .fluted-shell::before,
+    .fluted-shell::after {
+      content: "";
+      position: absolute;
+      top: 18px;
+      bottom: 18px;
+      width: 4px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, var(--accent), rgb(245 158 11 / 0.35), var(--accent));
+      opacity: 0.85;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .fluted-shell::before { left: 6px; }
+    .fluted-shell::after { right: 6px; }
+
+    /* Fluted Glass Ribbed Light-Tunnel Refraction Layer */
+    .fluted-tunnel-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 80% 65% at 50% 18%, rgb(224 90 43 / 0.28), transparent 68%),
+        radial-gradient(ellipse 60% 45% at 50% 82%, rgb(245 158 11 / 0.15), transparent 70%),
+        repeating-linear-gradient(
+          90deg,
+          rgb(255 255 255 / 0.045) 0px,
+          rgb(255 255 255 / 0.045) 2px,
+          rgb(11 12 15 / 0.38) 2px,
+          rgb(11 12 15 / 0.38) 10px,
+          rgb(224 90 43 / 0.06) 10px,
+          rgb(224 90 43 / 0.06) 12px
+        );
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .fluted-inner {
+      position: relative;
+      z-index: 2;
+      border-radius: var(--r-inner);
+      background: rgb(15 17 22 / 0.86);
+      background: oklch(0.14 0.009 258 / 0.88);
+      border: 1px solid var(--border-subtle);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .fluted-inner {
+        padding: 20px;
+      }
+    }
+
+    .sim-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .sim-title-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .sim-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.70rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .sim-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .sim-live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgb(224 90 43 / 0.14);
+      border: 1px solid var(--border-accent);
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Vehicle Selector */
+    .veh-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 4px;
+      border-radius: 12px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .veh-btn {
+      min-height: 40px;
+      padding: 6px 8px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-align: center;
+      line-height: 1.2;
+    }
+
+    .veh-btn[aria-pressed="true"] {
+      background: var(--bg-surface-2);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+      box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.08);
+    }
+
+    /* Interactive Paint Surface Stage (Before/After Scrub + Hydro-Droplet SVG) */
+    .paint-stage {
+      position: relative;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      min-height: 196px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .paint-visual-wrap {
+      position: relative;
+      width: 100%;
+      height: 162px;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    .paint-layer-before,
+    .paint-layer-after {
+      position: absolute;
+      inset: 0;
+    }
+
+    /* Before layer: dull oxidized swirl micro-texture */
+    .paint-layer-before {
+      background:
+        radial-gradient(circle at 28% 42%, rgb(163 168 180 / 0.10) 0 18px, transparent 20px),
+        radial-gradient(circle at 64% 55%, rgb(163 168 180 / 0.08) 0 24px, transparent 26px),
+        linear-gradient(135deg, #16181e 0%, #101217 100%);
+    }
+
+    /* After layer: clipped by CSS custom prop --scrub (GPU clip-path, zero layout reflow) */
+    .paint-layer-after {
+      background:
+        radial-gradient(ellipse 68% 60% at 54% 34%, rgb(224 90 43 / 0.34), transparent 72%),
+        radial-gradient(ellipse 46% 36% at 68% 66%, rgb(245 158 11 / 0.18), transparent 68%),
+        linear-gradient(135deg, #12141a 0%, #1d1513 55%, #0c0d11 100%);
+      clip-path: inset(0 calc(100% - var(--scrub, 68%)) 0 0);
+    }
+
+    .paint-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 2px;
+      background: var(--accent);
+      box-shadow: 0 0 14px var(--accent);
+      transform: translateX(calc(var(--scrub-px, 260px)));
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .paint-divider-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--on-accent);
+      border: 2px solid var(--ink);
+      display: grid;
+      place-items: center;
+      font-size: 0.7rem;
+      font-weight: 800;
+    }
+
+    .paint-tag-before,
+    .paint-tag-after {
+      position: absolute;
+      top: 10px;
+      z-index: 3;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      font-weight: 700;
+      pointer-events: none;
+    }
+
+    .paint-tag-before {
+      right: 10px;
+      background: rgb(11 12 15 / 0.78);
+      border: 1px solid var(--border-subtle);
+      color: var(--ink-muted);
+    }
+
+    .paint-tag-after {
+      left: 10px;
+      background: rgb(224 90 43 / 0.22);
+      border: 1px solid var(--border-accent);
+      color: var(--ink);
+    }
+
+    .scrub-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      background: rgb(21 23 29 / 0.92);
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .scrub-bar label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .scrub-range {
+      flex: 1;
+      accent-color: var(--accent);
+      height: 24px;
+      cursor: ew-resize;
+    }
+
+    /* 4-Layer Protection Stack Buttons */
+    .layer-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .layer-btn {
+      min-height: 48px;
+      padding: 9px 11px;
+      border-radius: var(--r-inner);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 2px;
+      text-align: left;
+    }
+
+    .layer-btn[aria-pressed="true"] {
+      background: linear-gradient(135deg, #271a16 0%, #1d1719 100%);
+      background: linear-gradient(135deg in oklch, oklch(0.24 0.05 36) 0%, oklch(0.19 0.018 255) 100%);
+      border-color: var(--accent);
+    }
+
+    .layer-code {
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .layer-name {
+      font-size: 0.80rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    /* Telemetry Spec Strip */
+    .spec-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    @media (min-width: 520px) {
+      .spec-strip {
+        gap: 8px;
+      }
+    }
+
+    .spec-cell {
+      min-width: 0;
+      padding: 9px 8px;
+      border-radius: 10px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .spec-label {
+      font-family: var(--font-mono);
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .spec-val {
+      font-size: clamp(0.76rem, 2.3vw, 0.90rem);
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+
+    .spec-val.is-accent {
+      color: var(--accent);
+    }
+
+    .sim-summary-box {
+      padding: 11px 12px;
+      border-radius: 12px;
+      background: rgb(255 255 255 / 0.03);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      line-height: 1.5;
+    }
+
+    .btn-sim-wa {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: var(--on-accent);
+      font-size: 0.92rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .btn-sim-wa:hover {
+      filter: brightness(1.07);
+    }
+
+    /* Section Architecture */
+    .section-block {
+      padding-block: 54px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    @media (min-width: 960px) {
+      .section-block {
+        padding-block: 76px;
+      }
+    }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 30px;
+      max-width: 68ch;
+    }
+
+    @media (min-width: 768px) {
+      .section-head-split {
+        display: flex;
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 24px;
+        max-width: none;
+      }
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .section-title {
+      font-size: clamp(1.65rem, 3.2vw, 2.55rem);
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .section-sub {
+      font-size: 0.96rem;
+      color: var(--ink-muted);
+      max-width: 54ch;
+    }
+
+    /* Asymmetric Architectural Service Grid (Not 3 generic equal cards) */
+    .services-bento {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .services-bento {
+        grid-template-columns: repeat(12, 1fr);
+        gap: 16px;
+      }
+      .service-card--wide {
+        grid-column: span 7;
+      }
+      .service-card--narrow {
+        grid-column: span 5;
+      }
+    }
+
+    .service-card {
+      position: relative;
+      border-radius: var(--r-card);
+      padding: 22px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      transition: border-color 180ms ease, transform 220ms var(--ease-out);
+    }
+
+    .service-card:hover {
+      border-color: var(--border-accent);
+      transform: translateY(-2px);
+    }
+
+    .service-card--featured {
+      background:
+        radial-gradient(circle at 90% 14%, rgb(224 90 43 / 0.14), transparent 55%),
+        var(--bg-surface);
+      border-color: var(--border-accent);
+    }
+
+    .service-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .service-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--r-card-inner);
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .service-num {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+
+    .service-title {
+      font-size: 1.24rem;
+      font-weight: 800;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .service-desc {
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    .service-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .service-tag {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    /* 4-Step Workshop Protocol */
+    .protocol-rail {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 880px) {
+      .protocol-rail {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .protocol-step {
+      position: relative;
+      border-radius: var(--r-card);
+      padding: 20px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .protocol-step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .protocol-index {
+      font-family: var(--font-mono);
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .protocol-phase {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      color: var(--ink-muted);
+    }
+
+    .protocol-title {
+      font-size: 1.04rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .protocol-desc {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    /* Studio Proof & Instagram Strip */
+    .proof-band {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 860px) {
+      .proof-band {
+        grid-template-columns: 1.1fr 0.9fr;
+      }
+    }
+
+    .proof-card {
+      border-radius: var(--r-outer);
+      padding: 24px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .proof-rating-row {
+      display: flex;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .proof-big-score {
+      font-size: 2.8rem;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .proof-big-score span {
+      color: var(--accent-amber);
+    }
+
+    .proof-metrics-row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .proof-mini-stat {
+      padding: 12px;
+      border-radius: var(--r-inner);
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .proof-mini-val {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .proof-mini-lbl {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    /* FAQ Accordion (Rule 2.3: interpolate-size: allow-keywords) */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    details.faq-item {
+      border-radius: 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+      transition: border-color 180ms ease;
+    }
+
+    details.faq-item[open] {
+      border-color: var(--border-accent);
+    }
+
+    details.faq-item summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 54px;
+      padding: 14px 18px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-plus {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-subtle);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      transition: transform 220ms var(--ease-out), background-color 180ms ease;
+    }
+
+    details.faq-item[open] .faq-plus {
+      transform: rotate(45deg);
+      background: rgb(224 90 43 / 0.18);
+      border-color: var(--border-accent);
+      color: var(--accent);
+    }
+
+    details.faq-item::details-content {
+      block-size: 0;
+      opacity: 0;
+      overflow: hidden;
+      content-visibility: allow-discrete;
+      transition: block-size 260ms var(--ease-out), opacity 220ms ease, content-visibility 260ms allow-discrete;
+    }
+
+    details.faq-item[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+
+    .faq-body {
+      padding: 0 18px 16px;
+      font-size: 0.90rem;
+      color: var(--ink-muted);
+      line-height: 1.6;
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 12px;
+    }
+
+    /* Emek Farabi Location Card & Blurred Icon Swap Copy Button */
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 900px) {
+      .location-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    .info-card {
+      border-radius: var(--r-outer);
+      padding: 24px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .info-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .info-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      display: grid;
+      place-items: center;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    .info-label {
+      font-family: var(--font-mono);
+      font-size: 0.70rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--ink-muted);
+      margin-bottom: 2px;
+    }
+
+    .info-val {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .location-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-copy {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: 12px;
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+      font-size: 0.90rem;
+      font-weight: 700;
+    }
+
+    .btn-copy[data-copied="true"] {
+      border-color: var(--wa);
+      background: rgb(22 163 74 / 0.14);
+    }
+
+    /* Rule 1.7: Blurred Icon Swap */
+    .icon-swap {
+      position: relative;
+      width: 18px;
+      height: 18px;
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .icon-swap svg {
+      position: absolute;
+      inset: 0;
+      transition: opacity 200ms ease, transform 200ms ease, filter 200ms ease;
+    }
+
+    .icon-swap .icon-active {
+      opacity: 0;
+      transform: scale(0.85);
+      filter: blur(4px);
+    }
+
+    [data-copied="true"] .icon-swap .icon-default {
+      opacity: 0;
+      transform: scale(0.85);
+      filter: blur(4px);
+    }
+
+    [data-copied="true"] .icon-swap .icon-active {
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0);
+      color: var(--wa);
+    }
+
+    .studio-bay-card {
+      border-radius: var(--r-outer);
+      padding: 24px;
+      background:
+        radial-gradient(circle at 80% 20%, rgb(224 90 43 / 0.22), transparent 60%),
+        repeating-linear-gradient(
+          90deg,
+          rgb(255 255 255 / 0.025) 0px,
+          rgb(255 255 255 / 0.025) 2px,
+          transparent 2px,
+          transparent 14px
+        ),
+        var(--bg-surface);
+      border: 1px solid var(--border-accent);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .bay-cta-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    /* Footer */
+    .studio-footer {
+      border-top: 1px solid var(--border-subtle);
+      padding-block: 26px;
+      color: var(--ink-muted);
+      font-size: 0.84rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* Sticky Mobile Thumb-Zone Bar */
+    .mobile-dock {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 10px;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      background: rgb(11 12 15 / 0.92);
+      background: oklch(0.12 0.008 260 / 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border-strong);
+    }
+
+    @media (min-width: 769px) {
+      .mobile-dock {
+        display: none;
+      }
+    }
+
+    .dock-btn {
+      min-height: 48px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 0.90rem;
+      font-weight: 700;
+    }
+
+    .dock-wa {
+      background: var(--wa);
+      color: var(--on-accent);
+    }
+
+    .dock-maps {
+      background: var(--bg-surface-2);
+      border: 1px solid var(--border-strong);
+      color: var(--ink);
+    }
+
+    /* Stage 1 Lightweight CSS Reveal (QA Safe: never stuck at opacity:0) */
+    @keyframes stageReveal {
+      from {
+        opacity: 0;
+        transform: scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    [data-anim="hero-headline"],
+    [data-anim="fluted-frame"] {
+      animation: stageReveal 320ms var(--ease-out) backwards;
+    }
+
+    [data-anim="fluted-frame"] {
+      animation-delay: 80ms;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Studio Header -->
+  <header class="studio-header">
+    <div class="wrap header-inner">
+      <a href="#top" class="brand-lockup" aria-label="Kaplan Detailing Ana Sayfa">
+        <span class="brand-badge" aria-hidden="true">
+          <!-- Custom Inline Hydro-Droplet & Silhouette Crest -->
+          <svg width="26" height="26" viewBox="0 0 32 32" fill="none">
+            <circle cx="16" cy="16" r="14" stroke="#E05A2B" stroke-width="1.5" stroke-opacity="0.75"/>
+            <path d="M5.5 20.5C9.5 16.2 15.5 14.5 26.5 16.2" stroke="#F2EFE9" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M16 6.2C16 6.2 20.2 11 20.2 13.7C20.2 16 18.3 17.8 16 17.8C13.7 17.8 11.8 16 11.8 13.7C11.8 11 16 6.2 16 6.2Z" fill="#E05A2B" stroke="#F2EFE9" stroke-width="1.2"/>
+            <path d="M24 9.5L24.7 11.3L26.5 12L24.7 12.7L24 14.5L23.3 12.7L21.5 12L23.3 11.3L24 9.5Z" fill="#F59E0B"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Kaplan Detailing</span>
+          <span class="brand-sub">Emek • Odunpazarı / Eskişehir</span>
+        </span>
+      </a>
+
+      <nav class="studio-nav" aria-label="Bölümler">
+        <a href="#simulator">Katman Simülatörü</a>
+        <a href="#hizmetler">Hizmetler</a>
+        <a href="#protokol">Atölye Protokolü</a>
+        <a href="#sss">SSS</a>
+        <a href="#konum">Konum</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="header-hours-pill tabular">
+          <span class="status-dot" aria-hidden="true"></span>
+          Pzt–Cmt 09:00–19:00
+        </span>
+        <a class="btn-header-wa" href="https://wa.me/905321670326" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+          </svg>
+          WhatsApp
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Stage with Fluted-Glass Light Tunnel & Interactive Simulator -->
+    <section class="hero-stage" aria-labelledby="hero-heading">
+      <div class="hero-ember-glow" data-anim="hero-glow" aria-hidden="true"></div>
+      <div class="bay-grid-pattern" aria-hidden="true"></div>
+
+      <div class="wrap hero-grid">
+        <!-- Left Column: 3-Second Mobile Trust Stack + Crest + Sculpted Headline -->
+        <div class="hero-copy">
+          <div class="trust-stack">
+            <span class="trust-pill">Emek, Odunpazarı</span>
+            <span class="trust-pill trust-pill--rating tabular">
+              5.0<span class="trust-star" aria-hidden="true">★</span> (12 Yorum)
+            </span>
+            <a class="trust-pill" href="https://www.instagram.com/kaplandetailing/" target="_blank" rel="noopener noreferrer">
+              @kaplandetailing
+            </a>
+          </div>
+
+          <!-- Kaplan Hydro-Droplet & Silhouette Crest -->
+          <div class="hero-crest-row" data-anim="hero-crest">
+            <svg class="crest-badge-svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Kaplan Detailing Hidrofobik Koruma Arması">
+              <circle cx="32" cy="32" r="29.5" fill="#15171D" stroke="rgb(255 255 255 / 0.16)" stroke-width="1.5"/>
+              <circle cx="32" cy="32" r="24.5" stroke="#E05A2B" stroke-width="1.4" stroke-dasharray="3 3" stroke-opacity="0.75"/>
+              <!-- Sedan Silhouette Curve -->
+              <path d="M12 40.5C19.5 32.5 31.5 29.5 52 33.5" stroke="#F2EFE9" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M16 44C23.5 39.2 35 38.2 48.5 40.5" stroke="#A3A8B4" stroke-width="1.2" stroke-linecap="round" stroke-opacity="0.7"/>
+              <!-- Hydrophobic Droplet -->
+              <path d="M32 13C32 13 39.5 21.8 39.5 26.8C39.5 31 36.1 34.4 32 34.4C27.9 34.4 24.5 31 24.5 26.8C24.5 21.8 32 13 32 13Z" fill="#E05A2B" stroke="#F2EFE9" stroke-width="1.6"/>
+              <path d="M29.4 24.8C29.1 26.6 29.8 28.4 31.2 29.4" stroke="#FAF8F5" stroke-width="1.4" stroke-linecap="round"/>
+              <!-- 4-Point Gleam Stars -->
+              <path d="M46 17L47.1 19.9L50 21L47.1 22.1L46 25L44.9 22.1L42 21L44.9 19.9L46 17Z" fill="#F59E0B"/>
+              <path d="M18 19L18.7 20.8L20.5 21.5L18.7 22.2L18 24L17.3 22.2L15.5 21.5L17.3 20.8L18 19Z" fill="#F2EFE9"/>
+            </svg>
+            <div class="crest-caption">
+              <span class="crest-kicker">PROFESSIONAL AUTO CARE</span>
+              <span class="crest-note">Emek Farabi Sk. üzerinde kontrollü stüdyo aydınlatmasıyla araç bakım atölyesi</span>
+            </div>
+          </div>
+
+          <h1 id="hero-heading" class="hero-title" data-anim="hero-headline">
+            Çiziksiz Derinlik, <span class="accent-word">Hidrofobik</span> Ayna Parlaklığı
+          </h1>
+
+          <p class="hero-lead">
+            <strong>Kaplan Detailing</strong> stüdyosunda aracınızın boyasını hare ve kılcal çiziklerden arındırıyor; çok aşamalı pasta cila, seramik kaplama ve detaylı iç-dış temizlik uygulamalarıyla kalıcı yüzey koruması sunuyoruz.
+          </p>
+
+          <div class="hero-cta-row" data-anim="hero-cta">
+            <a class="btn-primary" href="https://wa.me/905321670326?text=Merhaba%20Kaplan%20Detailing%2C%20arac%C4%B1m%20i%C3%A7in%20fiyat%20ve%20randevu%20bilgisi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+              WhatsApp Fiyat &amp; Randevu
+            </a>
+            <a class="btn-ghost" href="#simulator">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+              </svg>
+              Katman Simülatörünü İncele
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Column: Fluted Glass Light-Tunnel Centerpiece -->
+        <div id="simulator" class="fluted-shell" data-anim="fluted-frame">
+          <div class="fluted-tunnel-bg" aria-hidden="true"></div>
+          <div class="fluted-inner">
+            <div class="sim-header">
+              <div class="sim-title-wrap">
+                <span class="sim-eyebrow">BOYAYI KORU // KATMAN SİMÜLATÖRÜ</span>
+                <h2 class="sim-title">Parlaklık &amp; Paket Hesaplayıcı</h2>
+              </div>
+              <span class="sim-live-pill tabular" id="sim-badge">112° Su İtici</span>
+            </div>
+
+            <!-- Vehicle Class Selector -->
+            <div class="veh-row" role="group" aria-label="Araç Segmenti Seçin" data-anim="vehicle-selector">
+              <button type="button" class="veh-btn" data-veh="sedan" aria-pressed="true">Sedan / Hatchback</button>
+              <button type="button" class="veh-btn" data-veh="suv" aria-pressed="false">SUV / Crossover</button>
+              <button type="button" class="veh-btn" data-veh="classic" aria-pressed="false">Klasik &amp; Özel</button>
+            </div>
+
+            <!-- Interactive Before/After Gloss & Water-Beading Stage -->
+            <div class="paint-stage" data-anim="gloss-meter">
+              <div class="paint-visual-wrap" id="paint-visual" style="--scrub: 68%;">
+                <!-- Before Layer (Swirl-marked / Dull) -->
+                <div class="paint-layer-before">
+                  <svg width="100%" height="100%" viewBox="0 0 560 162" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <!-- Subtle Swirl Marks -->
+                    <g stroke="#A3A8B4" stroke-opacity="0.22" stroke-width="1.2" fill="none">
+                      <circle cx="145" cy="74" r="24" stroke-dasharray="6 4"/>
+                      <circle cx="145" cy="74" r="14" stroke-dasharray="4 5"/>
+                      <circle cx="315" cy="64" r="28" stroke-dasharray="7 5"/>
+                      <circle cx="315" cy="64" r="16" stroke-dasharray="3 4"/>
+                      <circle cx="430" cy="82" r="22" stroke-dasharray="5 5"/>
+                      <path d="M90 112C150 96 220 92 290 98" stroke-opacity="0.16"/>
+                      <path d="M350 95C410 88 465 95 510 105" stroke-opacity="0.16"/>
+                    </g>
+                    <!-- Silhouette Outline (Matte) -->
+                    <path d="M72 118C138 78 240 60 475 76" stroke="#A3A8B4" stroke-opacity="0.4" stroke-width="2" stroke-linecap="round" fill="none"/>
+                  </svg>
+                </div>
+
+                <!-- After Layer (Deep Ceramic Mirror + Hydrophobic Droplets) -->
+                <div class="paint-layer-after">
+                  <svg width="100%" height="100%" viewBox="0 0 560 162" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <!-- Fluted studio light reflection arcs -->
+                    <path d="M40 34C180 18 350 22 520 46" stroke="#F59E0B" stroke-opacity="0.28" stroke-width="1.5" fill="none"/>
+                    <path d="M72 118C138 78 240 60 475 76" stroke="#F2EFE9" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+                    <path d="M72 118C138 78 240 60 475 76" stroke="#E05A2B" stroke-opacity="0.55" stroke-width="7" stroke-linecap="round" fill="none"/>
+                    <!-- Hydrophobic Beading Droplets & Contact Angle Arc -->
+                    <g id="svg-droplets">
+                      <path d="M188 42C188 42 199 54 199 61C199 67 194 72 188 72C182 72 177 67 177 61C177 54 188 42 188 42Z" fill="#E05A2B" fill-opacity="0.88" stroke="#FAF8F5" stroke-width="1.4"/>
+                      <path d="M275 30C275 30 289 45 289 54C289 61.5 282.7 68 275 68C267.3 68 261 61.5 261 54C261 45 275 30 275 30Z" fill="#E05A2B" fill-opacity="0.95" stroke="#FAF8F5" stroke-width="1.6"/>
+                      <path d="M271 49C270.4 52 271.5 55.2 273.8 57" stroke="#FAF8F5" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+                      <path d="M366 47C366 47 375 57 375 63C375 68 371 72 366 72C361 72 357 68 357 63C357 57 366 47 366 47Z" fill="#F59E0B" fill-opacity="0.82" stroke="#FAF8F5" stroke-width="1.3"/>
+                      <!-- 4-Point Gleam Stars -->
+                      <path d="M425 32L427 37L432 39L427 41L425 46L423 41L418 39L423 37L425 32Z" fill="#F59E0B"/>
+                      <path d="M128 52L129.4 55.6L133 57L129.4 58.4L128 62L126.6 58.4L123 57L126.6 55.6L128 52Z" fill="#F2EFE9"/>
+                    </g>
+                    <!-- Paint Strata Indicator Lines at Bottom -->
+                    <g opacity="0.85">
+                      <rect x="24" y="132" width="120" height="4" rx="2" fill="#A3A8B4" fill-opacity="0.35"/>
+                      <rect x="150" y="132" width="120" height="4" rx="2" fill="#F2EFE9" fill-opacity="0.55"/>
+                      <rect x="276" y="132" width="120" height="4" rx="2" fill="#F59E0B" fill-opacity="0.75"/>
+                      <rect x="402" y="132" width="134" height="4" rx="2" fill="#E05A2B"/>
+                    </g>
+                  </svg>
+                </div>
+
+                <span class="paint-tag-after" id="tag-after">Sonrası • Ayna Parlaklık</span>
+                <span class="paint-tag-before">Öncesi • Hare &amp; Mat</span>
+                <div class="paint-divider" id="paint-divider" aria-hidden="true">
+                  <span class="paint-divider-knob">↔</span>
+                </div>
+              </div>
+
+              <div class="scrub-bar" data-anim="before-after-scrub">
+                <label for="scrub-slider">Yüzey Karşılaştır</label>
+                <input id="scrub-slider" class="scrub-range" type="range" min="12" max="92" value="68" aria-label="Öncesi ve sonrası boya parlaklığı karşılaştırma kaydırıcısı">
+              </div>
+            </div>
+
+            <!-- 4-Layer Protection Selector -->
+            <div class="layer-grid" role="group" aria-label="Uygulama Katmanı Seçin" data-anim="layer-stack">
+              <button type="button" class="layer-btn" data-layer="scratch" aria-pressed="false">
+                <span class="layer-code">01 // YÜZEY</span>
+                <span class="layer-name">Hare &amp; Kılcal Çizik Giderme</span>
+              </button>
+              <button type="button" class="layer-btn" data-layer="polish" aria-pressed="false">
+                <span class="layer-code">02 // POLİSAJ</span>
+                <span class="layer-name">Çok Aşamalı Pasta Cila</span>
+              </button>
+              <button type="button" class="layer-btn" data-layer="ceramic" aria-pressed="true">
+                <span class="layer-code">03 // ZIRH</span>
+                <span class="layer-name">Seramik Hidrofobik Zırh</span>
+              </button>
+              <button type="button" class="layer-btn" data-layer="interior" aria-pressed="false">
+                <span class="layer-code">04 // KABİN</span>
+                <span class="layer-name">Detaylı İç Sterilizasyon</span>
+              </button>
+            </div>
+
+            <!-- Live Spec Telemetry -->
+            <div class="spec-strip tabular">
+              <div class="spec-cell">
+                <span class="spec-label" id="spec-lbl-1">Su Temas Açısı</span>
+                <span class="spec-val is-accent" id="spec-val-1">112° Hidrofobik</span>
+              </div>
+              <div class="spec-cell">
+                <span class="spec-label" id="spec-lbl-2">İşlem Aşaması</span>
+                <span class="spec-val" id="spec-val-2">Polisaj + Seramik</span>
+              </div>
+              <div class="spec-cell">
+                <span class="spec-label" id="spec-lbl-3">Atölye Süresi</span>
+                <span class="spec-val" id="spec-val-3">1 – 2 Gün</span>
+              </div>
+            </div>
+
+            <p class="sim-summary-box" id="sim-summary">
+              <strong>Sedan / Hatchback • Seramik Hidrofobik Zırh:</strong> Boya düzeltme sonrası uygulanan seramik katman su iticilik sağlar, yıkama kaynaklı kir tutunmasını azaltır ve derin ayna parlaklığı kazandırır.
+            </p>
+
+            <a id="sim-wa-cta" class="btn-sim-wa" href="https://wa.me/905321670326?text=Merhaba%20Kaplan%20Detailing%2C%20Sedan%20%2F%20Hatchback%20arac%C4%B1m%20i%C3%A7in%20Seramik%20Hidrofobik%20Z%C4%B1rh%20(Seramik%20Kaplama)%20hakk%C4%B1nda%20fiyat%20ve%20randevu%20bilgisi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+              Seçili Paket İçin WhatsApp Teklifi Al
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section (Asymmetric Architectural Grid) -->
+    <section id="hizmetler" class="section-block" aria-labelledby="services-heading">
+      <div class="wrap">
+        <div class="section-head section-head-split">
+          <div>
+            <span class="section-eyebrow">ATÖLYE HİZMET MİMARİSİ</span>
+            <h2 id="services-heading" class="section-title">Her Yüzeye Özel Uygulama Disiplini</h2>
+          </div>
+          <p class="section-sub">
+            Yüzey durumu incelendikten sonra aracın boya sertliğine ve ihtiyacına göre doğru ped, pasta ve koruma kombinasyonu belirlenir.
+          </p>
+        </div>
+
+        <div class="services-bento">
+          <!-- 01 Wide Featured -->
+          <article class="service-card service-card--wide service-card--featured" data-anim="service-card">
+            <div>
+              <div class="service-top">
+                <div class="service-icon-box" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2L14.8 8.5L21.5 9.3L16.5 14L17.8 20.7L12 17.3L6.2 20.7L7.5 14L2.5 9.3L9.2 8.5L12 2Z"/>
+                  </svg>
+                </div>
+                <span class="service-num tabular">01 / BOYA DÜZELTME</span>
+              </div>
+              <h3 class="service-title">Pasta Cila ve Boya Koruma</h3>
+              <p class="service-desc">
+                Güneş yanığı başlangıcı, fırça izi ve oksidasyon nedeniyle matlaşan vernik katmanını kademeli polisajla yeniler; yüzeyi koruma katmanına hazır hale getirir.
+              </p>
+            </div>
+            <div class="service-tags">
+              <span class="service-tag">Çok Aşamalı Polisaj</span>
+              <span class="service-tag">Hare Giderme</span>
+              <span class="service-tag">Boya Koruma Katmanı</span>
+            </div>
+          </article>
+
+          <!-- 02 Narrow -->
+          <article class="service-card service-card--narrow" data-anim="service-card">
+            <div>
+              <div class="service-top">
+                <div class="service-icon-box" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/>
+                  </svg>
+                </div>
+                <span class="service-num tabular">02 / HİDROFOBİK ZIRH</span>
+              </div>
+              <h3 class="service-title">Seramik Kaplama</h3>
+              <p class="service-desc">
+                Vernik üzerinde su itici ve yüksek parlaklık sunan koruyucu katman oluşturur. Kuş pisliği, yol tuzu ve UV etkilerine karşı günlük temizliği kolaylaştırır.
+              </p>
+            </div>
+            <div class="service-tags">
+              <span class="service-tag">Su İtici Yüzey</span>
+              <span class="service-tag">Yüksek Parlaklık</span>
+            </div>
+          </article>
+
+          <!-- 03 Narrow -->
+          <article class="service-card service-card--narrow" data-anim="service-card">
+            <div>
+              <div class="service-top">
+                <div class="service-icon-box" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="14" rx="2"/>
+                    <path d="M7 20h10"/>
+                    <path d="M9 18v2"/>
+                    <path d="M15 18v2"/>
+                  </svg>
+                </div>
+                <span class="service-num tabular">03 / KABİN BAKIMI</span>
+              </div>
+              <h3 class="service-title">Detaylı İç ve Dış Araç Temizliği</h3>
+              <p class="service-desc">
+                Koltuk, tavan, taban halısı, torpido kanalları ve kapı fitillerinin pH dengeli ürünlerle derinlemesine temizliği ile dış jant-davlumbaz detaylı arındırması.
+              </p>
+            </div>
+            <div class="service-tags">
+              <span class="service-tag">Koltuk &amp; Taban</span>
+              <span class="service-tag">Jant &amp; Davlumbaz</span>
+            </div>
+          </article>
+
+          <!-- 04 Wide -->
+          <article class="service-card service-card--wide" data-anim="service-card">
+            <div>
+              <div class="service-top">
+                <div class="service-icon-box" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="M8.5 12.5l2.5 2.5 4.5-5"/>
+                  </svg>
+                </div>
+                <span class="service-num tabular">04 / MİKRO YÜZEY</span>
+              </div>
+              <h3 class="service-title">Çizik Giderme ve Yüzey Parlatma</h3>
+              <p class="service-desc">
+                Lokal sürtme izleri, kapı kolu içi tırnak çizikleri ve yıkama kaynaklı örümcek ağı hareleri vernik kalınlığı gözetilerek kontrollü biçimde giderilir.
+              </p>
+            </div>
+            <div class="service-tags">
+              <span class="service-tag">Lokal Çizik Onarımı</span>
+              <span class="service-tag">Kontrollü Aşındırma</span>
+              <span class="service-tag">Ayna Finali</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4-Step Workshop Protocol -->
+    <section id="protokol" class="section-block" aria-labelledby="protocol-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-eyebrow">UYGULAMA SIRALAMASI</span>
+          <h2 id="protocol-heading" class="section-title">4 Adımlı Atölye Protokolü</h2>
+          <p class="section-sub">
+            Hiçbir adım atlanmadan her araç aynı sıralı yüzey hazırlığı ve aydınlatma kontrolünden geçer.
+          </p>
+        </div>
+
+        <div class="protocol-rail">
+          <article class="protocol-step" data-anim="protocol-step">
+            <div class="protocol-step-head">
+              <span class="protocol-index tabular">01</span>
+              <span class="protocol-phase">ARINDIRMA</span>
+            </div>
+            <h3 class="protocol-title">Demir Tozu &amp; Kil Arındırma</h3>
+            <p class="protocol-desc">
+              Ön yıkama sonrasında boyaya saplanan balata ve demir tozları çözündürülür; kil bar uygulamasıyla yüzey pürüzsüz hale getirilir.
+            </p>
+          </article>
+
+          <article class="protocol-step" data-anim="protocol-step">
+            <div class="protocol-step-head">
+              <span class="protocol-index tabular">02</span>
+              <span class="protocol-phase">POLİSAJ</span>
+            </div>
+            <h3 class="protocol-title">Mikron Kontrol &amp; Polisaj</h3>
+            <p class="protocol-desc">
+              Boya durumu kontrol edildikten sonra uygun kesim ve hare giderici ped kombinasyonuyla kılcal çizikler temizlenir.
+            </p>
+          </article>
+
+          <article class="protocol-step" data-anim="protocol-step">
+            <div class="protocol-step-head">
+              <span class="protocol-index tabular">03</span>
+              <span class="protocol-phase">HAZIRLIK</span>
+            </div>
+            <h3 class="protocol-title">IPA Yüzey Hazırlığı</h3>
+            <p class="protocol-desc">
+              Polisaj yağları izopropil alkol (IPA) bazlı temizleyici ile tamamen arındırılır; böylece koruma katmanı doğrudan verniğe tutunur.
+            </p>
+          </article>
+
+          <article class="protocol-step" data-anim="protocol-step">
+            <div class="protocol-step-head">
+              <span class="protocol-index tabular">04</span>
+              <span class="protocol-phase">TESLİMAT</span>
+            </div>
+            <h3 class="protocol-title">Seramik Kürleme &amp; Teslimat</h3>
+            <p class="protocol-desc">
+              Seramik veya boya koruma katmanı uygulanıp kürleşme süresi tamamlandıktan sonra stüdyo ışığında son kontrolle teslim edilir.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Studio Proof & Instagram -->
+    <section class="section-block" aria-labelledby="proof-heading">
+      <div class="wrap proof-band">
+        <div class="proof-card">
+          <div>
+            <span class="section-eyebrow">MÜŞTERİ MEMNUNİYETİ</span>
+            <h2 id="proof-heading" class="section-title" style="margin-top: 8px;">Doğrulanmış Google Puanı</h2>
+          </div>
+
+          <div class="proof-rating-row tabular">
+            <span class="proof-big-score">5.0<span>★</span></span>
+            <span style="color: var(--ink-muted); font-weight: 600;">12 Yorum • Emek, Odunpazarı / Eskişehir</span>
+          </div>
+
+          <div class="proof-metrics-row tabular">
+            <div class="proof-mini-stat">
+              <div class="proof-mini-val">Pazartesi – Cumartesi</div>
+              <div class="proof-mini-lbl">09:00 – 19:00 Açık Atölye</div>
+            </div>
+            <div class="proof-mini-stat">
+              <div class="proof-mini-val">Pazar: Kapalı</div>
+              <div class="proof-mini-lbl">Haftalık Planlı Randevu</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="proof-card" style="border-color: var(--border-accent);">
+          <div>
+            <span class="section-eyebrow">GÜNCEL UYGULAMALAR</span>
+            <h3 class="section-title" style="font-size: 1.55rem; margin-top: 8px;">@kaplandetailing</h3>
+            <p class="section-sub" style="margin-top: 10px;">
+              Atölyemizdeki güncel pasta cila, seramik kaplama ve detaylı iç-dış temizlik öncesi/sonrası uygulamalarını Instagram hesabımızdan inceleyebilirsiniz.
+            </p>
+          </div>
+          <div class="location-actions">
+            <a class="btn-ghost" href="https://www.instagram.com/kaplandetailing/" target="_blank" rel="noopener noreferrer">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+              Instagram'da Görüntüle
+            </a>
+            <a class="btn-primary" href="https://wa.me/905321670326" target="_blank" rel="noopener noreferrer">
+              Randevu Sor
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="sss" class="section-block" aria-labelledby="faq-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-eyebrow">SIKÇA SORULAN SORULAR</span>
+          <h2 id="faq-heading" class="section-title">İşlem Öncesi Merak Edilenler</h2>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>
+              <span>İşlemler ne kadar sürüyor ve aracımı aynı gün alabilir miyim?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body">
+              Detaylı iç-dış araç temizliği ve tek aşamalı parlatma uygulamaları çoğunlukla aynı gün içinde tamamlanır. Çok aşamalı pasta cila ve seramik kaplama işlemleri ise boyanın kondisyonuna ve kürleşme ihtiyacına göre 1 ila 2 gün sürebilir. Atölyemiz Pazartesi – Cumartesi 09:00 – 19:00 saatleri arasında hizmet verir.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Pasta cila ile seramik kaplama arasındaki fark nedir?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body">
+              Pasta cila, boyadaki çizikleri, hareleri ve matlaşmayı gidererek yüzeyi pürüzsüzleştirir ve parlatır. Seramik kaplama ise temizlenmiş ve parlatılmış bu yüzeyin üzerine uygulanan, su itici (hidrofobik) özellik kazandıran koruyucu son katmandır.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Randevu almadan gelebilir miyim?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body">
+              Atölye alanımızda her araca yeterli zaman ayırabilmek için randevulu çalışıyoruz. Gelmeden önce <span class="tabular">+90 532 167 03 26</span> numaralı WhatsApp hattımızdan aracınızın modelini ve istediğiniz işlemi paylaşarak gün/saat planlayabilirsiniz.
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Atölyeniz Emek Mahallesi'nde tam olarak nerede?</span>
+              <span class="faq-plus" aria-hidden="true">+</span>
+            </summary>
+            <div class="faq-body">
+              Adresimiz: Emek, Farabi Sk. No:56 D:3, 26000 Odunpazarı/Eskişehir, Türkiye. Aşağıdaki konum kartından tek dokunuşla adresi kopyalayabilir veya Google Haritalar yol tarifini açabilirsiniz.
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Location & Direct Contact Card -->
+    <section id="konum" class="section-block" aria-labelledby="location-heading">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="section-eyebrow">ATÖLYE KONUMU &amp; İLETİŞİM</span>
+          <h2 id="location-heading" class="section-title">Emek, Odunpazarı / Eskişehir</h2>
+        </div>
+
+        <div class="location-grid">
+          <div class="info-card" data-anim="location-card">
+            <div class="info-rows">
+              <div class="info-row">
+                <div class="info-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                    <circle cx="12" cy="10" r="3"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="info-label">Açık Adres</div>
+                  <div class="info-val" id="copy-address-text">Emek, Farabi Sk. No:56 D:3, 26000 Odunpazarı/Eskişehir, Türkiye</div>
+                </div>
+              </div>
+
+              <div class="info-row">
+                <div class="info-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <polyline points="12 6 12 12 16 14"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="info-label">Çalışma Saatleri</div>
+                  <div class="info-val tabular">Pazartesi – Cumartesi: 09:00 – 19:00 • Pazar: Kapalı</div>
+                </div>
+              </div>
+
+              <div class="info-row">
+                <div class="info-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                  </svg>
+                </div>
+                <div>
+                  <div class="info-label">Telefon &amp; WhatsApp</div>
+                  <div class="info-val tabular">
+                    <a href="tel:+905321670326">+90 532 167 03 26</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="location-actions">
+              <button type="button" class="btn-copy" id="copy-address-btn" data-copied="false">
+                <span class="icon-swap" aria-hidden="true">
+                  <svg class="icon-default" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                  </svg>
+                  <svg class="icon-active" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"/>
+                  </svg>
+                </span>
+                <span id="copy-btn-label">Adresi Kopyala</span>
+              </button>
+
+              <a class="btn-ghost" href="https://www.google.com/maps?cid=13284928522779265426" target="_blank" rel="noopener noreferrer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+                </svg>
+                Google Haritalar Yol Tarifi
+              </a>
+            </div>
+          </div>
+
+          <div class="studio-bay-card">
+            <div>
+              <span class="section-eyebrow">HIZLI RANDEVU</span>
+              <h3 class="section-title" style="font-size: 1.5rem; margin-top: 8px;">Aracınız İçin Net Durum Değerlendirmesi</h3>
+              <p class="section-sub" style="margin-top: 10px;">
+                WhatsApp üzerinden aracınızın güncel fotoğrafını veya yaptırmak istediğiniz işlemi iletin; aynı gün içinde uygun atölye saati paylaşalım.
+              </p>
+            </div>
+
+            <div class="bay-cta-stack">
+              <a class="btn-primary" href="https://wa.me/905321670326" target="_blank" rel="noopener noreferrer">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+                </svg>
+                WhatsApp: +90 532 167 03 26
+              </a>
+              <a class="btn-ghost" href="tel:+905321670326">
+                Telefonla Ara
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="studio-footer">
+    <div class="wrap footer-inner">
+      <span><strong>Kaplan Detailing</strong> • Emek, Farabi Sk. No:56 D:3, 26000 Odunpazarı/Eskişehir</span>
+      <span class="tabular">5.0★ (12 Yorum) • @kaplandetailing</span>
+    </div>
+  </footer>
+
+  <!-- Sticky Mobile Thumb-Zone Dock -->
+  <div class="mobile-dock" data-anim="cta-dock" role="region" aria-label="Hızlı İletişim Çubuğu">
+    <a class="dock-btn dock-wa" href="https://wa.me/905321670326" target="_blank" rel="noopener noreferrer">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+      </svg>
+      WhatsApp Randevu
+    </a>
+    <a class="dock-btn dock-maps" href="https://www.google.com/maps?cid=13284928522779265426" target="_blank" rel="noopener noreferrer">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+        <circle cx="12" cy="10" r="3"/>
+      </svg>
+      Yol Tarifi
+    </a>
+  </div>
+
+  <script>
+    (function () {
+      const VEHICLES = {
+        sedan: { label: 'Sedan / Hatchback', timeSuffix: '' },
+        suv: { label: 'SUV / Crossover', timeSuffix: ' (+Yüzey Alanı)' },
+        classic: { label: 'Klasik & Özel', timeSuffix: ' (Özel Randevu)' }
+      };
+
+      const LAYERS = {
+        scratch: {
+          title: 'Hare & Kılcal Çizik Giderme',
+          serviceName: 'Çizik Giderme ve Yüzey Parlatma',
+          badge: '98° Temas Açısı',
+          lbl1: 'Su Temas Açısı',
+          val1: '98° Pürüzsüz',
+          lbl2: 'İşlem Aşaması',
+          val2: '2 Aşama Polisaj',
+          times: { sedan: '1 Gün', suv: '1 – 1.5 Gün', classic: '1 – 2 Gün' },
+          tagAfter: 'Sonrası • Çiziksiz Vernik',
+          scrubDefault: 62,
+          desc: 'Yıkama hareleri, sürtme izleri ve kılcal çizikler kontrollü aşındırma ile temizlenerek net yansıma geri kazandırılır.'
+        },
+        polish: {
+          title: 'Çok Aşamalı Pasta Cila',
+          serviceName: 'Pasta Cila ve Boya Koruma',
+          badge: '3 Aşama Polisaj',
+          lbl1: 'Su Temas Açısı',
+          val1: '104° Koruma',
+          lbl2: 'İşlem Aşaması',
+          val2: '3 Aşama Polisaj',
+          times: { sedan: '1 Gün', suv: '1 – 2 Gün', classic: '2 Gün' },
+          tagAfter: 'Sonrası • Derin Parlaklık',
+          scrubDefault: 70,
+          desc: 'Matlaşan ve oksidasyona uğrayan boya yüzeyi kesim, parlatma ve boya koruma katmanıyla derin parlaklığa kavuşur.'
+        },
+        ceramic: {
+          title: 'Seramik Hidrofobik Zırh',
+          serviceName: 'Seramik Kaplama',
+          badge: '112° Hidrofobik',
+          lbl1: 'Su Temas Açısı',
+          val1: '112° Hidrofobik',
+          lbl2: 'İşlem Aşaması',
+          val2: 'Polisaj + Seramik',
+          times: { sedan: '1 – 2 Gün', suv: '2 Gün', classic: '2 Gün (Özel)' },
+          tagAfter: 'Sonrası • Ayna Parlaklık',
+          scrubDefault: 74,
+          desc: 'Boya düzeltme sonrası uygulanan seramik katman su iticilik sağlar, kir tutunmasını azaltır ve derin ayna parlaklığı kazandırır.'
+        },
+        interior: {
+          title: 'Detaylı İç Sterilizasyon',
+          serviceName: 'Detaylı İç ve Dış Araç Temizliği',
+          badge: 'pH Nötr Kabin',
+          lbl1: 'Yüzey Bakımı',
+          val1: 'pH Nötr Koruma',
+          lbl2: 'İşlem Aşaması',
+          val2: 'İç + Dış Detay',
+          times: { sedan: 'Aynı Gün', suv: '1 Gün', classic: '1 Gün (Özel)' },
+          tagAfter: 'Sonrası • Temiz & Mat Kabin',
+          scrubDefault: 66,
+          desc: 'Koltuk, tavan, taban halısı, torpido kanalları ve jant-davlumbaz bölgeleri malzemeye uygun ürünlerle derinlemesine temizlenir.'
+        }
+      };
+
+      let activeVeh = 'sedan';
+      let activeLayer = 'ceramic';
+
+      const vehBtns = document.querySelectorAll('.veh-btn');
+      const layerBtns = document.querySelectorAll('.layer-btn');
+      const scrubSlider = document.getElementById('scrub-slider');
+      const paintVisual = document.getElementById('paint-visual');
+      const paintDivider = document.getElementById('paint-divider');
+      const simBadge = document.getElementById('sim-badge');
+      const tagAfter = document.getElementById('tag-after');
+      const lbl1 = document.getElementById('spec-lbl-1');
+      const val1 = document.getElementById('spec-val-1');
+      const lbl2 = document.getElementById('spec-lbl-2');
+      const val2 = document.getElementById('spec-val-2');
+      const val3 = document.getElementById('spec-val-3');
+      const simSummary = document.getElementById('sim-summary');
+      const simWaCta = document.getElementById('sim-wa-cta');
+
+      function updateDividerPosition(percent) {
+        if (!paintVisual || !paintDivider) return;
+        paintVisual.style.setProperty('--scrub', percent + '%');
+        const width = paintVisual.clientWidth || 360;
+        const px = Math.round((percent / 100) * width);
+        paintVisual.style.setProperty('--scrub-px', px + 'px');
+      }
+
+      function renderConfigurator(resetScrub) {
+        const veh = VEHICLES[activeVeh];
+        const layer = LAYERS[activeLayer];
+
+        vehBtns.forEach(function (btn) {
+          btn.setAttribute('aria-pressed', String(btn.dataset.veh === activeVeh));
+        });
+
+        layerBtns.forEach(function (btn) {
+          btn.setAttribute('aria-pressed', String(btn.dataset.layer === activeLayer));
+        });
+
+        simBadge.textContent = layer.badge;
+        tagAfter.textContent = layer.tagAfter;
+        lbl1.textContent = layer.lbl1;
+        val1.textContent = layer.val1;
+        lbl2.textContent = layer.lbl2;
+        val2.textContent = layer.val2;
+        val3.textContent = layer.times[activeVeh];
+
+        simSummary.innerHTML = '';
+        const strong = document.createElement('strong');
+        strong.textContent = veh.label + ' • ' + layer.title + ': ';
+        simSummary.appendChild(strong);
+        simSummary.appendChild(document.createTextNode(layer.desc));
+
+        const msg =
+          'Merhaba Kaplan Detailing, ' +
+          veh.label +
+          ' aracım için ' +
+          layer.title +
+          ' (' +
+          layer.serviceName +
+          ') hakkında fiyat ve randevu bilgisi almak istiyorum.';
+        simWaCta.href = 'https://wa.me/905321670326?text=' + encodeURIComponent(msg);
+
+        if (resetScrub && scrubSlider) {
+          scrubSlider.value = String(layer.scrubDefault);
+          updateDividerPosition(layer.scrubDefault);
+        }
+      }
+
+      vehBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeVeh = btn.dataset.veh;
+          renderConfigurator(false);
+        });
+      });
+
+      layerBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeLayer = btn.dataset.layer;
+          renderConfigurator(true);
+        });
+      });
+
+      if (scrubSlider) {
+        scrubSlider.addEventListener('input', function () {
+          updateDividerPosition(Number(scrubSlider.value));
+        });
+      }
+
+      if (paintVisual && scrubSlider) {
+        let dragging = false;
+        const scrubFromClientX = function (clientX) {
+          const rect = paintVisual.getBoundingClientRect();
+          if (!rect.width) return;
+          const pct = Math.max(12, Math.min(92, Math.round(((clientX - rect.left) / rect.width) * 100)));
+          scrubSlider.value = String(pct);
+          updateDividerPosition(pct);
+        };
+        paintVisual.addEventListener('pointerdown', function (e) {
+          dragging = true;
+          paintVisual.setPointerCapture(e.pointerId);
+          scrubFromClientX(e.clientX);
+        });
+        paintVisual.addEventListener('pointermove', function (e) {
+          if (dragging) scrubFromClientX(e.clientX);
+        });
+        paintVisual.addEventListener('pointerup', function () { dragging = false; });
+        paintVisual.addEventListener('pointercancel', function () { dragging = false; });
+      }
+
+      window.addEventListener('resize', function () {
+        if (scrubSlider) {
+          updateDividerPosition(Number(scrubSlider.value));
+        }
+      });
+
+      renderConfigurator(true);
+
+      /* 1-Tap Copy Address with Blurred Icon Swap + Fallback */
+      const copyBtn = document.getElementById('copy-address-btn');
+      const copyLabel = document.getElementById('copy-btn-label');
+      const addressText = 'Emek, Farabi Sk. No:56 D:3, 26000 Odunpazarı/Eskişehir, Türkiye';
+      let copyTimer = null;
+
+      function markCopied() {
+        if (!copyBtn || !copyLabel) return;
+        copyBtn.setAttribute('data-copied', 'true');
+        copyLabel.textContent = 'Adres Kopyalandı';
+        if (copyTimer) clearTimeout(copyTimer);
+        copyTimer = setTimeout(function () {
+          copyBtn.setAttribute('data-copied', 'false');
+          copyLabel.textContent = 'Adresi Kopyala';
+        }, 2200);
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+        } catch (err) {
+          /* ignore */
+        }
+        document.body.removeChild(ta);
+        markCopied();
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(addressText).then(markCopied).catch(function () {
+              fallbackCopy(addressText);
+            });
+          } else {
+            fallbackCopy(addressText);
+          }
+        });
+      }
+    })();
+  </script>
+
+  <!-- ANIMATION_PLAN: {
+    "stage": 2,
+    "engine": "css-waapi-gpu",
+    "constraints": {
+      "gpuPropertiesOnly": ["transform", "opacity", "scale", "clip-path"],
+      "forbiddenProperties": ["top", "left", "width", "height"],
+      "reducedMotionPolicy": "prefers-reduced-motion: reduce skips ambient loops and collapses durations to 0.01ms while keeping interactive states functional"
+    },
+    "timelines": [
+      {
+        "hook": "hero-glow",
+        "trigger": "onMount",
+        "animation": "Subtle breathing radial ember-copper pulse",
+        "properties": ["opacity", "transform"],
+        "keyframes": [{"opacity": 0.85, "transform": "scale(0.98)"}, {"opacity": 1, "transform": "scale(1.03)"}],
+        "durationMs": 5600,
+        "easing": "cubic-bezier(0.45, 0, 0.55, 1)",
+        "iterations": "infinite",
+        "direction": "alternate"
+      },
+      {
+        "hook": "hero-crest",
+        "trigger": "onMount",
+        "animation": "Hydro-droplet crest reveal with gentle 4-point gleam rotation",
+        "properties": ["opacity", "transform"],
+        "durationMs": 420,
+        "delayMs": 40,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+      },
+      {
+        "hook": "hero-headline",
+        "trigger": "onMount",
+        "animation": "Crisp upward + scale(0.97->1) studio title entrance",
+        "properties": ["opacity", "transform"],
+        "durationMs": 360,
+        "delayMs": 80,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+      },
+      {
+        "hook": "hero-cta",
+        "trigger": "onMount",
+        "animation": "Follow-through CTA row settle",
+        "properties": ["opacity", "transform"],
+        "durationMs": 320,
+        "delayMs": 140,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+      },
+      {
+        "hook": "fluted-frame",
+        "trigger": "onMount",
+        "animation": "Fluted light-tunnel frame entrance + subtle light-bar sweep via transform",
+        "properties": ["opacity", "transform"],
+        "durationMs": 440,
+        "delayMs": 120,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+      },
+      {
+        "hook": "vehicle-selector",
+        "trigger": "onClick",
+        "animation": "Tactile active pill scale(0.97->1) with origin-aware highlight",
+        "properties": ["transform", "opacity"],
+        "durationMs": 180,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+      },
+      {
+        "hook": "layer-stack",
+        "trigger": "onClick",
+        "animation": "Directional layer telemetry swap + droplet cluster micro-bounce",
+        "properties": ["transform", "opacity"],
+        "durationMs": 240,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+      },
+      {
+        "hook": "gloss-meter",
+        "trigger": "onInput",
+        "animation": "Real-time GPU clip-path + translateX scrub with zero layout repaint",
+        "properties": ["clip-path", "transform"],
+        "durationMs": 0
+      },
+      {
+        "hook": "before-after-scrub",
+        "trigger": "onPointerUp",
+        "animation": "Smooth settle spring on release",
+        "properties": ["transform"],
+        "durationMs": 200,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+      },
+      {
+        "hook": "service-card",
+        "trigger": "inView",
+        "animation": "Staggered 70ms architectural bento entrance (scale 0.97->1)",
+        "properties": ["opacity", "transform"],
+        "durationMs": 340,
+        "staggerMs": 70,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+      },
+      {
+        "hook": "protocol-step",
+        "trigger": "inView",
+        "animation": "Sequential 01->04 stepped rail reveal",
+        "properties": ["opacity", "transform"],
+        "durationMs": 320,
+        "staggerMs": 80,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+      },
+      {
+        "hook": "location-card",
+        "trigger": "inView",
+        "animation": "Location card entrance + blurred icon swap feedback on copy",
+        "properties": ["opacity", "transform", "filter"],
+        "durationMs": 260,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+      },
+      {
+        "hook": "cta-dock",
+        "trigger": "onMount",
+        "animation": "Mobile thumb-zone dock slide up (translateY 16px->0)",
+        "properties": ["opacity", "transform"],
+        "durationMs": 280,
+        "delayMs": 180,
+        "easing": "cubic-bezier(0.22, 1, 0.36, 1)"
+      }
+    ]
+  } -->
+</body>
+</html>

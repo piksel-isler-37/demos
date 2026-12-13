@@ -1,0 +1,2421 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Fzt. Bayram Özer Fizyoterapi ve Yaşam Merkezi — Tepebaşı / Eskişehir</title>
+  <meta name="description" content="Fzt. Bayram Özer Fizyoterapi ve Yaşam Merkezi | Tepebaşı, Eskişehir Zeno İş Merkezi'nde manuel terapi, visseral osteopati, omurga sağlığı ve TME çene terapisi.">
+  <style>
+    :root {
+      interpolate-size: allow-keywords;
+
+      /* 5-Swatch Controlled OKLCH Palette (zero pure white/black) */
+      --bg: #F5F6F1;
+      --bg: oklch(0.962 0.007 110);
+
+      --surface: #EAECE5;
+      --surface: oklch(0.922 0.011 112);
+
+      --surface-elevated: #FAFBF7;
+      --surface-elevated: oklch(0.982 0.005 110);
+
+      --ink: #132229;
+      --ink: oklch(0.20 0.025 220);
+
+      --ink-muted: #495A63;
+      --ink-muted: oklch(0.45 0.022 220);
+
+      --ink-on-dark: #F3F6F1;
+      --ink-on-dark: oklch(0.96 0.007 112);
+
+      --ink-on-dark-muted: #B8C7CC;
+      --ink-on-dark-muted: oklch(0.80 0.018 210);
+
+      --accent: #146C78;
+      --accent: oklch(0.49 0.085 205);
+
+      --accent-strong: #0F555F;
+      --accent-strong: oklch(0.41 0.078 205);
+
+      --accent-soft: rgba(20, 108, 120, 0.10);
+      --accent-soft: oklch(0.49 0.085 205 / 0.10);
+
+      --gold: #C59328;
+      --gold: oklch(0.66 0.125 82);
+
+      --gold-soft: rgba(197, 147, 40, 0.14);
+      --gold-soft: oklch(0.66 0.125 82 / 0.14);
+
+      --wa: #15803D;
+      --wa: oklch(0.52 0.14 148);
+
+      --wa-strong: #116630;
+      --wa-strong: oklch(0.44 0.13 148);
+
+      --slate-band: #14252C;
+      --slate-band: oklch(0.22 0.028 218);
+
+      --slate-card: #1C313A;
+      --slate-card: oklch(0.27 0.032 215);
+
+      /* Alpha Borders */
+      --border-light: rgba(19, 34, 41, 0.12);
+      --border-light: oklch(0.20 0.025 220 / 0.12);
+      --border-strong: rgba(19, 34, 41, 0.22);
+      --border-strong: oklch(0.20 0.025 220 / 0.22);
+      --border-dark: rgba(243, 246, 241, 0.16);
+      --border-dark: oklch(0.96 0.007 112 / 0.16);
+
+      /* 2-Layer Soft Elevation */
+      --shadow-card: 0 1px 2px rgba(19, 34, 41, 0.05), 0 12px 28px -8px rgba(19, 34, 41, 0.08);
+
+      /* Concentric Radii */
+      --r-outer: 20px;
+      --pad: 10px;
+      --r-inner: calc(var(--r-outer) - var(--pad));
+      --r-pill: 999px;
+
+      --font-sans: 'Plus Jakarta Sans', 'Bahnschrift', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --font-serif: 'Georgia', 'Times New Roman', serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body {
+      position: relative;
+      min-height: 100dvh;
+      background: var(--surface);
+      color: var(--ink);
+      line-height: 1.54;
+      overflow-x: clip;
+    }
+
+    /* Porcelain-Linen Perimeter Frame Shell */
+    .perimeter-frame {
+      min-height: 100dvh;
+      background: var(--bg);
+      border-inline: 1px solid var(--border-light);
+      width: min(1360px, 100%);
+      margin-inline: auto;
+      position: relative;
+      overflow-x: clip;
+    }
+
+    @media (min-width: 1100px) {
+      body {
+        padding: 12px;
+      }
+      .perimeter-frame {
+        border: 1px solid var(--border-light);
+        border-radius: 18px;
+        min-height: calc(100dvh - 24px);
+      }
+    }
+
+    .container {
+      width: min(1240px, calc(100% - 28px));
+      margin-inline: auto;
+    }
+
+    @media (min-width: 760px) {
+      .container {
+        width: min(1240px, calc(100% - 48px));
+      }
+    }
+
+    h1, h2, h3, h4 {
+      text-wrap: balance;
+      color: var(--ink);
+    }
+
+    p {
+      text-wrap: pretty;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    section[id] {
+      scroll-margin-top: 84px;
+    }
+
+    /* QA-safe entrance keyframes */
+    @keyframes riseIn {
+      from {
+        opacity: 0;
+        transform: scale(0.97) translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+      }
+    }
+
+    [data-anim="hero-title"] {
+      animation: riseIn 320ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+
+    [data-anim="anatomy-dossier"] {
+      animation: riseIn 360ms 80ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+    }
+
+    /* Tactile Buttons & Controls (all >= 48px tap targets) */
+    button, a.btn-wa, a.btn-primary, a.btn-ghost, a.header-cta, a.header-konum, a.pillar-link, .tab-btn, .step-pill, .copy-btn, .hotspot-btn {
+      touch-action: manipulation;
+      transition: scale 150ms ease-out, background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+    }
+
+    button:active, a.btn-wa:active, a.btn-primary:active, a.btn-ghost:active, a.header-cta:active, a.pillar-link:active, .tab-btn:active, .step-pill:active, .copy-btn:active {
+      scale: 0.97;
+    }
+
+    button:focus-visible, a:focus-visible, summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Full-Width Architectural Top Rule Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(245, 246, 241, 0.92);
+      background: oklch(0.962 0.007 110 / 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .header-bar {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: stretch;
+      min-height: 62px;
+    }
+
+    @media (min-width: 980px) {
+      .header-bar {
+        grid-template-columns: minmax(0, 1.15fr) auto auto;
+      }
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 10px 14px;
+      text-decoration: none;
+      color: var(--ink);
+      min-width: 0;
+    }
+
+    @media (min-width: 760px) {
+      .brand {
+        padding-inline: 24px;
+      }
+    }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      flex: 0 0 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--slate-band);
+      border: 1px solid rgba(197, 147, 40, 0.42);
+    }
+
+    .brand-copy {
+      min-width: 0;
+    }
+
+    .brand-name {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Hairline-ruled architectural nav (NOT a floating pill) */
+    .header-nav {
+      display: none;
+      border-left: 1px solid var(--border-light);
+    }
+
+    @media (min-width: 980px) {
+      .header-nav {
+        display: flex;
+        align-items: stretch;
+      }
+    }
+
+    .header-nav a {
+      display: inline-flex;
+      align-items: center;
+      padding: 0 18px;
+      border-right: 1px solid var(--border-light);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--ink-muted);
+    }
+
+    .header-nav a:hover {
+      color: var(--ink);
+      background: var(--surface);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+    }
+
+    @media (min-width: 760px) {
+      .header-actions {
+        padding-inline: 20px;
+      }
+    }
+
+    .header-konum {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 48px;
+      padding: 0 10px;
+      font-size: 0.80rem;
+      font-weight: 700;
+      color: var(--ink);
+      text-decoration: none;
+      border-radius: 10px;
+    }
+
+    .header-konum:hover {
+      background: var(--surface);
+    }
+
+    .header-cta {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--ink-on-dark);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .header-cta:hover {
+      background: var(--accent-strong);
+    }
+
+    @media (min-width: 680px) {
+      .header-cta {
+        display: inline-flex;
+      }
+    }
+
+    /* Swiss Medical Editorial Hero — Band 1: Asymmetric Poster Rule */
+    .hero-poster {
+      border-bottom: 1px solid var(--border-light);
+      background:
+        radial-gradient(520px 320px at 96% 8%, rgba(197, 147, 40, 0.09), transparent 65%),
+        radial-gradient(480px 320px at 6% 90%, rgba(20, 108, 120, 0.07), transparent 65%),
+        var(--bg);
+    }
+
+    .poster-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+    }
+
+    @media (min-width: 960px) {
+      .poster-grid {
+        grid-template-columns: 1.25fr 0.75fr;
+      }
+    }
+
+    .poster-main {
+      padding: 18px 0 16px;
+    }
+
+    @media (min-width: 960px) {
+      .poster-main {
+        padding: 34px 32px 30px 0;
+        border-right: 1px solid var(--border-light);
+      }
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      margin-bottom: 12px;
+    }
+
+    .trust-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      color: var(--ink);
+    }
+
+    .trust-chip.rating {
+      background: var(--gold-soft);
+      border-color: rgba(197, 147, 40, 0.34);
+      color: #694B0A;
+    }
+
+    .trust-chip.konum-jump {
+      text-decoration: none;
+      background: transparent;
+      border-color: var(--border-strong);
+      color: var(--accent);
+    }
+
+    .hero-title {
+      font-size: clamp(2.05rem, 4.9vw, 4.05rem);
+      line-height: 1.03;
+      font-weight: 800;
+      letter-spacing: -0.045em;
+    }
+
+    .serif-accent {
+      position: relative;
+      display: inline-block;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent);
+      letter-spacing: -0.015em;
+      padding-bottom: 3px;
+    }
+
+    .serif-accent::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2.5px;
+      background: var(--gold);
+      transform-origin: left center;
+      transform: scaleX(1);
+    }
+
+    .poster-aside {
+      padding: 0 0 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    @media (min-width: 960px) {
+      .poster-aside {
+        padding: 34px 0 30px 32px;
+      }
+    }
+
+    .hero-lead {
+      font-size: 0.96rem;
+      color: var(--ink-muted);
+      line-height: 1.52;
+    }
+
+    .hero-lead strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-wa, .btn-primary, .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 10px;
+      font-size: 0.90rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .btn-wa {
+      background: var(--wa);
+      color: var(--ink-on-dark);
+      box-shadow: 0 10px 22px -10px rgba(21, 128, 61, 0.55);
+    }
+
+    .btn-wa:hover {
+      background: var(--wa-strong);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--ink-on-dark);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-strong);
+    }
+
+    .btn-ghost {
+      background: var(--surface-elevated);
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface);
+    }
+
+    /* Hero Band 2: Porcelain Clinical Dossier + Commanding Anatomical Spine Diagram */
+    .hero-dossier-band {
+      padding-block: 18px 26px;
+      border-bottom: 1px solid var(--border-light);
+      background: var(--surface);
+    }
+
+    @media (min-width: 960px) {
+      .hero-dossier-band {
+        padding-block: 26px 32px;
+      }
+    }
+
+    .dossier-shell {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-radius: var(--r-outer);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    @media (min-width: 900px) {
+      .dossier-shell {
+        grid-template-columns: 0.86fr 1.14fr;
+      }
+    }
+
+    /* Left: Commanding Anatomical Hotspot Diagram (~260-300px tall) */
+    .anatomy-stage {
+      min-width: 0;
+      position: relative;
+      padding: 18px;
+      background:
+        radial-gradient(240px 240px at 50% 48%, rgba(20, 108, 120, 0.08), transparent 72%),
+        linear-gradient(180deg, #F3F5EE 0%, #EAECE4 100%);
+      background:
+        radial-gradient(240px 240px at 50% 48%, oklch(0.49 0.085 205 / 0.08), transparent 72%),
+        linear-gradient(180deg in oklch, oklch(0.96 0.008 110) 0%, oklch(0.92 0.012 115) 100%);
+      border-bottom: 1px solid var(--border-light);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    @media (min-width: 900px) {
+      .anatomy-stage {
+        border-bottom: none;
+        border-right: 1px solid var(--border-light);
+        padding: 22px 24px;
+      }
+    }
+
+    .anatomy-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .anatomy-meta span:last-child {
+      color: var(--accent);
+    }
+
+    .anatomy-canvas {
+      position: relative;
+      display: grid;
+      place-items: center;
+      min-height: 250px;
+    }
+
+    .anatomy-svg {
+      width: 100%;
+      max-width: 270px;
+      height: 272px;
+      display: block;
+    }
+
+    .svg-node {
+      cursor: pointer;
+      transition: transform 180ms ease;
+    }
+
+    .svg-node-ring {
+      transition: opacity 200ms ease, transform 200ms ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .svg-node[aria-pressed="true"] .svg-node-core {
+      fill: var(--gold);
+      stroke: var(--ink);
+    }
+
+    .svg-node[aria-pressed="true"] .svg-node-ring {
+      opacity: 0.95;
+      transform: scale(1.18);
+    }
+
+    .svg-node[aria-pressed="false"] .svg-node-core {
+      fill: var(--surface-elevated);
+      stroke: var(--accent);
+    }
+
+    .svg-node[aria-pressed="false"] .svg-node-ring {
+      opacity: 0.25;
+      transform: scale(0.95);
+    }
+
+    .anatomy-hint {
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    /* Right: Clinical Protocol Drawer + True 1D Horizontal Tab Rail */
+    .dossier-drawer {
+      min-width: 0;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    @media (min-width: 760px) {
+      .dossier-drawer {
+        padding: 22px 24px;
+      }
+    }
+
+    .tab-rail-wrap {
+      position: relative;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-mask-image: linear-gradient(90deg, black 0%, black 92%, transparent 100%);
+      mask: linear-gradient(90deg, black 0%, black 92%, transparent 100%);
+    }
+
+    .tab-rail-wrap::-webkit-scrollbar {
+      display: none;
+    }
+
+    @media (min-width: 640px) {
+      .tab-rail-wrap {
+        -webkit-mask-image: none;
+        mask: none;
+      }
+    }
+
+    .tab-rail {
+      position: relative;
+      display: inline-grid;
+      grid-auto-flow: column;
+      grid-auto-columns: max-content;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      min-width: 100%;
+    }
+
+    @media (min-width: 640px) {
+      .tab-rail {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        grid-auto-flow: row;
+      }
+    }
+
+    .tab-btn {
+      position: relative;
+      z-index: 1;
+      min-height: 48px;
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: inherit;
+      font-size: 0.80rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      text-align: center;
+    }
+
+    .tab-btn:hover {
+      color: var(--ink);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--ink);
+      color: var(--ink-on-dark);
+      box-shadow: 0 4px 12px rgba(19, 34, 41, 0.16);
+    }
+
+    .drawer-body {
+      overflow: hidden;
+      padding-block: 4px;
+    }
+
+    @keyframes slideFromRight {
+      from { opacity: 0; transform: translateX(14px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes slideFromLeft {
+      from { opacity: 0; transform: translateX(-14px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+
+    .drawer-panel.dir-next {
+      animation: slideFromRight 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .drawer-panel.dir-prev {
+      animation: slideFromLeft 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .drawer-kicker {
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+
+    .drawer-title {
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.2;
+      margin-bottom: 8px;
+    }
+
+    .drawer-desc {
+      font-size: 0.93rem;
+      color: var(--ink-muted);
+      margin-bottom: 14px;
+    }
+
+    .symptom-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-bottom: 14px;
+    }
+
+    .symptom-chip {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      color: var(--ink);
+    }
+
+    .protocol-specs {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-light);
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+    }
+
+    @media (min-width: 560px) {
+      .protocol-specs {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .protocol-specs strong {
+      display: block;
+      color: var(--ink);
+      font-size: 0.82rem;
+      margin-bottom: 2px;
+    }
+
+    .drawer-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    .drawer-footer .btn-wa {
+      flex: 1 1 240px;
+    }
+
+    /* Architectural Trust KPI Band */
+    .trust-band {
+      border-bottom: 1px solid var(--border-light);
+      background: var(--bg);
+    }
+
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (min-width: 820px) {
+      .trust-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .trust-cell {
+      padding: 18px 14px;
+      border-bottom: 1px solid var(--border-light);
+      border-right: 1px solid var(--border-light);
+    }
+
+    .trust-cell:nth-child(2n) {
+      border-right: none;
+    }
+
+    @media (min-width: 820px) {
+      .trust-cell {
+        padding: 22px 20px;
+        border-bottom: none;
+      }
+      .trust-cell:nth-child(2n) {
+        border-right: 1px solid var(--border-light);
+      }
+      .trust-cell:last-child {
+        border-right: none;
+      }
+    }
+
+    .trust-num {
+      font-size: 1.32rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      margin-bottom: 2px;
+    }
+
+    .trust-num span {
+      color: var(--gold);
+    }
+
+    .trust-label {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      font-weight: 500;
+    }
+
+    /* Editorial Sections */
+    .section {
+      padding-block: 38px;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    @media (min-width: 960px) {
+      .section {
+        padding-block: 56px;
+      }
+    }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 26px;
+    }
+
+    @media (min-width: 860px) {
+      .section-head-split {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 1.5px;
+      background: var(--gold);
+    }
+
+    .section-title {
+      font-size: clamp(1.55rem, 3vw, 2.25rem);
+      line-height: 1.12;
+      font-weight: 800;
+      letter-spacing: -0.035em;
+    }
+
+    .section-sub {
+      font-size: 0.95rem;
+      color: var(--ink-muted);
+      max-width: 52ch;
+    }
+
+    /* Swiss Ruled 5-Pillar Grid */
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    @media (min-width: 680px) {
+      .pillars-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .pillars-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+      .pillar-card:nth-child(1),
+      .pillar-card:nth-child(2) {
+        grid-column: span 3;
+      }
+      .pillar-card:nth-child(3),
+      .pillar-card:nth-child(4),
+      .pillar-card:nth-child(5) {
+        grid-column: span 2;
+      }
+    }
+
+    .pillar-card {
+      border-radius: var(--r-outer);
+      padding: 20px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 180ms ease-out, border-color 180ms ease;
+    }
+
+    .pillar-card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+
+    .pillar-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .pillar-index {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    .pillar-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(20, 108, 120, 0.18);
+    }
+
+    .pillar-card h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-bottom: 6px;
+    }
+
+    .pillar-card p {
+      font-size: 0.90rem;
+      color: var(--ink-muted);
+    }
+
+    .pillar-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-height: 48px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-decoration: none;
+      border-top: 1px solid var(--border-light);
+      padding-top: 8px;
+    }
+
+    .pillar-link:hover {
+      color: var(--accent-strong);
+    }
+
+    /* Key Treated Areas Horizontal Strip */
+    .areas-panel {
+      border-radius: var(--r-outer);
+      padding: 18px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+    }
+
+    .areas-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .areas-strip {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 10px;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      padding-inline: 18px;
+      margin-inline: -18px;
+      -webkit-mask-image: linear-gradient(90deg, transparent, black 8% 92%, transparent);
+      mask: linear-gradient(90deg, transparent, black 8% 92%, transparent);
+      scrollbar-width: none;
+    }
+
+    .areas-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    @media (min-width: 960px) {
+      .areas-strip {
+        flex-wrap: wrap;
+        overflow-x: visible;
+        padding-inline: 0;
+        margin-inline: 0;
+        -webkit-mask-image: none;
+        mask: none;
+      }
+    }
+
+    .area-tag {
+      flex: 0 0 auto;
+      scroll-snap-align: start;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-light);
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .area-tag::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    /* Lower Deep Clinical-Slate Editorial Band (Uzman & İlk Seans) */
+    .slate-section {
+      background: var(--slate-band);
+      color: var(--ink-on-dark);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .slate-section .eyebrow {
+      color: #79D4DF;
+    }
+
+    .slate-section .section-title {
+      color: var(--ink-on-dark);
+    }
+
+    .process-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    @media (min-width: 920px) {
+      .process-split {
+        grid-template-columns: 0.90fr 1.10fr;
+        gap: 24px;
+      }
+    }
+
+    .specialist-card {
+      border-radius: var(--r-outer);
+      padding: 22px;
+      background: var(--slate-card);
+      border: 1px solid var(--border-dark);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .specialist-head {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .specialist-role {
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #E3C270;
+    }
+
+    .specialist-name {
+      font-size: 1.38rem;
+      font-weight: 800;
+      color: var(--ink-on-dark);
+      letter-spacing: -0.03em;
+    }
+
+    .specialist-edu {
+      font-size: 0.88rem;
+      color: var(--ink-on-dark-muted);
+      line-height: 1.45;
+    }
+
+    .quote-box {
+      padding: 16px;
+      border-radius: var(--r-inner);
+      background: rgba(19, 34, 41, 0.45);
+      border: 1px solid var(--border-dark);
+    }
+
+    .quote-stars {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #E3C270;
+      margin-bottom: 6px;
+    }
+
+    .quote-text {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.02rem;
+      color: var(--ink-on-dark);
+      margin-bottom: 6px;
+    }
+
+    .quote-meta {
+      font-size: 0.78rem;
+      color: var(--ink-on-dark-muted);
+    }
+
+    .specialist-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .specialist-actions .btn-ghost {
+      background: rgba(243, 246, 241, 0.08);
+      border-color: var(--border-dark);
+      color: var(--ink-on-dark);
+    }
+
+    .specialist-actions .btn-ghost:hover {
+      background: rgba(243, 246, 241, 0.14);
+    }
+
+    .stepper-card {
+      border-radius: var(--r-outer);
+      padding: var(--pad);
+      background: var(--slate-card);
+      border: 1px solid var(--border-dark);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .stepper-pills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .step-pill {
+      min-height: 48px;
+      padding: 8px 10px;
+      border-radius: var(--r-inner);
+      border: 1px solid var(--border-dark);
+      background: rgba(19, 34, 41, 0.45);
+      color: var(--ink-on-dark-muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .step-pill[aria-selected="true"] {
+      background: var(--accent);
+      border-color: rgba(243, 246, 241, 0.25);
+      color: var(--ink-on-dark);
+    }
+
+    .stepper-panel {
+      border-radius: var(--r-inner);
+      background: rgba(19, 34, 41, 0.42);
+      border: 1px solid var(--border-dark);
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      overflow: hidden;
+    }
+
+    .step-content.dir-next {
+      animation: slideFromRight 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .step-content.dir-prev {
+      animation: slideFromLeft 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .step-num {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #79D4DF;
+      margin-bottom: 6px;
+    }
+
+    .step-title {
+      font-size: 1.22rem;
+      font-weight: 800;
+      color: var(--ink-on-dark);
+      margin-bottom: 8px;
+    }
+
+    .step-desc {
+      font-size: 0.92rem;
+      color: var(--ink-on-dark-muted);
+      margin-bottom: 14px;
+    }
+
+    .step-bullets {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .step-bullets li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 0.88rem;
+      color: var(--ink-on-dark);
+    }
+
+    .step-bullets li svg {
+      flex: 0 0 18px;
+      margin-top: 2px;
+      color: #E3C270;
+    }
+
+    .stepper-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .step-nav-btn {
+      min-height: 48px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border-dark);
+      background: rgba(243, 246, 241, 0.08);
+      color: var(--ink-on-dark);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .step-nav-btn:hover {
+      background: var(--accent);
+    }
+
+    /* FAQ & Location Split */
+    .faq-location-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (min-width: 960px) {
+      .faq-location-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 28px;
+      }
+    }
+
+    .faq-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    details.faq-item {
+      border-radius: 14px;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    details.faq-item summary {
+      list-style: none;
+      min-height: 48px;
+      padding: 15px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--ink);
+      touch-action: manipulation;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-chevron {
+      flex: 0 0 20px;
+      color: var(--accent);
+      transition: transform 220ms ease;
+    }
+
+    details.faq-item[open] .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    .faq-body {
+      padding: 0 18px 16px;
+      font-size: 0.90rem;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    @supports (interpolate-size: allow-keywords) {
+      details.faq-item::details-content {
+        block-size: 0;
+        opacity: 0;
+        overflow: clip;
+        transition: block-size 240ms ease, opacity 200ms ease, content-visibility 240ms allow-discrete;
+      }
+      details.faq-item[open]::details-content {
+        block-size: auto;
+        opacity: 1;
+      }
+    }
+
+    .location-card {
+      border-radius: var(--r-outer);
+      padding: var(--pad);
+      background: var(--surface);
+      border: 1px solid var(--border-light);
+      box-shadow: var(--shadow-card);
+    }
+
+    .location-inner {
+      border-radius: var(--r-inner);
+      background: var(--surface-elevated);
+      border: 1px solid var(--border-light);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .address-block {
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .hours-table {
+      display: grid;
+      gap: 8px;
+      padding-block: 12px;
+      border-top: 1px solid var(--border-light);
+      border-bottom: 1px solid var(--border-light);
+      font-size: 0.88rem;
+    }
+
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hours-row strong {
+      color: var(--ink);
+    }
+
+    .hours-closed {
+      color: var(--ink-muted);
+    }
+
+    .location-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 480px) {
+      .location-actions {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .copy-btn {
+      min-height: 48px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .copy-btn[data-copied="true"] {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--ink-on-dark);
+    }
+
+    .icon-swap {
+      position: relative;
+      width: 18px;
+      height: 18px;
+      display: inline-grid;
+      place-items: center;
+    }
+
+    .icon-swap svg {
+      position: absolute;
+      inset: 0;
+      transition: opacity 200ms ease, transform 200ms ease, filter 200ms ease;
+    }
+
+    .icon-swap .icon-active {
+      opacity: 0;
+      transform: scale(0.85);
+      filter: blur(4px);
+    }
+
+    [data-copied="true"] .icon-swap .icon-default {
+      opacity: 0;
+      transform: scale(0.85);
+      filter: blur(4px);
+    }
+
+    [data-copied="true"] .icon-swap .icon-active {
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0);
+    }
+
+    /* Footer */
+    .site-footer {
+      padding-block: 26px 34px;
+      font-size: 0.85rem;
+      color: var(--ink-muted);
+      background: var(--bg);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @media (min-width: 760px) {
+      .footer-inner {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-links a {
+      color: var(--ink);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    /* Sticky Mobile Thumb-Zone Bar */
+    .mobile-sticky-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      display: grid;
+      grid-template-columns: 0.88fr 1.12fr;
+      gap: 10px;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      background: rgba(245, 246, 241, 0.94);
+      background: oklch(0.962 0.007 110 / 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-strong);
+    }
+
+    @media (min-width: 960px) {
+      .mobile-sticky-bar {
+        display: none;
+      }
+    }
+
+    @media (max-width: 959px) {
+      body {
+        padding-bottom: 80px;
+      }
+    }
+
+    /* Reduced Motion */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      [data-anim="hero-title"],
+      [data-anim="anatomy-dossier"],
+      .drawer-panel.dir-next,
+      .drawer-panel.dir-prev,
+      .step-content.dir-next,
+      .step-content.dir-prev {
+        animation: none !important;
+      }
+      .pillar-card,
+      .icon-swap svg,
+      .faq-chevron,
+      .svg-node-ring,
+      details.faq-item::details-content {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="perimeter-frame">
+    <!-- Full-Width Architectural Top Rule Navigation -->
+    <header class="site-header" data-anim="header">
+      <div class="header-bar">
+        <a href="#top" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 36 36" fill="none">
+              <path d="M18 3v4M9 6.5l2.4 3.2M27 6.5l-2.4 3.2" stroke="#C59328" stroke-width="2" stroke-linecap="round"/>
+              <path d="M18 10.5c-4.5 0-7.5 3.1-7.5 7.2 0 2.9 1.6 5.2 3.8 6.4M18 10.5c4.5 0 7.5 3.1 7.5 7.2 0 2.9-1.6 5.2-3.8 6.4" stroke="#E8D29B" stroke-width="1.75" stroke-linecap="round"/>
+              <path d="M18 10v21M15 15h6M14.5 19h7M15.2 23h5.6" stroke="#C59328" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="brand-copy">
+            <span class="brand-name">Fzt. Bayram Özer Fizyoterapi ve Yaşam Merkezi</span>
+            <span class="brand-sub">Tepebaşı / Eskişehir • Zeno İş Merkezi</span>
+          </span>
+        </a>
+
+        <nav class="header-nav" aria-label="Bölümler">
+          <a href="#uzmanliklar">Uzmanlıklar</a>
+          <a href="#ilk-seans">İlk Seans</a>
+          <a href="#sss">SSS</a>
+          <a href="#konum">Konum</a>
+        </nav>
+
+        <div class="header-actions">
+          <a class="header-cta" href="https://wa.me/905411049285?text=Merhaba%2C%20%C3%B6n%20de%C4%9Ferlendirme%20randevusu%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 21a9 9 0 1 0-7.7-4.3L3 21l4.4-1.2A8.96 8.96 0 0 0 12 21Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>
+            </svg>
+            WhatsApp Randevu
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Swiss Medical Editorial Hero — Band 1: Asymmetric Poster Rule -->
+      <section class="hero-poster">
+        <div class="container poster-grid">
+          <div class="poster-main">
+            <div class="trust-row">
+              <span class="trust-chip" data-anim="trust-pill">Tepebaşı • Zeno İş Merkezi</span>
+              <span class="trust-chip rating tabular" data-anim="trust-pill">4.8★ (22 Yorum)</span>
+              <a class="trust-chip konum-jump" href="#konum" data-anim="trust-pill">Harita &amp; Saatler ↓</a>
+            </div>
+            <h1 class="hero-title" data-anim="hero-title">
+              Bütüncül Osteopati ve Omurga Sağlığıyla <span class="serif-accent">Ağrısız Hareket</span>
+            </h1>
+          </div>
+
+          <div class="poster-aside">
+            <p class="hero-lead">
+              <strong>Fzt. Bayram Özer Fizyoterapi ve Yaşam Merkezi</strong>; Bolu Abant İzzet Baysal Üniversitesi Kemal Demir FTR temelli klinik değerlendirme ile <strong>manuel terapi</strong>, <strong>visseral osteopati</strong> ve <strong>çene (TME) terapisi</strong> uygular.
+            </p>
+            <div class="hero-actions" data-anim="hero-cta">
+              <a class="btn-wa" href="https://wa.me/905411049285?text=Merhaba%2C%20Fzt.%20Bayram%20%C3%96zer%20ile%20%C3%B6n%20de%C4%9Ferlendirme%20randevusu%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 21a9 9 0 1 0-7.7-4.3L3 21l4.4-1.2A8.96 8.96 0 0 0 12 21Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+                  <path d="M9.5 9.2c.2-.4.4-.4.7-.4h.6c.2 0 .4.1.5.4l.7 1.6c.1.2 0 .5-.1.6l-.5.6c-.1.1-.2.3-.1.5.4.8 1.2 1.6 2 2 .2.1.4 0 .5-.1l.6-.5c.2-.1.4-.2.6-.1l1.6.7c.3.1.4.3.4.5v.6c0 .3 0 .5-.4.7-.5.3-1.4.4-2.5 0-1.6-.6-3.4-2.3-4.1-4.1-.4-1.1-.3-2 .1-2.5Z" fill="currentColor"/>
+                </svg>
+                WhatsApp Randevu
+              </a>
+              <a class="btn-ghost tabular" href="tel:+905411049285">+90 541 104 92 85</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hero Band 2: Porcelain Clinical Dossier + Commanding Anatomical Spine Hotspot Diagram -->
+      <section class="hero-dossier-band">
+        <div class="container">
+          <div class="dossier-shell" data-anim="anatomy-dossier">
+            <div class="anatomy-stage">
+              <div class="anatomy-meta">
+                <span>Anatomik Terapi Haritası</span>
+                <span id="anatomyActiveTag">01 / Omurga</span>
+              </div>
+
+              <div class="anatomy-canvas">
+                <svg class="anatomy-svg" viewBox="0 0 260 280" fill="none" role="img" aria-label="Etkileşimli anatomik terapi bölgeleri">
+                  <!-- Subtle clinical coordinate grid -->
+                  <line x1="130" y1="12" x2="130" y2="268" stroke="rgba(19,34,41,0.14)" stroke-width="1" stroke-dasharray="3 4"/>
+                  <line x1="36" y1="78" x2="224" y2="78" stroke="rgba(19,34,41,0.09)" stroke-width="1"/>
+                  <line x1="36" y1="148" x2="224" y2="148" stroke="rgba(19,34,41,0.09)" stroke-width="1"/>
+                  <line x1="36" y1="210" x2="224" y2="210" stroke="rgba(19,34,41,0.09)" stroke-width="1"/>
+
+                  <!-- Cranium & Jawline -->
+                  <path d="M104 38c0-15 11.5-25 26-25s26 10 26 25v14c0 14-10.5 24-26 24s-26-10-26-24V38Z" stroke="#132229" stroke-opacity="0.35" stroke-width="1.6"/>
+                  <path d="M111 55c5 9 12 13 19 13s14-4 19-13" stroke="#146C78" stroke-width="1.8" stroke-linecap="round"/>
+
+                  <!-- Shoulder & Thoracic Kinetic Frame -->
+                  <path d="M62 118c8-22 30-31 68-31s60 9 68 31l10 66M62 118l-10 66" stroke="#132229" stroke-opacity="0.34" stroke-width="1.8" stroke-linecap="round"/>
+                  <path d="M84 106c12-10 28-14 46-14s34 4 46 14" stroke="#146C78" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round"/>
+
+                  <!-- Vertebral Column (Cervi-Thoracic-Lumbar Alignment) -->
+                  <rect x="119" y="88" width="22" height="9" rx="4.5" fill="#EAECE5" stroke="#146C78" stroke-width="1.5"/>
+                  <rect x="117" y="102" width="26" height="9" rx="4.5" fill="#EAECE5" stroke="#146C78" stroke-width="1.5"/>
+                  <rect x="115" y="116" width="30" height="9" rx="4.5" fill="#EAECE5" stroke="#146C78" stroke-width="1.5"/>
+                  <rect x="114" y="130" width="32" height="10" rx="5" fill="#EAECE5" stroke="#146C78" stroke-width="1.6"/>
+                  <rect x="115" y="146" width="30" height="10" rx="5" fill="#EAECE5" stroke="#146C78" stroke-width="1.6"/>
+                  <rect x="116" y="162" width="28" height="10" rx="5" fill="#EAECE5" stroke="#146C78" stroke-width="1.6"/>
+                  <rect x="117" y="178" width="26" height="10" rx="5" fill="#EAECE5" stroke="#146C78" stroke-width="1.6"/>
+
+                  <!-- Visceral Diaphragm & Pelvis -->
+                  <path d="M88 154c12-10 26-10 42 0s30 10 42 0" stroke="#C59328" stroke-opacity="0.65" stroke-width="1.7" stroke-linecap="round"/>
+                  <path d="M84 198c10 18 27 28 46 28s36-10 46-28" stroke="#132229" stroke-opacity="0.32" stroke-width="1.7" stroke-linecap="round"/>
+                  <path d="M106 226v38M154 226v38" stroke="#132229" stroke-opacity="0.30" stroke-width="1.8" stroke-linecap="round"/>
+
+                  <!-- Interactive Hotspot 0: Omurga & Fıtık -->
+                  <g class="svg-node" role="button" tabindex="0" aria-pressed="true" data-node="0" aria-label="Omurga ve Fıtık protokolünü seç">
+                    <circle class="svg-node-ring" cx="130" cy="135" r="21" fill="rgba(197,147,40,0.20)" stroke="#C59328" stroke-width="1.5"/>
+                    <circle class="svg-node-core" cx="130" cy="135" r="9.5" stroke-width="2.2"/>
+                    <text x="160" y="139" fill="#132229" font-size="11" font-weight="700" font-family="Plus Jakarta Sans, Segoe UI, sans-serif">Omurga</text>
+                  </g>
+
+                  <!-- Interactive Hotspot 1: Çene (TME) & Migren -->
+                  <g class="svg-node" role="button" tabindex="0" aria-pressed="false" data-node="1" aria-label="Çene TME ve Migren protokolünü seç">
+                    <circle class="svg-node-ring" cx="156" cy="54" r="18" fill="rgba(197,147,40,0.20)" stroke="#C59328" stroke-width="1.5"/>
+                    <circle class="svg-node-core" cx="156" cy="54" r="8.5" stroke-width="2.2"/>
+                    <text x="180" y="58" fill="#132229" font-size="11" font-weight="700" font-family="Plus Jakarta Sans, Segoe UI, sans-serif">TME / Çene</text>
+                  </g>
+
+                  <!-- Interactive Hotspot 2: Visseral Osteopati -->
+                  <g class="svg-node" role="button" tabindex="0" aria-pressed="false" data-node="2" aria-label="Visseral Osteopati protokolünü seç">
+                    <circle class="svg-node-ring" cx="102" cy="170" r="18" fill="rgba(197,147,40,0.20)" stroke="#C59328" stroke-width="1.5"/>
+                    <circle class="svg-node-core" cx="102" cy="170" r="8.5" stroke-width="2.2"/>
+                    <text x="34" y="174" fill="#132229" font-size="11" font-weight="700" font-family="Plus Jakarta Sans, Segoe UI, sans-serif">Visseral</text>
+                  </g>
+
+                  <!-- Interactive Hotspot 3: Omuz & Spor -->
+                  <g class="svg-node" role="button" tabindex="0" aria-pressed="false" data-node="3" aria-label="Omuz ve Spor protokolünü seç">
+                    <circle class="svg-node-ring" cx="68" cy="108" r="18" fill="rgba(197,147,40,0.20)" stroke="#C59328" stroke-width="1.5"/>
+                    <circle class="svg-node-core" cx="68" cy="108" r="8.5" stroke-width="2.2"/>
+                    <text x="16" y="96" fill="#132229" font-size="11" font-weight="700" font-family="Plus Jakarta Sans, Segoe UI, sans-serif">Omuz / Bağ</text>
+                  </g>
+                </svg>
+              </div>
+
+              <div class="anatomy-hint">Diyagramdaki noktaya veya sekmeye dokunarak terapi protokolünü inceleyin.</div>
+            </div>
+
+            <div class="dossier-drawer">
+              <div class="tab-rail-wrap">
+                <div class="tab-rail" role="tablist" aria-label="Terapi Odakları">
+                  <button type="button" class="tab-btn" role="tab" aria-selected="true" data-tab="0">Omurga &amp; Fıtık</button>
+                  <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="1">Çene (TME)</button>
+                  <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="2">Visseral</button>
+                  <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="3">Omuz &amp; Spor</button>
+                </div>
+              </div>
+
+              <div class="drawer-body">
+                <div class="drawer-panel" id="protocolPanel">
+                  <div class="drawer-kicker" id="stageLabel">OMURGA SAĞLIĞI REHABİLİTASYONU</div>
+                  <h2 class="drawer-title" id="stageTitle">Bel, Boyun Fıtığı ve Sinir Sıkışması</h2>
+                  <p class="drawer-desc" id="stageDesc">Omurga eklem hareketliliğini manuel terapiyle rahatlatır, duruş ve yük dağılımını bütüncül olarak düzenleriz.</p>
+
+                  <div class="symptom-list" id="symptomList">
+                    <span class="symptom-chip">Bel &amp; Boyun Fıtığı</span>
+                    <span class="symptom-chip">Siyatik &amp; Sinir Sıkışması</span>
+                    <span class="symptom-chip">Duruş &amp; Yürüyüş Bozuklukları</span>
+                  </div>
+
+                  <div class="protocol-specs">
+                    <div>
+                      <strong id="stageFocusTitle">Odak Teknik</strong>
+                      <span id="stageFocusText">Osteopatik Manuel Terapi &amp; Mobilizasyon</span>
+                    </div>
+                    <div>
+                      <strong id="stageGoalTitle">Hedeflenen Kazanım</strong>
+                      <span id="stageGoalText">Baskı azaltma ve ağrısız eklem açıklığı</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="drawer-footer">
+                <a id="widgetWaCta" class="btn-wa" href="https://wa.me/905411049285?text=Merhaba%2C%20omurga%20ve%20bel%2Fboyun%20a%C4%9Fr%C4%B1s%C4%B1%20i%C3%A7in%20%C3%B6n%20de%C4%9Ferlendirme%20randevusu%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 21a9 9 0 1 0-7.7-4.3L3 21l4.4-1.2A8.96 8.96 0 0 0 12 21Z" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/>
+                  </svg>
+                  <span id="widgetWaLabel">Omurga &amp; Fıtık İçin WhatsApp Randevu</span>
+                </a>
+                <a class="btn-ghost" href="#ilk-seans">İlk Seans Akışı →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Architectural Tabular Trust Band -->
+      <section class="trust-band" data-anim="trust-strip" aria-label="Klinik Güvence Özeti">
+        <div class="container">
+          <div class="trust-grid">
+            <div class="trust-cell">
+              <div class="trust-num tabular">4.8 <span>★</span></div>
+              <div class="trust-label tabular">22 Google &amp; Danışan Yorumu</div>
+            </div>
+            <div class="trust-cell">
+              <div class="trust-num">BAİBÜ FTR</div>
+              <div class="trust-label">Kemal Demir Fizik Tedavi Mezunu</div>
+            </div>
+            <div class="trust-cell">
+              <div class="trust-num tabular">09:00 – 21:00</div>
+              <div class="trust-label">Pazartesi – Cumartesi Açık</div>
+            </div>
+            <div class="trust-cell">
+              <div class="trust-num tabular">5 Uzmanlık</div>
+              <div class="trust-label">Manuel, Visseral, TME &amp; Omurga</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5 Core Pillars & Treated Areas -->
+      <section class="section" id="uzmanliklar">
+        <div class="container">
+          <div class="section-head section-head-split">
+            <div>
+              <span class="eyebrow">Klinik Uzmanlık Alanları</span>
+              <h2 class="section-title">Semptomu Değil, Kaynağı Çözen 5 Terapi Sütunu</h2>
+            </div>
+            <p class="section-sub">Kas-iskelet sistemi, çene eklemi ve iç organ fasya bağlantıları tek seansta bütüncül bakışla değerlendirilir.</p>
+          </div>
+
+          <div class="pillars-grid">
+            <article class="pillar-card" data-anim="pillar-card">
+              <div>
+                <div class="pillar-top">
+                  <span class="pillar-index tabular">01 / OMURGA</span>
+                  <span class="pillar-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 3v18M8 7h8M7 12h10M8.5 17h7" stroke="currentColor" stroke-width="1.85" stroke-linecap="round"/></svg>
+                  </span>
+                </div>
+                <h3>Omurga Sağlığı Rehabilitasyonu</h3>
+                <p>Bel ve boyun fıtığı, siyatik sinir sıkışması, postür ve yürüyüş bozukluklarında omurga biyomekaniğini dengeleyen hedef odaklı rehabilitasyon.</p>
+              </div>
+              <a class="pillar-link" href="https://wa.me/905411049285?text=Merhaba%2C%20omurga%20sa%C4%9Fl%C4%B1%C4%9F%C4%B1%20rehabilitasyonu%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">Omurga değerlendirmesi sor &rarr;</a>
+            </article>
+
+            <article class="pillar-card" data-anim="pillar-card">
+              <div>
+                <div class="pillar-top">
+                  <span class="pillar-index tabular">02 / MANUEL</span>
+                  <span class="pillar-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M7 13.5V7a1.5 1.5 0 0 1 3 0v4M10 10.5V5.5a1.5 1.5 0 0 1 3 0V11M13 10.5V6.5a1.5 1.5 0 0 1 3 0v5.5M16 11.5V9a1.5 1.5 0 0 1 3 0v5.5a6 6 0 0 1-6 6h-1.5a5.5 5.5 0 0 1-5-3.2L5 14.2a1.5 1.5 0 0 1 2.2-1.8l1.8 1.1" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                </div>
+                <h3>Manuel Terapi &amp; Osteopatik Manuel Terapi</h3>
+                <p>Eklem kısıtlılıkları, donuk omuz, omuz sıkışması ve ön çapraz bağ / spor yaralanmalarında el ile uygulanan hassas mobilizasyon teknikleri.</p>
+              </div>
+              <a class="pillar-link" href="https://wa.me/905411049285?text=Merhaba%2C%20manuel%20terapi%20ve%20osteopatik%20de%C4%9Ferlendirme%20i%C3%A7in%20randevu%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">Manuel terapi randevusu al &rarr;</a>
+            </article>
+
+            <article class="pillar-card" data-anim="pillar-card">
+              <div>
+                <div class="pillar-top">
+                  <span class="pillar-index tabular">03 / TME</span>
+                  <span class="pillar-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M12 4c3.8 0 6.5 2.7 6.5 6.3 0 3.7-2.4 6.5-4.4 8.2-.9.8-3.3.8-4.2 0C7.9 16.8 5.5 14 5.5 10.3 5.5 6.7 8.2 4 12 4Z" stroke="currentColor" stroke-width="1.75"/><path d="M9.5 10.5c1.5 1.2 3.5 1.2 5 0M10 14.5h4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+                  </span>
+                </div>
+                <h3>Çene Problemleri (TME) Terapisi</h3>
+                <p>Diş sıkma, çene ekleminden ses gelmesi, ağız açmada kısıtlılık ve eşlik eden migren / kronik baş ağrılarında çene-boyun ekseni terapisi.</p>
+              </div>
+              <a class="pillar-link" href="https://wa.me/905411049285?text=Merhaba%2C%20%C3%A7ene%20eklemi%20(TME)%20ve%20ba%C5%9F%20a%C4%9Fr%C4%B1s%C4%B1%20i%C3%A7in%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">TME terapisi sor &rarr;</a>
+            </article>
+
+            <article class="pillar-card" data-anim="pillar-card">
+              <div>
+                <div class="pillar-top">
+                  <span class="pillar-index tabular">04 / VİSSERAL</span>
+                  <span class="pillar-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="8" stroke="currentColor" stroke-width="1.75"/><path d="M12 7.5c2 1.8 2 7.2 0 9M8 12c2.2-1.6 5.8-1.6 8 0" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+                  </span>
+                </div>
+                <h3>Visseral Osteopati</h3>
+                <p>İç organ çevresi fasya gerginliklerinin bel, sırt ve diyafram mekaniğine yansıyan etkilerini nazik manuel yaklaşımla dengeleyen bütüncül terapi.</p>
+              </div>
+              <a class="pillar-link" href="https://wa.me/905411049285?text=Merhaba%2C%20visseral%20osteopati%20hakk%C4%B1nda%20%C3%B6n%20bilgi%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">Visseral osteopati sor &rarr;</a>
+            </article>
+
+            <article class="pillar-card" data-anim="pillar-card">
+              <div>
+                <div class="pillar-top">
+                  <span class="pillar-index tabular">05 / SPOR</span>
+                  <span class="pillar-icon" aria-hidden="true">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M5 17l4.5-4.5 3 3L19 9" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 9h4v4" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </span>
+                </div>
+                <h3>Spor Yaralanmaları &amp; Fonksiyonel Dönüş</h3>
+                <p>Ön çapraz bağ sonrası rehabilitasyon, omuz sıkışması ve tekrarlayan kas-eklem zorlanmalarında güvenli hareket ve yüklenme planlaması.</p>
+              </div>
+              <a class="pillar-link" href="https://wa.me/905411049285?text=Merhaba%2C%20omuz%20veya%20spor%20yaralanmas%C4%B1%20rehabilitasyonu%20i%C3%A7in%20randevu%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">Rehabilitasyon planla &rarr;</a>
+            </article>
+          </div>
+
+          <div class="areas-panel" data-anim="areas-strip">
+            <div class="areas-title">Başlıca Çalışılan Klinik Durumlar</div>
+            <div class="areas-strip">
+              <span class="area-tag">Bel &amp; Boyun Fıtığı</span>
+              <span class="area-tag">Donuk Omuz &amp; Omuz Sıkışması</span>
+              <span class="area-tag">Ön Çapraz Bağ &amp; Spor Yaralanmaları</span>
+              <span class="area-tag">Siyatik &amp; Sinir Sıkışması</span>
+              <span class="area-tag">Migren / Kronik Baş Ağrısı &amp; TME</span>
+              <span class="area-tag">Duruş &amp; Yürüyüş Bozuklukları</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Lower Deep Clinical-Slate Band: Uzman Profili & 3-Step Directional Process -->
+      <section class="section slate-section" id="ilk-seans">
+        <div class="container">
+          <div class="section-head">
+            <span class="eyebrow">Uzman &amp; Seans Akışı</span>
+            <h2 class="section-title">İlk Randevudan Kalıcı Rahatlamaya Nasıl İlerliyoruz?</h2>
+          </div>
+
+          <div class="process-split">
+            <article class="specialist-card" data-anim="specialist-card">
+              <div class="specialist-head">
+                <span class="specialist-role">Klinik Kurucusu &amp; Fizyoterapist</span>
+                <h3 class="specialist-name">Fzt. Bayram Özer</h3>
+                <p class="specialist-edu">
+                  Bolu Abant İzzet Baysal Üniversitesi<br>
+                  Kemal Demir Fizik Tedavi ve Rehabilitasyon Bölümü Mezunu
+                </p>
+              </div>
+
+              <p style="font-size:0.92rem; color:var(--ink-on-dark-muted);">
+                Tepebaşı Zeno İş Merkezi’ndeki merkezinde her danışanı birebir dinler; ortopedik, osteopatik ve visseral değerlendirmeyi tek çatı altında birleştirir.
+              </p>
+
+              <div class="quote-box">
+                <div class="quote-stars tabular">4.8★ • 22 Danışan Değerlendirmesi</div>
+                <p class="quote-text">“Uzmanlığı, samimiyeti ve bütüncül yaklaşımı ile kısa sürede belirgin rahatlama sağladı.”</p>
+                <div class="quote-meta">Google &amp; DoktorTakvimi danışan yorumlarında öne çıkan ortak deneyim</div>
+              </div>
+
+              <div class="specialist-actions">
+                <a class="btn-primary" href="https://www.instagram.com/fztbayramozer/" target="_blank" rel="noopener noreferrer">@fztbayramozer Instagram</a>
+                <a class="btn-ghost" href="https://wa.me/905411049285?text=Merhaba%2C%20Fzt.%20Bayram%20%C3%96zer%20ile%20randevu%20planlamak%20istiyorum." target="_blank" rel="noopener noreferrer">Seans Planla</a>
+              </div>
+            </article>
+
+            <div class="stepper-card" data-anim="session-stepper">
+              <div class="stepper-pills" role="tablist" aria-label="İlk Seans Aşamaları">
+                <button type="button" class="step-pill" role="tab" aria-selected="true" data-step="0">01. Analiz</button>
+                <button type="button" class="step-pill" role="tab" aria-selected="false" data-step="1">02. Uygulama</button>
+                <button type="button" class="step-pill" role="tab" aria-selected="false" data-step="2">03. Takip</button>
+              </div>
+
+              <div class="stepper-panel">
+                <div class="step-content" id="stepContent">
+                  <div class="step-num tabular" id="stepNum">AŞAMA 01 / 03</div>
+                  <h3 class="step-title" id="stepTitle">Bütüncül Postür ve Ağrı Kaynağı Analizi</h3>
+                  <p class="step-desc" id="stepDesc">İlk görüşmede şikayetin yalnızca hissedildiği bölge değil; omurga, çene (TME), yürüyüş paterni ve fasya zincirleri kapsamlı testlerle incelenir.</p>
+                  <ul class="step-bullets" id="stepBullets">
+                    <li>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="m5 12 4.5 4.5L19 7" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      <span>Ayrıntılı klinik öykü ve hareket açıklığı ölçümü</span>
+                    </li>
+                    <li>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="m5 12 4.5 4.5L19 7" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      <span>Sinir gerimi, eklem blokajı ve duruş dengesi kontrolü</span>
+                    </li>
+                    <li>
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="m5 12 4.5 4.5L19 7" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                      <span>Şeffaf seans planı ve beklenti paylaşımı</span>
+                    </li>
+                  </ul>
+                </div>
+
+                <div class="stepper-nav">
+                  <button type="button" class="step-nav-btn" id="stepPrev">&larr; Önceki Adım</button>
+                  <span class="tabular" id="stepCounter" style="font-size:0.82rem; font-weight:700; color:var(--ink-on-dark-muted);">1 / 3</span>
+                  <button type="button" class="step-nav-btn" id="stepNext">Sonraki Adım &rarr;</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ & Location -->
+      <section class="section" id="sss" data-anim="faq-location">
+        <div class="container faq-location-grid">
+          <div>
+            <div class="section-head" style="margin-bottom:18px;">
+              <span class="eyebrow">Sıkça Sorulan Sorular</span>
+              <h2 class="section-title">Merak Edilenler</h2>
+            </div>
+
+            <div class="faq-list">
+              <details class="faq-item" open>
+                <summary>
+                  <span>İlk değerlendirme seansında ne yapılır?</span>
+                  <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </summary>
+                <div class="faq-body">
+                  Ağrının geçmişi, mevcut MR/raporlarınız, omurga dizilimi ve hareket kısıtlılıkları birebir incelenir. Ardından manuel terapi veya osteopatik uygulamanın hangi yoğunlukta ilerleyeceği size net olarak anlatılır.
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary>
+                  <span>Visseral osteopati hangi durumlarda tercih edilir?</span>
+                  <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </summary>
+                <div class="faq-body">
+                  Organların bağ dokusu ve diyafram üzerindeki gerginlikleri bel, sırt ve boyun mekaniğini doğrudan etkileyebilir. Visseral osteopati bu fasyal gerilimleri nazik manuel tekniklerle dengeleyerek klasik kas-iskelet tedavisini destekler.
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary>
+                  <span>Çene (TME) ağrısı ve migren için fizyoterapi uygulanır mı?</span>
+                  <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </summary>
+                <div class="faq-body">
+                  Evet. Diş sıkma, çene ekleminden ses gelmesi, çiğneme kaslarındaki gerginlik ve üst boyun kaynaklı baş ağrıları TME terapisi ve osteopatik manuel terapi ile birlikte ele alınır.
+                </div>
+              </details>
+
+              <details class="faq-item">
+                <summary>
+                  <span>Çalışma saatleriniz ve Zeno İş Merkezi ulaşımı nasıldır?</span>
+                  <svg class="faq-chevron" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </summary>
+                <div class="faq-body">
+                  Pazartesi’den Cumartesi’ye <span class="tabular">09:00 – 21:00</span> saatleri arasında randevu ile hizmet veriyoruz (Pazar kapalıdır). Merkezimiz Ertuğrulgazi Mah., Damlalar Sk. No:28/63 Zeno İş Merkezi içindedir.
+                </div>
+              </details>
+            </div>
+          </div>
+
+          <div id="konum" class="location-card" data-anim="location-card">
+            <div class="location-inner">
+              <span class="eyebrow">Konum &amp; Çalışma Saatleri</span>
+              <h2 class="section-title" style="font-size:1.45rem;">Tepebaşı / Eskişehir Merkez</h2>
+
+              <p class="address-block" id="clinicAddress">
+                Ertuğrulgazi Mah., Damlalar Sk. No:28/63 Zeno İş Merkezi, 26005 Tepebaşı/Eskişehir
+              </p>
+
+              <div class="hours-table tabular">
+                <div class="hours-row">
+                  <span>Pazartesi – Cumartesi</span>
+                  <strong>09:00 – 21:00</strong>
+                </div>
+                <div class="hours-row">
+                  <span>Pazar</span>
+                  <span class="hours-closed">Kapalı</span>
+                </div>
+                <div class="hours-row">
+                  <span>Telefon / WhatsApp</span>
+                  <strong>+90 541 104 92 85</strong>
+                </div>
+              </div>
+
+              <div class="location-actions">
+                <button type="button" class="copy-btn" id="copyAddressBtn" data-copied="false">
+                  <span class="icon-swap" aria-hidden="true">
+                    <svg class="icon-default" width="18" height="18" viewBox="0 0 24 24" fill="none">
+                      <rect x="9" y="9" width="11" height="11" rx="2.5" stroke="currentColor" stroke-width="1.9"/>
+                      <path d="M5 15H4.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5V5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+                    </svg>
+                    <svg class="icon-active" width="18" height="18" viewBox="0 0 24 24" fill="none">
+                      <path d="m5 12 4.5 4.5L19 7" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                  <span id="copyBtnText">Adresi Kopyala</span>
+                </button>
+
+                <a class="btn-primary" href="https://www.google.com/maps?cid=76811283955662964" target="_blank" rel="noopener noreferrer">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 21s6.5-5.6 6.5-11.2A6.5 6.5 0 1 0 5.5 9.8C5.5 15.4 12 21 12 21Z" stroke="currentColor" stroke-width="2"/>
+                    <circle cx="12" cy="9.8" r="2.2" stroke="currentColor" stroke-width="2"/>
+                  </svg>
+                  Haritada Aç
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong style="color:var(--ink);">Fzt. Bayram Özer Fizyoterapi ve Yaşam Merkezi</strong>
+          <div>Ertuğrulgazi Mah., Damlalar Sk. No:28/63 Zeno İş Merkezi, 26005 Tepebaşı/Eskişehir</div>
+        </div>
+        <div class="footer-links">
+          <a href="https://wa.me/905411049285" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a href="https://www.instagram.com/fztbayramozer/" target="_blank" rel="noopener noreferrer">Instagram (@fztbayramozer)</a>
+          <a href="https://www.google.com/maps?cid=76811283955662964" target="_blank" rel="noopener noreferrer">Google Haritalar</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Sticky Mobile Thumb-Zone Bar -->
+  <div class="mobile-sticky-bar" aria-label="Hızlı İletişim">
+    <a class="btn-ghost tabular" href="tel:+905411049285" style="padding-inline:12px; font-size:0.86rem;">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M5.5 4h3l1.5 4-2 1.5a12.5 12.5 0 0 0 6.5 6.5L16 14l4 1.5v3a1.5 1.5 0 0 1-1.6 1.5A15.4 15.4 0 0 1 4 5.6 1.5 1.5 0 0 1 5.5 4Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+      </svg>
+      Hemen Ara
+    </a>
+    <a class="btn-wa" href="https://wa.me/905411049285?text=Merhaba%2C%20Fzt.%20Bayram%20%C3%96zer%20ile%20randevu%20almak%20istiyorum." target="_blank" rel="noopener noreferrer" style="padding-inline:12px; font-size:0.86rem;">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 21a9 9 0 1 0-7.7-4.3L3 21l4.4-1.2A8.96 8.96 0 0 0 12 21Z" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round"/>
+      </svg>
+      WhatsApp Randevu
+    </a>
+  </div>
+
+  <script>
+    (function () {
+      const PROTOCOLS = [
+        {
+          tag: "01 / Omurga",
+          label: "OMURGA SAĞLIĞI REHABİLİTASYONU",
+          title: "Bel, Boyun Fıtığı ve Sinir Sıkışması",
+          desc: "Omurga eklem hareketliliğini manuel terapiyle rahatlatır, duruş ve yük dağılımını bütüncül olarak düzenleriz.",
+          symptoms: ["Bel & Boyun Fıtığı", "Siyatik & Sinir Sıkışması", "Duruş & Yürüyüş Bozuklukları"],
+          focusTitle: "Odak Teknik",
+          focusText: "Osteopatik Manuel Terapi & Mobilizasyon",
+          goalTitle: "Hedeflenen Kazanım",
+          goalText: "Baskı azaltma ve ağrısız eklem açıklığı",
+          ctaLabel: "Omurga & Fıtık İçin WhatsApp Randevu",
+          waMsg: "Merhaba, omurga ve bel/boyun ağrısı için ön değerlendirme randevusu almak istiyorum."
+        },
+        {
+          tag: "02 / Çene (TME)",
+          label: "ÇENE PROBLEMLERİ (TME) TERAPİSİ",
+          title: "Çene Eklemi, Diş Sıkma ve Baş Ağrısı",
+          desc: "Çene eklemi (TME), çiğneme kasları ve üst servikal omurgayı birlikte değerlendirerek gerilimi ve kilitlenmeyi azaltırız.",
+          symptoms: ["Çene Eklemi (TME)", "Migren / Kronik Baş Ağrısı", "Boyun-Çene Gerilimi"],
+          focusTitle: "Odak Teknik",
+          focusText: "TME Eklem Mobilizasyonu & Kraniyoservikal Terapi",
+          goalTitle: "Hedeflenen Kazanım",
+          goalText: "Rahat ağız açıklığı ve baş ağrısı sıklığında azalma",
+          ctaLabel: "Çene (TME) İçin WhatsApp Randevu",
+          waMsg: "Merhaba, çene problemi (TME) ve baş ağrısı için ön değerlendirme randevusu almak istiyorum."
+        },
+        {
+          tag: "03 / Visseral",
+          label: "VİSSERAL OSTEOPATİ",
+          title: "İç Organ Fasyası ve Gövde Dengesi",
+          desc: "Diyafram ve iç organ çevresi fasya kısıtlılıklarının bel, sırt ve duruşa yansıyan etkilerini nazik manuel tekniklerle çözeriz.",
+          symptoms: ["Visseral Fasya Gerginliği", "Tekrarlayan Sırt & Bel Ağrısı", "Diyafram & Nefes Kısıtı"],
+          focusTitle: "Odak Teknik",
+          focusText: "Nazik Visseral Mobilizasyon & Diyafram Dengesi",
+          goalTitle: "Hedeflenen Kazanım",
+          goalText: "Gövde esnekliği ve bütüncül fasya rahatlaması",
+          ctaLabel: "Visseral Osteopati İçin Randevu",
+          waMsg: "Merhaba, visseral osteopati değerlendirmesi için randevu almak istiyorum."
+        },
+        {
+          tag: "04 / Omuz & Spor",
+          label: "OMUZ & SPOR REHABİLİTASYONU",
+          title: "Donuk Omuz, Sıkışma ve Ön Çapraz Bağ",
+          desc: "Omuz kapsül kısıtlılıkları ile spor sonrası ön çapraz bağ rehabilitasyonunda güvenli güç ve hareket açıklığı kazandırırız.",
+          symptoms: ["Donuk Omuz & Sıkışma", "Ön Çapraz Bağ Rehabilitasyonu", "Spor Yaralanmaları"],
+          focusTitle: "Odak Teknik",
+          focusText: "Manuel Eklem Açma & Progresif Yüklenme",
+          goalTitle: "Hedeflenen Kazanım",
+          goalText: "Ağrısız kol/diz hareketi ve spora güvenli dönüş",
+          ctaLabel: "Omuz & Spor İçin WhatsApp Randevu",
+          waMsg: "Merhaba, donuk omuz veya spor yaralanması rehabilitasyonu için randevu almak istiyorum."
+        }
+      ];
+
+      const STEPS = [
+        {
+          num: "AŞAMA 01 / 03",
+          title: "Bütüncül Postür ve Ağrı Kaynağı Analizi",
+          desc: "İlk görüşmede şikayetin yalnızca hissedildiği bölge değil; omurga, çene (TME), yürüyüş paterni ve fasya zincirleri kapsamlı testlerle incelenir.",
+          bullets: [
+            "Ayrıntılı klinik öykü ve hareket açıklığı ölçümü",
+            "Sinir gerimi, eklem blokajı ve duruş dengesi kontrolü",
+            "Şeffaf seans planı ve beklenti paylaşımı"
+          ]
+        },
+        {
+          num: "AŞAMA 02 / 03",
+          title: "Kişiye Özel Manuel & Osteopatik Uygulama",
+          desc: "Tespit edilen mekanik kısıtlılığa göre manuel terapi, osteopatik manuel terapi, TME veya visseral teknikler tek seans bütünlüğünde uygulanır.",
+          bullets: [
+            "Hedefe yönelik el ile eklem ve yumuşak doku mobilizasyonu",
+            "Ağrı eşiğine saygılı, kontrollü ve güvenli uygulama",
+            "Seans içinde anlık hareket ve rahatlama kontrolü"
+          ]
+        },
+        {
+          num: "AŞAMA 03 / 03",
+          title: "Koruyucu Egzersiz & Günlük Yaşam Takibi",
+          desc: "Kazanılan hareket açıklığının kalıcı olması için iş ve ev rutininize uyan sade egzersizler ve ergonomik önerilerle süreç desteklenir.",
+          bullets: [
+            "Kısa, uygulanabilir ev egzersizi reçetesi",
+            "Masa başı, uyku ve spor yüklenmesi düzenlemeleri",
+            "İyileşme hızına göre esnek kontrol planı"
+          ]
+        }
+      ];
+
+      let currentTab = 0;
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      const svgNodes = document.querySelectorAll(".svg-node");
+      const panelEl = document.getElementById("protocolPanel");
+      const activeTagEl = document.getElementById("anatomyActiveTag");
+      const stageLabel = document.getElementById("stageLabel");
+      const stageTitle = document.getElementById("stageTitle");
+      const stageDesc = document.getElementById("stageDesc");
+      const symptomList = document.getElementById("symptomList");
+      const stageFocusTitle = document.getElementById("stageFocusTitle");
+      const stageFocusText = document.getElementById("stageFocusText");
+      const stageGoalTitle = document.getElementById("stageGoalTitle");
+      const stageGoalText = document.getElementById("stageGoalText");
+      const widgetWaCta = document.getElementById("widgetWaCta");
+      const widgetWaLabel = document.getElementById("widgetWaLabel");
+
+      function selectProtocol(nextIdx) {
+        if (nextIdx === currentTab) return;
+        const dir = nextIdx > currentTab ? "next" : "prev";
+        currentTab = nextIdx;
+        const item = PROTOCOLS[nextIdx];
+
+        tabBtns.forEach((btn, i) => btn.setAttribute("aria-selected", i === nextIdx ? "true" : "false"));
+        svgNodes.forEach((node, i) => node.setAttribute("aria-pressed", i === nextIdx ? "true" : "false"));
+
+        panelEl.classList.remove("dir-next", "dir-prev");
+        void panelEl.offsetWidth;
+        panelEl.classList.add(dir === "next" ? "dir-next" : "dir-prev");
+
+        activeTagEl.textContent = item.tag;
+        stageLabel.textContent = item.label;
+        stageTitle.textContent = item.title;
+        stageDesc.textContent = item.desc;
+        symptomList.innerHTML = item.symptoms.map(function (s) {
+          return '<span class="symptom-chip">' + s + "</span>";
+        }).join("");
+        stageFocusTitle.textContent = item.focusTitle;
+        stageFocusText.textContent = item.focusText;
+        stageGoalTitle.textContent = item.goalTitle;
+        stageGoalText.textContent = item.goalText;
+        widgetWaLabel.textContent = item.ctaLabel;
+        widgetWaCta.href = "https://wa.me/905411049285?text=" + encodeURIComponent(item.waMsg);
+      }
+
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          selectProtocol(Number(btn.getAttribute("data-tab")));
+        });
+      });
+
+      svgNodes.forEach(function (node) {
+        node.addEventListener("click", function () {
+          selectProtocol(Number(node.getAttribute("data-node")));
+        });
+        node.addEventListener("keydown", function (e) {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            selectProtocol(Number(node.getAttribute("data-node")));
+          }
+        });
+      });
+
+      // 3-Step Directional Process
+      let currentStep = 0;
+      const stepPills = document.querySelectorAll(".step-pill");
+      const stepContent = document.getElementById("stepContent");
+      const stepNum = document.getElementById("stepNum");
+      const stepTitle = document.getElementById("stepTitle");
+      const stepDesc = document.getElementById("stepDesc");
+      const stepBullets = document.getElementById("stepBullets");
+      const stepCounter = document.getElementById("stepCounter");
+      const stepPrev = document.getElementById("stepPrev");
+      const stepNext = document.getElementById("stepNext");
+
+      function renderStep(idx, dir) {
+        const s = STEPS[idx];
+        stepPills.forEach((pill, i) => pill.setAttribute("aria-selected", i === idx ? "true" : "false"));
+        stepContent.classList.remove("dir-next", "dir-prev");
+        void stepContent.offsetWidth;
+        if (dir === "next") stepContent.classList.add("dir-next");
+        if (dir === "prev") stepContent.classList.add("dir-prev");
+
+        stepNum.textContent = s.num;
+        stepTitle.textContent = s.title;
+        stepDesc.textContent = s.desc;
+        stepBullets.innerHTML = s.bullets.map(function (b) {
+          return '<li><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="m5 12 4.5 4.5L19 7" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg><span>' + b + "</span></li>";
+        }).join("");
+        stepCounter.textContent = (idx + 1) + " / " + STEPS.length;
+      }
+
+      stepPills.forEach(function (pill) {
+        pill.addEventListener("click", function () {
+          const nextIdx = Number(pill.getAttribute("data-step"));
+          if (nextIdx === currentStep) return;
+          const dir = nextIdx > currentStep ? "next" : "prev";
+          currentStep = nextIdx;
+          renderStep(nextIdx, dir);
+        });
+      });
+
+      stepPrev.addEventListener("click", function () {
+        const nextIdx = (currentStep - 1 + STEPS.length) % STEPS.length;
+        currentStep = nextIdx;
+        renderStep(nextIdx, "prev");
+      });
+
+      stepNext.addEventListener("click", function () {
+        const nextIdx = (currentStep + 1) % STEPS.length;
+        currentStep = nextIdx;
+        renderStep(nextIdx, "next");
+      });
+
+      // 1-Tap Copy Address with Blurred Icon Swap + Fallback
+      const copyBtn = document.getElementById("copyAddressBtn");
+      const copyBtnText = document.getElementById("copyBtnText");
+      const addressText = "Ertuğrulgazi Mah., Damlalar Sk. No:28/63 Zeno İş Merkezi, 26005 Tepebaşı/Eskişehir";
+      let copyTimer = null;
+
+      function markCopied() {
+        copyBtn.setAttribute("data-copied", "true");
+        copyBtnText.textContent = "Adres Kopyalandı";
+        if (copyTimer) clearTimeout(copyTimer);
+        copyTimer = setTimeout(function () {
+          copyBtn.setAttribute("data-copied", "false");
+          copyBtnText.textContent = "Adresi Kopyala";
+        }, 2400);
+      }
+
+      function fallbackCopy(text) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          markCopied();
+        } catch (err) {
+          copyBtnText.textContent = "Kopyalama hazır";
+        }
+        document.body.removeChild(ta);
+      }
+
+      copyBtn.addEventListener("click", function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(addressText).then(markCopied).catch(function () {
+            fallbackCopy(addressText);
+          });
+        } else {
+          fallbackCopy(addressText);
+        }
+      });
+    })();
+  </script>
+
+  <!-- ANIMATION_PLAN: {
+    "stage": "preview_v2",
+    "target_stage2": "approved_production",
+    "principles": ["gpu_only_transform_opacity", "prefers_reduced_motion_safe", "directional_steppers", "doherty_threshold_under_300ms"],
+    "hooks": {
+      "header": { "selector": "[data-anim='header']", "motion": "scroll-linked opacity/backdrop polish without layout shift" },
+      "trust-pill": { "selector": "[data-anim='trust-pill']", "motion": "45ms staggered entrance opacity 0->1 + scale(0.97)->1" },
+      "hero-title": { "selector": "[data-anim='hero-title']", "motion": "choreographed reveal translateY(8px)->0 + .serif-accent::after gold rule scaleX(0->1) sweep" },
+      "hero-cta": { "selector": "[data-anim='hero-cta']", "motion": "settle opacity + scale(0.97)->1 after headline, 150ms active press scale(0.97)" },
+      "anatomy-dossier": { "selector": "[data-anim='anatomy-dossier']", "motion": "1D horizontal tab rail translateX indicator glide + directional +/-14px drawer panel slide + SVG hotspot ring scale(0.95->1.18)" },
+      "trust-strip": { "selector": "[data-anim='trust-strip']", "motion": "scroll-into-view stagger 55ms per KPI cell (opacity + translateY 6px->0)" },
+      "pillar-card": { "selector": "[data-anim='pillar-card']", "motion": "staggered entrance + GPU hover lift translateY(-2px)" },
+      "areas-strip": { "selector": "[data-anim='areas-strip']", "motion": "horizontal track flick momentum with bounce:0 overscroll resistance on mobile" },
+      "specialist-card": { "selector": "[data-anim='specialist-card']", "motion": "reveal opacity + scale(0.97)->1 on scroll entry" },
+      "session-stepper": { "selector": "[data-anim='session-stepper']", "motion": "directional translateX(±14px) panel slide + bullet stagger (45ms) on step change" },
+      "faq-location": { "selector": "[data-anim='faq-location']", "motion": "accordion block-size allow-keywords + section reveal opacity + translateY(6px)->0" },
+      "location-card": { "selector": "[data-anim='location-card']", "motion": "blurred filter(4px) icon-swap on 1-tap address copy + tactile scale(0.97) press" }
+    }
+  } -->
+</body>
+</html>

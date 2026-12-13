@@ -1,0 +1,1009 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>FAST-DENT | Karabağlar, İzmir Diş Kliniği</title>
+  <meta name="description" content="FAST-DENT Diş Kliniği: Karabağlar Yeşilyurt'ta implant, şeffaf plak, kanal tedavisi ve estetik diş hekimliği.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- ANIMATION_PLAN: {"tier":"stage1_preview","engine":"single_raf_gpu","hooks":{"scroll-progress":"2px top cobalt hairline scaleX(0..1)","hero-frame":"architectural frame subtle scale 1.0->1.04 on scroll","clinic-showcase":"paired showcase photos gentle parallax","triage-flow":"segmented treatment & urgency state updating wa.me link","faq-accordion":"interpolate-size allow-keywords smooth disclosure","footer-stage":"1-tap address copy with blur(4px) icon swap"},"reducedMotion":"prefers-reduced-motion disables scroll parallax and smooth scroll" } -->
+  <style>
+    :root {
+      interpolate-size: allow-keywords;
+      --bg: #EFF3F7;
+      --bg: oklch(0.96 0.008 245);
+      --surface: #E4EAF1;
+      --surface: oklch(0.93 0.012 245);
+      --ink: #102136;
+      --ink: oklch(0.24 0.045 252);
+      --ink-muted: #41546B;
+      --ink-muted: oklch(0.43 0.035 252);
+      --accent: #1D4E9E;
+      --accent: oklch(0.44 0.13 258);
+      --accent-hover: #173E7E;
+      --accent-hover: oklch(0.38 0.125 258);
+      --coral-index: #D9683B;
+      --coral-index: oklch(0.62 0.14 38);
+      --border: rgb(16 33 54 / 0.12);
+      --border-strong: rgb(16 33 54 / 0.24);
+      --shadow-card: 0 1px 2px rgb(16 33 54 / 0.06), 0 12px 26px -6px rgb(16 33 54 / 0.08);
+      --font-display: 'Instrument Sans', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --text-heading: clamp(1.75rem, 3vw, 2.5rem);
+      --text-body: 1rem;
+      --text-sm: 0.9375rem;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      background: var(--bg);
+      color: var(--ink);
+    }
+
+    body {
+      margin: 0;
+      overflow-x: clip;
+      font-family: var(--font-body);
+      font-size: var(--text-body);
+      line-height: 1.6;
+      color: var(--ink);
+      background: var(--bg);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--accent);
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    /* Navbar C: Crisp Corner-Index Bar */
+    .corner-nav {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgb(239 243 247 / 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.375rem;
+      letter-spacing: -0.03em;
+      text-decoration: none;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-mark {
+      width: 10px;
+      height: 10px;
+      background: var(--coral-index);
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--ink-muted);
+      text-decoration: none;
+      transition: color 160ms var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+    }
+
+    .nav-index-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 8px 18px;
+      border-radius: 3px;
+      background: var(--ink);
+      color: var(--bg);
+      font-family: var(--font-display);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: scale 150ms ease-out, background-color 160ms var(--ease-out);
+    }
+
+    .nav-index-cta:hover {
+      background: var(--accent);
+    }
+
+    .nav-index-cta:active,
+    .btn-primary:active,
+    .seg-btn:active,
+    .copy-btn:active {
+      scale: 0.97;
+    }
+
+    /* Hero C: Architectural Hairline-Frame */
+    .hero {
+      min-height: 100dvh;
+      overflow-x: clip;
+      padding: clamp(24px, 4vw, 44px) 24px 52px;
+      background: var(--bg);
+    }
+
+    .arch-frame {
+      max-width: 1280px;
+      margin: 0 auto;
+      border: 1px solid var(--border);
+      padding: clamp(24px, 4vw, 48px);
+      background: linear-gradient(180deg in oklch, oklch(0.975 0.006 245) 0%, oklch(0.945 0.010 245) 100%);
+      position: relative;
+    }
+
+    .arch-frame::before,
+    .arch-frame::after {
+      content: "";
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-color: var(--coral-index);
+      border-style: solid;
+      pointer-events: none;
+    }
+
+    .arch-frame::before {
+      top: -1px;
+      left: -1px;
+      border-width: 2px 0 0 2px;
+    }
+
+    .arch-frame::after {
+      bottom: -1px;
+      right: -1px;
+      border-width: 0 2px 2px 0;
+    }
+
+    .hero-top {
+      max-width: 960px;
+      margin-bottom: clamp(24px, 3.5vw, 36px);
+    }
+
+    .trust-line {
+      margin: 0 0 14px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero h1 {
+      margin: 0 0 16px;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: clamp(2.4rem, 5.4vw, 4.5rem);
+      line-height: 1.15;
+      letter-spacing: -0.035em;
+      text-wrap: balance;
+      color: var(--ink);
+    }
+
+    .hero-lead-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .hero-sub {
+      margin: 0;
+      max-width: 56ch;
+      color: var(--ink-muted);
+      text-wrap: pretty;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 12px 24px;
+      border-radius: 3px;
+      background: var(--accent);
+      color: #EFF3F7;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: var(--text-body);
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: scale 150ms ease-out, background-color 160ms var(--ease-out);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+    }
+
+    .hero-stage {
+      border: 1px solid var(--border);
+      overflow: hidden;
+      background: var(--surface);
+      aspect-ratio: 16 / 9;
+      max-height: 58dvh;
+    }
+
+    .hero-stage img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 45%;
+      will-change: transform;
+    }
+
+    /* Sections */
+    .section {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: clamp(56px, 7vw, 92px) 24px;
+      scroll-margin-top: 84px;
+    }
+
+    .section-divider {
+      border-top: 1px solid var(--border);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 32px;
+      align-items: end;
+      margin-bottom: 40px;
+    }
+
+    h2 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: var(--text-heading);
+      line-height: 1.16;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+    }
+
+    .section-intro {
+      margin: 0;
+      max-width: 56ch;
+      color: var(--ink-muted);
+      text-wrap: pretty;
+    }
+
+    /* Showcase Grid */
+    .clinic-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .photo-stack {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+    }
+
+    .photo-frame {
+      margin: 0;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    .photo-frame img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      will-change: transform;
+    }
+
+    .photo-frame figcaption {
+      padding: 14px 16px;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+    }
+
+    .treatment-list {
+      border-top: 1px solid var(--border-strong);
+    }
+
+    .treatment-row {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .treatment-row h3 {
+      margin: 0 0 6px;
+      font-family: var(--font-display);
+      font-size: var(--text-body);
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .treatment-row p {
+      margin: 0;
+      color: var(--ink-muted);
+      text-wrap: pretty;
+    }
+
+    /* Interactive Triage */
+    .triage-shell {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      padding: clamp(24px, 4vw, 44px);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+
+    .triage-group + .triage-group {
+      margin-top: 26px;
+    }
+
+    .triage-label {
+      display: block;
+      margin-bottom: 12px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .segmented {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 6px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+
+    .seg-btn {
+      min-height: 48px;
+      padding: 10px 16px;
+      border: 0;
+      border-radius: 2px;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: scale 150ms ease-out, background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+    }
+
+    .seg-btn[aria-pressed="true"] {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .triage-summary {
+      padding: 28px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .triage-summary h3 {
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-size: 1.375rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    .triage-summary p {
+      margin: 0;
+      color: var(--ink-muted);
+      text-wrap: pretty;
+    }
+
+    /* FAQ */
+    .faq-list {
+      max-width: 820px;
+      border-top: 1px solid var(--border-strong);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border);
+    }
+
+    .faq-item summary {
+      min-height: 48px;
+      padding: 18px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+      touch-action: manipulation;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary svg {
+      flex-shrink: 0;
+      transition: transform 220ms var(--ease-out);
+    }
+
+    .faq-item[open] summary svg {
+      transform: rotate(45deg);
+    }
+
+    .faq-item::details-content {
+      block-size: 0;
+      opacity: 0;
+      overflow: hidden;
+      content-visibility: allow-discrete;
+      transition: block-size 240ms var(--ease-out), opacity 220ms var(--ease-out), content-visibility 240ms allow-discrete;
+    }
+
+    .faq-item[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+
+    .faq-body {
+      padding: 0 0 20px;
+      color: var(--ink-muted);
+      text-wrap: pretty;
+    }
+
+    /* Contact & Footer */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 32px;
+      padding-bottom: 36px;
+    }
+
+    .contact-block h3 {
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-size: var(--text-sm);
+      font-weight: 700;
+    }
+
+    .contact-block p {
+      margin: 0 0 14px;
+      color: var(--ink-muted);
+      text-wrap: pretty;
+    }
+
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 10px 18px;
+      border-radius: 3px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: scale 150ms ease-out, border-color 160ms var(--ease-out);
+    }
+
+    .copy-btn:hover {
+      border-color: var(--ink);
+    }
+
+    .icon-swap {
+      position: relative;
+      width: 18px;
+      height: 18px;
+      display: inline-block;
+    }
+
+    .icon-swap svg {
+      position: absolute;
+      inset: 0;
+      transition: opacity 200ms ease, transform 200ms ease, filter 200ms ease;
+    }
+
+    .icon-swap .icon-active {
+      opacity: 0;
+      transform: scale(0.85);
+      filter: blur(4px);
+    }
+
+    [data-copied="true"] .icon-swap .icon-default {
+      opacity: 0;
+      transform: scale(0.85);
+      filter: blur(4px);
+    }
+
+    [data-copied="true"] .icon-swap .icon-active {
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0);
+    }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 24px 40px;
+    }
+
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      font-size: var(--text-sm);
+      color: var(--ink-muted);
+    }
+
+    .mobile-bar {
+      display: none;
+    }
+
+    @media (max-width: 900px) {
+      .nav-links {
+        display: none;
+      }
+
+      .section-head,
+      .clinic-grid,
+      .triage-shell,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .photo-stack {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding-bottom: 84px;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 18px 16px 36px;
+      }
+
+      .arch-frame {
+        padding: 20px;
+      }
+
+      .hero-stage {
+        aspect-ratio: 4 / 3;
+        max-height: 46dvh;
+      }
+
+      .mobile-bar {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 50;
+        display: grid;
+        grid-template-columns: 1.35fr 0.65fr;
+        gap: 10px;
+        padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+        background: rgb(239 243 247 / 0.94);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-top: 1px solid var(--border);
+      }
+
+      .mobile-bar a {
+        min-height: 48px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 3px;
+        font-family: var(--font-display);
+        font-size: var(--text-sm);
+        font-weight: 600;
+        text-decoration: none;
+        touch-action: manipulation;
+      }
+
+      .mobile-bar .mob-wa {
+        background: var(--accent);
+        color: #EFF3F7;
+      }
+
+      .mobile-bar .mob-map {
+        background: var(--surface);
+        color: var(--ink);
+        border: 1px solid var(--border-strong);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .hero-stage img,
+      .photo-frame img,
+      .scroll-progress {
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" data-anim="scroll-progress" aria-hidden="true"></div>
+
+  <header class="corner-nav">
+    <div class="nav-inner">
+      <a class="brand-wordmark" href="#top"><span class="brand-mark" aria-hidden="true"></span>FAST-DENT</a>
+      <nav class="nav-links" aria-label="Ana menü">
+        <a href="#tedaviler">Tedaviler</a>
+        <a href="#degerlendirme">Ön Değerlendirme</a>
+        <a href="#sss">Sorular</a>
+        <a href="#iletisim">Konum</a>
+      </nav>
+      <a class="nav-index-cta" href="https://wa.me/905423535866" target="_blank" rel="noopener noreferrer">WhatsApp Randevu</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="arch-frame">
+        <div class="hero-top">
+          <p class="trust-line">Karabağlar, İzmir · 4.7★ (83 Google yorumu)</p>
+          <h1>Hızlı Teşhis, Kalıcı Gülüş ve Konforlu Diş Tedavisi</h1>
+          <div class="hero-lead-row">
+            <p class="hero-sub">Karabağlar Yeşilyurt kliniğimizde ağrısız kanal, implant, zirkonyum ve şeffaf plak planlamasını aynı gün başlatıyoruz.</p>
+            <a class="btn-primary" href="https://wa.me/905423535866" target="_blank" rel="noopener noreferrer">
+              WhatsApp ile Randevu Al
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-stage" data-anim="hero-frame">
+          <img src="assets/hero.jpg" alt="FAST-DENT Diş Kliniği tedavi odası ve modern diş üniti" decoding="sync" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-divider" id="tedaviler" data-anim="clinic-showcase">
+      <div class="section-head">
+        <h2>Öngörülebilir Planlama, Ağrısız Klinik Deneyim</h2>
+        <p class="section-intro">Her hastamız için dijital görüntüleme sonrası net tedavi takvimi ve şeffaf süreç bilgisi sunuyoruz.</p>
+      </div>
+
+      <div class="clinic-grid">
+        <div class="photo-stack">
+          <figure class="photo-frame">
+            <img src="assets/showcase-1.jpg" alt="Tedavi sonrası aynada gülüşünü inceleyen mutlu hasta" decoding="sync" data-parallax="12">
+            <figcaption>Hasta memnuniyeti odaklı estetik ve fonksiyonel restorasyonlar</figcaption>
+          </figure>
+          <figure class="photo-frame">
+            <img src="assets/showcase-2.jpg" alt="Şeffaf plak ortodonti uygulaması" decoding="sync" data-parallax="-10">
+            <figcaption>Telsiz, günlük yaşama uyumlu şeffaf plak ortodonti çözümleri</figcaption>
+          </figure>
+        </div>
+
+        <div class="treatment-list">
+          <div class="treatment-row">
+            <h3>İmplant &amp; Sabit Protez</h3>
+            <p>Eksik dişler için kemik yapısına uygun implant planlaması ve doğal görünümlü zirkonyum kaplamalar.</p>
+          </div>
+          <div class="treatment-row">
+            <h3>Şeffaf Plak &amp; Ortodonti</h3>
+            <p>Konuşmayı ve gülüşü bozmayan, çıkarılabilir şeffaf plaklarla kademeli diş hizalama.</p>
+          </div>
+          <div class="treatment-row">
+            <h3>Ağrısız Kanal Tedavisi</h3>
+            <p>Akut diş ağrılarında aynı gün lokal anestezi altında tek veya iki seansta kök kanal tedavisi.</p>
+          </div>
+          <div class="treatment-row">
+            <h3>Diş Taşı Temizliği &amp; Beyazlatma</h3>
+            <p>Diş eti sağlığını koruyan ultrasonik temizlik ve klinik tipi güvenli ton açma uygulamaları.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-divider" id="degerlendirme" data-anim="triage-flow">
+      <div class="section-head">
+        <h2>Tedavi Alanı ve Aciliyet Ön Değerlendirmesi</h2>
+        <p class="section-intro">İhtiyacınızı seçin; WhatsApp üzerinden doğrudan size özel hazırlanmış ön bilgi mesajıyla randevu alın.</p>
+      </div>
+
+      <div class="triage-shell">
+        <div>
+          <div class="triage-group">
+            <span class="triage-label">Tedavi Alanı</span>
+            <div class="segmented" role="group" aria-label="Tedavi Alanı">
+              <button type="button" class="seg-btn" data-treat="İmplant / Protez" aria-pressed="true">İmplant / Protez</button>
+              <button type="button" class="seg-btn" data-treat="Şeffaf Plak" aria-pressed="false">Şeffaf Plak</button>
+              <button type="button" class="seg-btn" data-treat="Ağrı / Kanal" aria-pressed="false">Ağrı / Kanal</button>
+              <button type="button" class="seg-btn" data-treat="Diş Beyazlatma" aria-pressed="false">Diş Beyazlatma</button>
+            </div>
+          </div>
+
+          <div class="triage-group">
+            <span class="triage-label">Aciliyet Durumu</span>
+            <div class="segmented" role="group" aria-label="Aciliyet Durumu">
+              <button type="button" class="seg-btn" data-urgency="Bugün / Acil" aria-pressed="true">Bugün / Acil</button>
+              <button type="button" class="seg-btn" data-urgency="Bu Hafta Muayene" aria-pressed="false">Bu Hafta Muayene</button>
+              <button type="button" class="seg-btn" data-urgency="Bilgi &amp; Planlama" aria-pressed="false">Bilgi &amp; Planlama</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="triage-summary">
+          <div>
+            <h3 id="triage-title">İmplant / Protez · Bugün / Acil</h3>
+            <p id="triage-desc">FAST-DENT ekibimiz seçtiğiniz tedavi alanı için aynı gün ilk müsait muayene saatini WhatsApp üzerinden paylaşacaktır.</p>
+          </div>
+
+          <a id="triage-wa" class="btn-primary" href="https://wa.me/905423535866?text=Merhaba%20FAST-DENT%2C%20%C4%B0mplant%20%2F%20Protez%20%28Bug%C3%BCn%20%2F%20Acil%29%20i%C3%A7in%20randevu%20almak%20istiyorum." target="_blank" rel="noopener noreferrer">
+            Seçimle WhatsApp’tan Yaz
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-divider" id="sss" data-anim="faq-accordion">
+      <div class="section-head">
+        <h2>Sıkça Sorulan Sorular</h2>
+        <p class="section-intro">Yeşilyurt kliniğimize gelmeden önce bilmeniz gereken temel detaylar.</p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>
+            Diş ağrısı için aynı gün randevu bulabilir miyim?
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </summary>
+          <div class="faq-body">Evet, akut ağrı ve acil müdahale gerektiren durumlar için günlük randevu planımızda öncelikli aralıklar ayırıyoruz. WhatsApp üzerinden hızlıca saat teyidi alabilirsiniz.</div>
+        </details>
+        <details class="faq-item">
+          <summary>
+            Cumartesi günleri kliniğiniz açık mı?
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </summary>
+          <div class="faq-body">Evet, FAST-DENT Pazartesi’den Cumartesi’ye 09:00–19:30 saatleri arasında hizmet vermektedir. Pazar günleri kapalıdır.</div>
+        </details>
+        <details class="faq-item">
+          <summary>
+            İlk muayenede tedavi planı ve süre bilgisi veriliyor mu?
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </summary>
+          <div class="faq-body">Muayene sonrasında gereken işlemler, alternatif materyal seçenekleri ve tahmini seans takvimi net şekilde paylaşılır.</div>
+        </details>
+      </div>
+    </section>
+
+    <section class="section section-divider" id="iletisim" data-anim="footer-stage">
+      <div class="section-head">
+        <h2>FAST-DENT Karabağlar Kliniği</h2>
+        <p class="section-intro">Yeşilyurt Polat Caddesi üzerindeki kliniğimize toplu taşıma ve özel araçla kolayca ulaşabilirsiniz.</p>
+      </div>
+
+      <div class="contact-grid">
+        <div class="contact-block">
+          <h3>Adres</h3>
+          <p id="clinic-address">Vatan, Polat Cd. No:72 Yeşilyurt, 35000 Karabağlar/İzmir</p>
+          <button type="button" class="copy-btn" id="copy-address-btn" data-copied="false">
+            <span class="icon-swap" aria-hidden="true">
+              <svg class="icon-default" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <svg class="icon-active" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            </span>
+            <span id="copy-label">Adresi Kopyala</span>
+          </button>
+          <div>
+            <a class="text-link" href="https://maps.google.com/?cid=16702124040727389930" target="_blank" rel="noopener noreferrer">Google Haritalar’da Aç</a>
+          </div>
+        </div>
+
+        <div class="contact-block">
+          <h3>Çalışma Saatleri</h3>
+          <p class="tabular">Pazartesi - Cumartesi: 09:00–19:30<br>Pazar: Kapalı</p>
+        </div>
+
+        <div class="contact-block">
+          <h3>İletişim</h3>
+          <p class="tabular">
+            WhatsApp &amp; Telefon: <a href="https://wa.me/905423535866" target="_blank" rel="noopener noreferrer">0542 353 58 66</a><br>
+            Instagram: @izmir_fast_dent
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>FAST-DENT · Karabağlar, İzmir</span>
+      <span class="tabular">0542 353 58 66</span>
+    </div>
+  </footer>
+
+  <div class="mobile-bar">
+    <a class="mob-wa" href="https://wa.me/905423535866" target="_blank" rel="noopener noreferrer">WhatsApp Randevu</a>
+    <a class="mob-map" href="https://maps.google.com/?cid=16702124040727389930" target="_blank" rel="noopener noreferrer">Yol Tarifi</a>
+  </div>
+
+  <script>
+    (function () {
+      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const progressBar = document.querySelector('[data-anim="scroll-progress"]');
+      const heroImg = document.querySelector('[data-anim="hero-frame"] img');
+      const parallaxImgs = document.querySelectorAll('[data-parallax]');
+
+      if (!reduced) {
+        let ticking = false;
+        const onScroll = () => {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(() => {
+            const doc = document.documentElement;
+            const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+            const p = Math.min(1, Math.max(0, window.scrollY / max));
+            if (progressBar) progressBar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+            if (heroImg) {
+              const s = 1 + Math.min(0.04, window.scrollY / 9500);
+              heroImg.style.transform = 'scale(' + s.toFixed(4) + ')';
+            }
+            parallaxImgs.forEach((img) => {
+              const rect = img.getBoundingClientRect();
+              const ratio = (window.innerHeight - rect.top) / (window.innerHeight + rect.height);
+              const clamped = Math.min(1, Math.max(0, ratio));
+              const shift = (clamped - 0.5) * parseFloat(img.dataset.parallax || '0');
+              img.style.transform = 'translate3d(0,' + shift.toFixed(1) + 'px,0)';
+            });
+            ticking = false;
+          });
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+      }
+
+      let selectedTreat = 'İmplant / Protez';
+      let selectedUrgency = 'Bugün / Acil';
+      const titleEl = document.getElementById('triage-title');
+      const descEl = document.getElementById('triage-desc');
+      const waEl = document.getElementById('triage-wa');
+
+      const updateTriage = () => {
+        titleEl.textContent = selectedTreat + ' · ' + selectedUrgency;
+        descEl.textContent = selectedUrgency === 'Bugün / Acil'
+          ? 'FAST-DENT ekibimiz ' + selectedTreat + ' için bugün ilk müsait muayene saatini WhatsApp üzerinden paylaşacaktır.'
+          : 'FAST-DENT ekibimiz ' + selectedTreat + ' (' + selectedUrgency + ') için uygun randevu seçeneklerini size iletecektir.';
+        const msg = 'Merhaba FAST-DENT, ' + selectedTreat + ' (' + selectedUrgency + ') için randevu almak istiyorum.';
+        waEl.href = 'https://wa.me/905423535866?text=' + encodeURIComponent(msg);
+      };
+
+      document.querySelectorAll('[data-treat]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-treat]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+          btn.setAttribute('aria-pressed', 'true');
+          selectedTreat = btn.dataset.treat;
+          updateTriage();
+        });
+      });
+
+      document.querySelectorAll('[data-urgency]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-urgency]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
+          btn.setAttribute('aria-pressed', 'true');
+          selectedUrgency = btn.dataset.urgency;
+          updateTriage();
+        });
+      });
+
+      const copyBtn = document.getElementById('copy-address-btn');
+      const copyLabel = document.getElementById('copy-label');
+      const addrText = document.getElementById('clinic-address').textContent.trim();
+      copyBtn.addEventListener('click', async () => {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(addrText);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = addrText;
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+          }
+          copyBtn.dataset.copied = 'true';
+          copyLabel.textContent = 'Adres Kopyalandı';
+          setTimeout(() => {
+            copyBtn.dataset.copied = 'false';
+            copyLabel.textContent = 'Adresi Kopyala';
+          }, 2200);
+        } catch (e) {}
+      });
+    })();
+  </script>
+</body>
+</html>

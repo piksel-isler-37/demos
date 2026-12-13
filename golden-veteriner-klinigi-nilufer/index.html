@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Golden Veteriner Kliniği | Nilüfer, Bursa</title>
+  <meta name="description" content="Nilüfer Beşevler'de Vet. Hek. Anıl Bazan yönetiminde Golden Veteriner Kliniği. Genel muayene, koruyucu aşılama, dahiliye, cerrahi, laboratuvar ve görüntüleme.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- ANIMATION_PLAN: {
+    "tier": "Stage 1",
+    "references": [
+      "scrolltide-ai-studio/patterns/drawn.md",
+      "scrolltide-ai-studio/patterns/reveals.md",
+      "scrolltide-ai-studio/house-style.md"
+    ],
+    "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "durationRangeMs": [140, 240],
+    "hooks": {
+      "hero-reveal": "Above-the-fold editorial reading plane entrance using GPU opacity and scale(0.97) -> 1 (240ms, cubic-bezier(0.22, 1, 0.36, 1)).",
+      "hero-photo": "Full-bleed daylight clinic photograph with directional OKLCH porcelain scrim and crisp GPU scale settle.",
+      "drawn-arch": "Precision architectural hairline SVG overlay (pathLength=1) drawing cleanly in 240ms per patterns/drawn.md.",
+      "section-reveal": "Quiet editorial section entrance per patterns/reveals.md using backwards keyframes so content is always visible.",
+      "tactile-cta": "GPU scale(0.97) press feedback on primary WhatsApp and navigation CTAs (150ms, cubic-bezier(0.22, 1, 0.36, 1)).",
+      "triage-tabs": "Kedi ve Köpek Bakım / Muayene Rehberi tab switch with directional opacity/transform settle (180ms, cubic-bezier(0.22, 1, 0.36, 1)).",
+      "copy-address-swap": "1-tap Adresi Kopyala button with filter: blur(4px) icon-swap transition (200ms, cubic-bezier(0.22, 1, 0.36, 1)).",
+      "faq-accordion": "Smooth <details> SSS disclosure powered by :root { interpolate-size: allow-keywords; } (240ms, cubic-bezier(0.22, 1, 0.36, 1))."
+    }
+  } -->
+  <style>
+    :root {
+      interpolate-size: allow-keywords;
+      --canvas: #F6F3EC;
+      --canvas: oklch(0.962 0.011 85);
+      --surface: #EAE5DA;
+      --surface: oklch(0.916 0.016 82);
+      --ink: #152E26;
+      --ink: oklch(0.275 0.042 162);
+      --ink-strong: #0F231C;
+      --ink-strong: oklch(0.225 0.038 162);
+      --muted: #4C5E56;
+      --muted: oklch(0.455 0.028 160);
+      --accent: #B87814;
+      --accent: oklch(0.605 0.128 72);
+      --accent-soft: rgb(184 120 20 / 0.14);
+      --border-alpha: rgb(21 46 38 / 0.12);
+      --border-strong: rgb(21 46 38 / 0.22);
+      --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-display: 'Newsreader', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      --shadow-soft: 0 1px 2px rgb(21 46 38 / 0.05), 0 12px 30px -6px rgb(21 46 38 / 0.08);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      scroll-behavior: smooth;
+    }
+
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      font-weight: 500;
+      font-style: normal;
+      color: var(--ink);
+      margin: 0;
+      text-wrap: balance;
+      letter-spacing: -0.02em;
+    }
+
+    p {
+      margin: 0;
+      text-wrap: pretty;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: min(1160px, 100% - 48px);
+      margin-inline: auto;
+    }
+
+    /* Single-line borderless translucent header */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: rgb(246 243 236 / 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgb(21 46 38 / 0.07);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 68px;
+    }
+
+    .brand-wordmark {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .nav-links a {
+      transition: color 160ms var(--ease-studio);
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--ink);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: 999px;
+      background-color: var(--ink);
+      color: var(--canvas);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: transform 150ms var(--ease-studio), background-color 160ms var(--ease-studio), opacity 160ms var(--ease-studio);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--ink-strong);
+    }
+
+    .btn-primary:active,
+    .btn-ghost:active,
+    .tab-btn:active {
+      transform: scale(0.97);
+    }
+
+    .btn-header {
+      min-height: 40px;
+      padding: 0 18px;
+      font-size: 0.875rem;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: 999px;
+      background-color: transparent;
+      color: var(--ink);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      border: 1px solid var(--border-strong);
+      transition: transform 150ms var(--ease-studio), background-color 160ms var(--ease-studio), border-color 160ms var(--ease-studio);
+    }
+
+    .btn-ghost:hover {
+      background-color: var(--surface);
+      border-color: var(--ink);
+    }
+
+    /* Full-bleed Daylight Clinical Editorial Hero */
+    .hero {
+      position: relative;
+      min-height: min(100dvh, 840px);
+      display: flex;
+      align-items: center;
+      padding-top: 108px;
+      padding-bottom: 72px;
+      overflow: hidden;
+      background-color: var(--canvas);
+    }
+
+    .hero-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hero-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 68% 35%;
+      display: block;
+    }
+
+    .hero-arch-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .hero-arch-svg path {
+      stroke-dasharray: 1;
+      stroke-dashoffset: 0;
+      animation: draw-line 240ms var(--ease-studio) both;
+    }
+
+    /* Directional porcelain reading plane scrim on the left for crisp WCAG AA contrast */
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgb(246 243 236 / 0.78) 0%,
+        rgb(246 243 236 / 0.35) 48%,
+        rgb(246 243 236 / 0) 78%
+      );
+      background: linear-gradient(
+        90deg in oklch,
+        oklch(0.962 0.011 85 / 0.78) 0%,
+        oklch(0.962 0.011 85 / 0.35) 48%,
+        oklch(0.962 0.011 85 / 0) 78%
+      );
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 600px;
+      animation: hero-enter 240ms var(--ease-studio) backwards;
+    }
+
+    .hero-trust {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 18px;
+      letter-spacing: -0.01em;
+    }
+
+    .hero-trust .star {
+      color: var(--accent);
+    }
+
+    .hero-title {
+      font-size: clamp(2.35rem, 5.2vw, 4.15rem);
+      line-height: 1.04;
+      margin-bottom: 20px;
+      color: var(--ink);
+    }
+
+    .hero-lead {
+      font-size: 1.0625rem;
+      line-height: 1.62;
+      color: var(--muted);
+      max-width: 50ch;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .hero-meta-note {
+      font-size: 0.9375rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* Editorial Sections */
+    .section {
+      padding: 76px 0;
+      border-top: 1px solid var(--border-alpha);
+      animation: section-enter 220ms var(--ease-studio) backwards;
+    }
+
+    .section-surface {
+      background-color: var(--surface);
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 32px;
+      align-items: end;
+      margin-bottom: 44px;
+    }
+
+    .section-title {
+      font-size: clamp(1.85rem, 3.4vw, 2.75rem);
+      line-height: 1.1;
+    }
+
+    .section-intro {
+      font-size: 1rem;
+      color: var(--muted);
+      max-width: 48ch;
+    }
+
+    /* Services List (Flat editorial rows, no card-in-card cages) */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border-top: 1px solid var(--border-alpha);
+    }
+
+    .service-item {
+      padding: 26px 28px 26px 0;
+      border-bottom: 1px solid var(--border-alpha);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .service-item:nth-child(even) {
+      padding-left: 28px;
+      padding-right: 0;
+      border-left: 1px solid var(--border-alpha);
+    }
+
+    .service-item h3 {
+      font-size: 1.375rem;
+      line-height: 1.25;
+    }
+
+    .service-item p {
+      font-size: 0.9375rem;
+      color: var(--muted);
+    }
+
+    /* Interactive Care & Triage Guide */
+    .guide-shell {
+      background-color: var(--canvas);
+      border: 1px solid var(--border-alpha);
+      border-radius: 24px;
+      padding: 28px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .tab-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border-alpha);
+    }
+
+    .tab-btn {
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-alpha);
+      background-color: transparent;
+      color: var(--muted);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      transition: transform 150ms var(--ease-studio), background-color 180ms var(--ease-studio), color 180ms var(--ease-studio), border-color 180ms var(--ease-studio);
+    }
+
+    .tab-btn:hover {
+      color: var(--ink);
+      border-color: var(--border-strong);
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background-color: var(--ink);
+      color: var(--canvas);
+      border-color: var(--ink);
+    }
+
+    .guide-panel {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 32px;
+      padding-top: 26px;
+      align-items: start;
+      animation: panel-swap 180ms var(--ease-studio);
+    }
+
+    .guide-panel h3 {
+      font-size: 1.625rem;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .guide-summary {
+      font-size: 1rem;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .prep-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .prep-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.9375rem;
+      color: var(--ink);
+    }
+
+    .prep-list svg {
+      flex-shrink: 0;
+      margin-top: 3px;
+      color: var(--accent);
+    }
+
+    .guide-aside {
+      background-color: var(--surface);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .guide-aside-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .guide-aside-text {
+      font-size: 0.9375rem;
+      color: var(--ink);
+    }
+
+    /* Clinic Lead & Location Section */
+    .clinic-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 48px;
+      align-items: start;
+    }
+
+    .clinic-quote {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.5vw, 2rem);
+      line-height: 1.3;
+      color: var(--ink);
+      margin-bottom: 20px;
+    }
+
+    .clinic-lead-meta {
+      font-size: 0.9375rem;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .clinic-lead-meta strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .info-stack {
+      border-top: 1px solid var(--border-alpha);
+    }
+
+    .info-row {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border-alpha);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .info-label {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .info-value {
+      font-size: 1rem;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .address-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    /* Blurred Icon Swap for Copy Address */
+    .icon-swap {
+      position: relative;
+      display: inline-flex;
+      width: 18px;
+      height: 18px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-swap svg {
+      position: absolute;
+      inset: 0;
+      transition: opacity 200ms var(--ease-studio), transform 200ms var(--ease-studio), filter 200ms var(--ease-studio);
+    }
+
+    .icon-swap .icon-active {
+      opacity: 0;
+      transform: scale(0.85);
+      filter: blur(4px);
+    }
+
+    [data-copied="true"] .icon-swap .icon-default {
+      opacity: 0;
+      transform: scale(0.85);
+      filter: blur(4px);
+    }
+
+    [data-copied="true"] .icon-swap .icon-active {
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0);
+    }
+
+    /* FAQ Accordion */
+    .faq-list {
+      border-top: 1px solid var(--border-alpha);
+      max-width: 820px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border-alpha);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      padding: 22px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary svg {
+      flex-shrink: 0;
+      color: var(--muted);
+      transition: transform 220ms var(--ease-studio);
+    }
+
+    .faq-item[open] summary svg {
+      transform: rotate(45deg);
+      color: var(--ink);
+    }
+
+    .faq-body {
+      overflow: hidden;
+      padding-bottom: 22px;
+      color: var(--muted);
+      font-size: 0.9375rem;
+      transition: block-size 240ms var(--ease-studio), opacity 220ms var(--ease-studio);
+    }
+
+    @supports (interpolate-size: allow-keywords) {
+      .faq-item::details-content {
+        block-size: 0;
+        opacity: 0;
+        overflow: hidden;
+        transition: block-size 240ms var(--ease-studio), opacity 220ms var(--ease-studio), content-visibility 240ms allow-discrete;
+      }
+
+      .faq-item[open]::details-content {
+        block-size: auto;
+        opacity: 1;
+      }
+    }
+
+    /* Footer */
+    .site-footer {
+      padding: 40px 0 56px;
+      border-top: 1px solid var(--border-alpha);
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+
+    /* Sticky Mobile Thumb-Zone Bar */
+    .mobile-bar {
+      display: none;
+    }
+
+    @keyframes hero-enter {
+      from {
+        opacity: 0;
+        transform: scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes section-enter {
+      from {
+        opacity: 0;
+        transform: scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes panel-swap {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes draw-line {
+      from {
+        stroke-dashoffset: 1;
+      }
+      to {
+        stroke-dashoffset: 0;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .section-head,
+      .guide-panel,
+      .clinic-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service-item,
+      .service-item:nth-child(even) {
+        padding: 22px 0;
+        border-left: none;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .hero {
+        min-height: 100dvh;
+        align-items: flex-end;
+        padding-top: 96px;
+        padding-bottom: 96px;
+      }
+
+      .hero-scrim {
+        background: linear-gradient(
+          0deg,
+          rgb(246 243 236 / 0.96) 0%,
+          rgb(246 243 236 / 0.82) 42%,
+          rgb(246 243 236 / 0.14) 60%,
+          rgb(246 243 236 / 0) 74%
+        );
+        background: linear-gradient(
+          0deg in oklch,
+          oklch(0.962 0.011 85 / 0.96) 0%,
+          oklch(0.962 0.011 85 / 0.82) 42%,
+          oklch(0.962 0.011 85 / 0.14) 60%,
+          oklch(0.962 0.011 85 / 0) 74%
+        );
+      }
+
+      .section {
+        padding: 56px 0;
+      }
+
+      .guide-shell {
+        padding: 20px;
+        border-radius: 20px;
+      }
+
+      .site-footer {
+        padding-bottom: 104px;
+      }
+
+      .mobile-bar {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
+        display: grid;
+        grid-template-columns: 1fr 1.25fr;
+        gap: 10px;
+        padding: 12px 16px;
+        padding-bottom: max(12px, env(safe-area-inset-bottom));
+        background: rgb(246 243 236 / 0.94);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-top: 1px solid var(--border-alpha);
+      }
+
+      .mobile-bar a {
+        min-height: 48px;
+        font-size: 0.875rem;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .container {
+        width: calc(100% - 32px);
+      }
+
+      .nav-links {
+        display: none;
+      }
+
+      .brand-wordmark {
+        font-size: 1.125rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      .hero-content,
+      .section,
+      .hero-arch-svg path,
+      .guide-panel {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand-wordmark">Golden Veteriner Kliniği</a>
+      <nav class="nav-links" aria-label="Ana menü">
+        <a href="#hizmetler">Hizmetler</a>
+        <a href="#rehber">Muayene Rehberi</a>
+        <a href="#klinik">Klinik &amp; Konum</a>
+        <a href="#sss">Sık Sorulanlar</a>
+      </nav>
+      <a
+        href="https://wa.me/905074992735?text=Merhaba%2C%20Golden%20Veteriner%20Klini%C4%9Fi%20i%C3%A7in%20randevu%20almak%20istiyorum."
+        class="btn-primary btn-header"
+        data-anim="tactile-cta"
+        target="_blank"
+        rel="noopener noreferrer"
+      >WhatsApp</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-stage" aria-hidden="true">
+        <img src="assets/hero.jpg" alt="Golden Veteriner Kliniği muayene odasında veteriner hekim ve golden retriever" class="hero-photo" loading="eager" decoding="async" data-anim="hero-photo">
+        <svg class="hero-arch-svg" viewBox="0 0 1440 840" preserveAspectRatio="xMidYMid slice" fill="none" data-anim="drawn-arch">
+          <path pathLength="1" d="M 880 840 L 880 410 A 220 220 0 0 1 1320 410 L 1320 840" stroke="rgb(21 46 38 / 0.24)" stroke-width="1.25" />
+          <path pathLength="1" d="M 940 840 L 940 430 A 160 160 0 0 1 1260 430 L 1260 840" stroke="rgb(184 120 20 / 0.42)" stroke-width="1.25" />
+          <path pathLength="1" d="M 740 680 C 920 680 1020 560 1440 560" stroke="rgb(21 46 38 / 0.16)" stroke-width="1" />
+        </svg>
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container">
+        <div class="hero-content" data-anim="hero-reveal">
+          <p class="hero-trust tabular">Nilüfer · <span class="star">5.0 ★</span> (220 Google Yorumu)</p>
+          <h1 id="hero-heading" class="hero-title">Nilüfer’de sakin muayene ve güvenilir veteriner hekimliği.</h1>
+          <p class="hero-lead">Vet. Hek. Anıl Bazan yönetiminde; kedi ve köpekler için stresten uzak genel muayene, koruyucu aşılama, dahiliye, cerrahi ve yerinde laboratuvar hizmeti.</p>
+          <div class="hero-actions">
+            <a
+              href="https://wa.me/905074992735?text=Merhaba%2C%20Golden%20Veteriner%20Klini%C4%9Fi%20i%C3%A7in%20randevu%20almak%20istiyorum."
+              class="btn-primary"
+              data-anim="tactile-cta"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+              WhatsApp ile Randevu Al
+            </a>
+            <span class="hero-meta-note tabular">Pazartesi, Cumartesi 10:00–19:30</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="hizmetler" class="section" data-anim="section-reveal">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Tek çatı altında kapsamlı klinik bakım.</h2>
+          <p class="section-intro">Beşevler’deki kliniğimizde rutin kontrollerden ileri tanı ve cerrahi işlemlere kadar her aşamayı tek hekim takibiyle yürütüyoruz.</p>
+        </div>
+        <div class="services-grid">
+          <article class="service-item">
+            <h3>Genel Muayene &amp; Check-Up</h3>
+            <p>Kedi ve köpekler için detaylı fiziksel muayene, yaşa uygun sağlık taraması ve düzenli hekim takibi.</p>
+          </article>
+          <article class="service-item">
+            <h3>Koruyucu Aşılama</h3>
+            <p>Yaşam tarzına ve yaş dönemine göre planlanan aşı takvimi, iç-dış parazit uygulamaları ve dijital aşı hatırlatması.</p>
+          </article>
+          <article class="service-item">
+            <h3>Dahiliye &amp; Kronik Takip</h3>
+            <p>Sindirim, solunum, dermatoloji ve endokrin şikayetlerde ayırıcı tanı ve kişiye özel tedavi protokolleri.</p>
+          </article>
+          <article class="service-item">
+            <h3>Cerrahi, Laboratuvar &amp; Görüntüleme</h3>
+            <p>Anestezi öncesi kan analizleri, yerinde laboratuvar testleri, görüntüleme ve güvenli yumuşak doku cerrahisi.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="rehber" class="section section-surface" data-anim="section-reveal">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Kedi &amp; Köpek Bakım ve Muayene Rehberi</h2>
+          <p class="section-intro">Ziyaret nedeninizi seçin; gelmeden önce dikkat etmeniz gerekenleri görün ve doğrudan ön bilgiyle WhatsApp üzerinden randevu oluşturun.</p>
+        </div>
+
+        <div class="guide-shell">
+          <div class="tab-row" role="tablist" aria-label="Muayene kategorileri" data-anim="triage-tabs">
+            <button type="button" class="tab-btn" role="tab" aria-selected="true" data-tab="asi">Koruyucu Aşı</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="dahiliye">Dahiliye &amp; Kontrol</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="cerrahi">Cerrahi Hazırlık</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="acil">Acil Danışma</button>
+          </div>
+
+          <div id="guide-panel" class="guide-panel" role="tabpanel">
+            <div>
+              <h3 id="guide-title">Aşı ve Parazit Takvimi Planlaması</h3>
+              <p id="guide-summary" class="guide-summary">Yavru ve yetişkin dostlarımızda bağışıklığın kesintisiz sürmesi için muayene sonrası kişiselleştirilmiş takvim oluşturulur.</p>
+              <ul id="guide-list" class="prep-list"></ul>
+            </div>
+            <aside class="guide-aside">
+              <span class="guide-aside-label">Klinik Ön Hazırlık Notu</span>
+              <p id="guide-note" class="guide-aside-text">Aşı karnesi veya önceki klinik kayıtlarınız varsa yanınızda getirmeniz değerlendirmeyi hızlandırır.</p>
+              <a
+                id="guide-wa"
+                href="https://wa.me/905074992735?text=Merhaba%2C%20Golden%20Veteriner%20Klini%C4%9Fi%20i%C3%A7in%20koruyucu%20a%C5%9F%C4%B1%20randevusu%20almak%20istiyorum."
+                class="btn-primary"
+                data-anim="tactile-cta"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Bu Konu İçin WhatsApp’tan Yaz</a>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="klinik" class="section" data-anim="section-reveal">
+      <div class="container clinic-grid">
+        <div>
+          <blockquote class="clinic-quote">“Her muayenede önce dostumuzun stresini azaltıyor, teşhis ve tedavi sürecini sizinle açık biçimde paylaşıyoruz.”</blockquote>
+          <p class="clinic-lead-meta"><strong>Vet. Hek. Anıl Bazan</strong> · Golden Veteriner Kliniği, Nilüfer / Bursa</p>
+          <a
+            href="https://www.instagram.com/goldenveteriner/"
+            class="btn-ghost"
+            data-anim="tactile-cta"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Instagram’da @goldenveteriner</a>
+        </div>
+
+        <div class="info-stack">
+          <div class="info-row">
+            <span class="info-label">Adres</span>
+            <p id="clinic-address" class="info-value">Beşevler, Bilginler Cad. No: 2/A, 16110 Nilüfer/Bursa, Türkiye</p>
+            <div class="address-actions">
+              <button type="button" id="copy-address-btn" class="btn-ghost" data-copied="false" data-anim="copy-address-swap">
+                <span class="icon-swap" aria-hidden="true">
+                  <svg class="icon-default" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                  </svg>
+                  <svg class="icon-active" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                </span>
+                <span id="copy-address-label">Adresi Kopyala</span>
+              </button>
+              <a
+                href="https://maps.google.com/?cid=7217912454391307668"
+                class="btn-ghost"
+                data-anim="tactile-cta"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Haritada Aç</a>
+            </div>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Çalışma Saatleri</span>
+            <p class="info-value tabular">Pazartesi, Cumartesi 10:00–19:30 · Pazar 12:00–16:30</p>
+          </div>
+          <div class="info-row">
+            <span class="info-label">Telefon &amp; WhatsApp</span>
+            <p class="info-value tabular"><a href="tel:+905074992735">+90 507 499 27 35</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="sss" class="section section-surface" data-anim="section-reveal">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title">Sık Sorulan Sorular</h2>
+          <p class="section-intro">Randevu işleyişi, muayene öncesi hazırlık ve klinik hizmetlerimiz hakkında temel bilgiler.</p>
+        </div>
+
+        <div class="faq-list" data-anim="faq-accordion">
+          <details class="faq-item">
+            <summary>
+              <span>Randevu almadan gelebilir miyim?</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </summary>
+            <div class="faq-body">
+              <p>Bekleme süresini en aza indirmek ve dostunuzun klinik stresini azaltmak için randevu ile çalışıyoruz. Acil durumlarda ise yola çıkmadan önce telefon veya WhatsApp üzerinden bilgi vermeniz yeterlidir.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Cerrahi işlem öncesi ne kadar açlık gerekir?</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </summary>
+            <div class="faq-body">
+              <p>Anestezi planlanan operasyonlarda genellikle 8 ila 12 saat arası mama açlığı önerilir; su tüketimi işlem saatine yakın döneme kadar kısıtlanmaz. Kesin süre yaş ve genel duruma göre hekimimiz tarafından bildirilir.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Laboratuvar ve görüntüleme sonuçları aynı gün çıkar mı?</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </summary>
+            <div class="faq-body">
+              <p>Klinik içi laboratuvar ve görüntüleme sistemlerimiz sayesinde temel kan tahlilleri ve tanısal değerlendirmeler muayene sırasında hızlıca sonuçlandırılır.</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span>Pazar günleri açık mısınız?</span>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+            </summary>
+            <div class="faq-body">
+              <p>Evet. Pazar günleri 12:00–16:30 saatleri arasında hizmet veriyoruz. Pazartesi ve Cumartesi dahil hafta içi günlerinde ise 10:00–19:30 arası açığız.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Golden Veteriner Kliniği · Beşevler, Nilüfer / Bursa</span>
+      <div class="footer-links">
+        <a href="https://maps.google.com/?cid=7217912454391307668" target="_blank" rel="noopener noreferrer">Google Haritalar</a>
+        <a href="https://www.instagram.com/goldenveteriner/" target="_blank" rel="noopener noreferrer">@goldenveteriner</a>
+        <a href="tel:+905074992735" class="tabular">+90 507 499 27 35</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="mobile-bar" aria-label="Hızlı iletişim">
+    <a href="tel:+905074992735" class="btn-ghost" data-anim="tactile-cta">Hemen Ara</a>
+    <a
+      href="https://wa.me/905074992735?text=Merhaba%2C%20Golden%20Veteriner%20Klini%C4%9Fi%20i%C3%A7in%20randevu%20almak%20istiyorum."
+      class="btn-primary"
+      data-anim="tactile-cta"
+      target="_blank"
+      rel="noopener noreferrer"
+    >WhatsApp Randevu</a>
+  </div>
+
+  <script>
+    (function () {
+      /* 1. Kedi & Köpek Bakım / Muayene Rehberi */
+      var GUIDE_DATA = {
+        asi: {
+          title: 'Aşı ve Parazit Takvimi Planlaması',
+          summary: 'Yavru ve yetişkin dostlarımızda bağışıklığın kesintisiz sürmesi için muayene sonrası kişiselleştirilmiş takvim oluşturulur.',
+          items: [
+            'Aşı öncesi genel fiziksel muayene ve ateş kontrolü yapılır.',
+            'İç ve dış parazit uygulamaları ile uyumlu gün aralığı planlanır.',
+            'Son 48 saat içinde iştahsızlık veya halsizlik varsa hekime bildirilir.'
+          ],
+          note: 'Aşı karnesi veya önceki klinik kayıtlarınız varsa yanınızda getirmeniz değerlendirmeyi hızlandırır.',
+          waText: 'Merhaba, Golden Veteriner Kliniği için koruyucu aşı randevusu almak istiyorum.'
+        },
+        dahiliye: {
+          title: 'Dahiliye ve Detaylı Muayene',
+          summary: 'Sindirim, solunum, cilt veya davranış değişikliklerinde kaynağa yönelik laboratuvar ve görüntüleme destekli tanı süreci yürütülür.',
+          items: [
+            'Belirtilerin başlangıç zamanı ve sıklığı not edilir.',
+            'Kullanılan mama, ödül veya güncel ilaç isimleri paylaşılır.',
+            'Gerekli görülürse aynı seansta kan tahlili ve görüntüleme planlanır.'
+          ],
+          note: 'İdrar veya dışkı örneği gereken durumlarda kliniğe gelmeden önce WhatsApp üzerinden teyit alabilirsiniz.',
+          waText: 'Merhaba, Golden Veteriner Kliniği için dahiliye muayenesi randevusu almak istiyorum.'
+        },
+        cerrahi: {
+          title: 'Cerrahi Operasyon Öncesi Hazırlık',
+          summary: 'Kısırlaştırma ve yumuşak doku operasyonlarında güvenli anestezi için ön değerlendirme ve laboratuvar kontrolü esas alınır.',
+          items: [
+            'Operasyon öncesi kan değerleri ve genel sağlık durumu incelenir.',
+            'Hekimin belirttiği saat aralığında mama açlığı uygulanır.',
+            'Taşıma çantası ve taburcu sonrası dinlenme alanı önceden hazırlanır.'
+          ],
+          note: 'Operasyon günü ve açlık süresi dostunuzun yaşına göre Vet. Hek. Anıl Bazan tarafından netleştirilir.',
+          waText: 'Merhaba, Golden Veteriner Kliniği için cerrahi ön değerlendirme randevusu almak istiyorum.'
+        },
+        acil: {
+          title: 'Acil Durum ve Ön Triyaj',
+          summary: 'Ani travma, solunum güçlüğü, zehirlenme şüphesi veya tekrarlayan kusma durumlarında kliniğe doğru yola çıkmadan önce ön bilgi alın.',
+          items: [
+            'Belirtiyi ve tahmini varış sürenizi doğrudan telefonla paylaşın.',
+            'Yabancı cisim veya kimyasal teması varsa ambalaj bilgisini iletin.',
+            'Taşıma sırasında sakin, sabit ve güvenli bir pozisyon koruyun.'
+          ],
+          note: 'Acil yönlendirme için çalışma saatleri içinde doğrudan +90 507 499 27 35 numarasından ulaşabilirsiniz.',
+          waText: 'Merhaba, Golden Veteriner Kliniği için acil durum danışması yapmak istiyorum.'
+        }
+      };
+
+      var tabButtons = document.querySelectorAll('.tab-btn');
+      var guidePanel = document.getElementById('guide-panel');
+      var guideTitle = document.getElementById('guide-title');
+      var guideSummary = document.getElementById('guide-summary');
+      var guideList = document.getElementById('guide-list');
+      var guideNote = document.getElementById('guide-note');
+      var guideWa = document.getElementById('guide-wa');
+
+      function renderGuide(key) {
+        var data = GUIDE_DATA[key];
+        if (!data) return;
+        guideTitle.textContent = data.title;
+        guideSummary.textContent = data.summary;
+        guideNote.textContent = data.note;
+        guideWa.href = 'https://wa.me/905074992735?text=' + encodeURIComponent(data.waText);
+
+        guideList.innerHTML = '';
+        data.items.forEach(function (text) {
+          var li = document.createElement('li');
+          li.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg><span></span>';
+          li.querySelector('span').textContent = text;
+          guideList.appendChild(li);
+        });
+
+        guidePanel.style.animation = 'none';
+        void guidePanel.offsetWidth;
+        guidePanel.style.animation = '';
+      }
+
+      tabButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          tabButtons.forEach(function (other) {
+            other.setAttribute('aria-selected', 'false');
+          });
+          btn.setAttribute('aria-selected', 'true');
+          renderGuide(btn.getAttribute('data-tab'));
+        });
+      });
+
+      renderGuide('asi');
+
+      /* 3. 1-Tap Adresi Kopyala with textarea fallback */
+      var copyBtn = document.getElementById('copy-address-btn');
+      var copyLabel = document.getElementById('copy-address-label');
+      var addressText = document.getElementById('clinic-address').textContent.trim();
+      var copyTimer = null;
+
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+        } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(addressText).catch(function () {
+              fallbackCopy(addressText);
+            });
+          } else {
+            fallbackCopy(addressText);
+          }
+          copyBtn.setAttribute('data-copied', 'true');
+          copyLabel.textContent = 'Kopyalandı';
+          if (copyTimer) clearTimeout(copyTimer);
+          copyTimer = setTimeout(function () {
+            copyBtn.setAttribute('data-copied', 'false');
+            copyLabel.textContent = 'Adresi Kopyala';
+          }, 2200);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

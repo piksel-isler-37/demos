@@ -1,0 +1,886 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>AYGÜN MİMARLIK | Eskişehir Odunpazarı Mimari Tasarım ve Uygulama</title>
+  <meta name="description" content="Eskişehir Odunpazarı merkezli AYGÜN MİMARLIK; konut, villa ve ticari yapılarda mimari proje, 3D konsept ve uygulama yönetimi sunar.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      interpolate-size: allow-keywords;
+      --bg: #F4F4F0;
+      --bg: oklch(0.96 0.005 95);
+      --surface: #EAEAE3;
+      --surface: oklch(0.93 0.006 95);
+      --surface-elevated: #FAFAF7;
+      --surface-elevated: oklch(0.985 0.003 95);
+      --ink: #14181F;
+      --ink: oklch(0.20 0.015 255);
+      --muted: #4A5260;
+      --muted: oklch(0.42 0.018 255);
+      --accent: #1C4ED8;
+      --accent: oklch(0.48 0.21 262);
+      --accent-hover: #173FB0;
+      --accent-hover: oklch(0.42 0.20 262);
+      --accent-ink: #F8FAFC;
+      --accent-ink: oklch(0.98 0.004 250);
+      --border: rgb(20 24 31 / 0.13);
+      --border: oklch(0.20 0.015 255 / 0.13);
+      --shadow-card: 0 1px 2px rgb(20 24 31 / 0.05), 0 14px 32px -8px rgb(20 24 31 / 0.09);
+      --font-display: 'Outfit', system-ui, sans-serif;
+      --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+      --text-h2: clamp(1.875rem, 3.2vw, 2.75rem);
+      --text-body: 1.0625rem;
+      --text-sm: 0.9375rem;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --r-outer: 4px;
+      --pad: 4px;
+      --r-inner: 2px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      overflow-x: clip;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--accent);
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      z-index: 90;
+      pointer-events: none;
+    }
+
+    .wrap {
+      width: min(1280px, 100% - 40px);
+      margin-inline: auto;
+    }
+
+    /* Navbar (C) Crisp Corner-Index Bar */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgb(244 244 240 / 0.90);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      min-height: 68px;
+    }
+    .brand-wordmark {
+      font-family: var(--font-display);
+      font-size: clamp(1.0625rem, 1.8vw, 1.375rem);
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav-links a {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 180ms var(--ease-out);
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-corner-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 10px 18px;
+      border-radius: 3px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      text-decoration: none;
+      white-space: nowrap;
+      touch-action: manipulation;
+      transition: background-color 180ms var(--ease-out), scale 150ms ease-out;
+    }
+    .nav-corner-cta:hover { background: var(--accent-hover); }
+    .nav-corner-cta:active { scale: 0.97; }
+    @media (min-width: 860px) {
+      .nav-links { display: flex; }
+    }
+
+    /* Hero (C) Architectural Hairline-Frame */
+    .hero {
+      min-height: calc(100dvh - 68px);
+      padding-top: clamp(24px, 4vw, 48px);
+      padding-bottom: clamp(40px, 5vw, 68px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: clamp(24px, 3.2vw, 36px);
+      overflow-x: clip;
+    }
+    .hero-header-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border);
+    }
+    .trust-line {
+      margin: 0 0 12px;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .trust-line strong { color: var(--ink); font-weight: 700; }
+    h1 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.35rem, 5.2vw, 4.75rem);
+      font-weight: 700;
+      line-height: 1.16;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+      color: var(--ink);
+    }
+    .hero-sub-bar {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 18px;
+    }
+    .hero-copy {
+      margin: 0;
+      max-width: 58ch;
+      font-size: var(--text-body);
+      color: var(--muted);
+      text-wrap: pretty;
+    }
+    @media (min-width: 860px) {
+      .hero-sub-bar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 32px;
+      }
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 13px 26px;
+      border-radius: 3px;
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      touch-action: manipulation;
+      white-space: nowrap;
+      transition: background-color 180ms var(--ease-out), scale 150ms ease-out;
+    }
+    .btn-primary:hover { background-color: var(--accent-hover); }
+    .btn-primary:active { scale: 0.97; }
+
+    /* Architectural Hairline Frame + Fluted Glass Refraction */
+    .arch-frame {
+      display: grid;
+      grid-template-columns: 1fr;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    @media (min-width: 860px) {
+      .arch-frame {
+        grid-template-columns: 1fr 84px;
+      }
+    }
+    .arch-photo-wrap {
+      position: relative;
+      width: 100%;
+      height: clamp(360px, 56dvh, 560px);
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .arch-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+      display: block;
+      will-change: transform;
+    }
+    @media (max-width: 640px) {
+      .arch-photo-wrap { height: 280px; }
+    }
+    .fluted-column {
+      display: none;
+      position: relative;
+      border-left: 1px solid var(--border);
+      background:
+        radial-gradient(circle at 50% 35%, oklch(0.48 0.21 262 / 0.28), transparent 70%),
+        repeating-linear-gradient(
+          90deg,
+          rgb(20 24 31 / 0.05) 0px,
+          rgb(20 24 31 / 0.05) 2px,
+          rgb(255 255 255 / 0.55) 2px,
+          rgb(255 255 255 / 0.55) 10px
+        );
+      backdrop-filter: blur(8px);
+    }
+    @media (min-width: 860px) {
+      .fluted-column { display: block; }
+    }
+
+    /* Sections */
+    section {
+      padding-block: clamp(56px, 7vw, 92px);
+      border-top: 1px solid var(--border);
+      scroll-margin-top: 84px;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-family: var(--font-display);
+      font-size: var(--text-h2);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.025em;
+      text-wrap: balance;
+      color: var(--ink);
+    }
+    h3 {
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-size: clamp(1.375rem, 2vw, 1.75rem);
+      font-weight: 700;
+      line-height: 1.22;
+      text-wrap: balance;
+      color: var(--ink);
+    }
+    p {
+      margin: 0 0 14px;
+      font-size: var(--text-body);
+      color: var(--muted);
+      max-width: 62ch;
+      text-wrap: pretty;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    /* Before/After Concept <-> Implementation Slider */
+    .compare-shell {
+      margin-top: 32px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      background: var(--surface-elevated);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+    .compare-viewport {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 540px;
+      overflow: hidden;
+      user-select: none;
+      background: var(--surface);
+    }
+    @media (max-width: 640px) {
+      .compare-viewport { aspect-ratio: 4 / 3; }
+    }
+    .compare-viewport img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      pointer-events: none;
+    }
+    .compare-after {
+      clip-path: inset(0 0 0 52%);
+    }
+    .compare-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 52%;
+      width: 2px;
+      background: var(--accent-ink);
+      box-shadow: 0 0 0 1px rgb(20 24 31 / 0.35);
+      pointer-events: none;
+    }
+    .compare-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 3px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 14px rgb(20 24 31 / 0.28);
+    }
+    .compare-range {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 5;
+    }
+    .compare-bar {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      padding: clamp(18px, 3vw, 28px);
+      border-top: 1px solid var(--border);
+      align-items: center;
+    }
+    @media (min-width: 860px) {
+      .compare-bar {
+        grid-template-columns: 1fr auto;
+      }
+    }
+    .compare-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    .seg-inline {
+      display: inline-flex;
+      padding: 4px;
+      border-radius: 4px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      gap: 4px;
+    }
+    .seg-btn {
+      min-height: 48px;
+      padding: 8px 14px;
+      border: 0;
+      border-radius: 2px;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), scale 150ms ease-out;
+    }
+    .seg-btn:hover { color: var(--ink); }
+    .seg-btn:active { scale: 0.97; }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--surface-elevated);
+      color: var(--ink);
+      font-weight: 600;
+      box-shadow: 0 1px 2px rgb(20 24 31 / 0.10);
+    }
+
+    /* Interior Showcase Split */
+    .portfolio-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(28px, 4vw, 52px);
+      align-items: center;
+      margin-top: 32px;
+    }
+    @media (min-width: 860px) {
+      .portfolio-split {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+    .portfolio-media {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      aspect-ratio: 3 / 2;
+      background: var(--surface);
+    }
+    .portfolio-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      will-change: transform;
+    }
+    .spec-list {
+      list-style: none;
+      margin: 22px 0 0;
+      padding: 0;
+      border-top: 1px solid var(--border);
+    }
+    .spec-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding-block: 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: var(--text-body);
+    }
+    .spec-list li span:first-child { color: var(--muted); }
+    .spec-list li span:last-child { color: var(--ink); font-weight: 600; text-align: right; }
+
+    /* FAQ */
+    .faq-list {
+      margin-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+    details { border-bottom: 1px solid var(--border); }
+    summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 48px;
+      padding-block: 18px;
+      font-size: var(--text-body);
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary svg { flex-shrink: 0; transition: transform 240ms var(--ease-out); }
+    details[open] summary svg { transform: rotate(45deg); }
+    details::details-content {
+      block-size: 0;
+      opacity: 0;
+      overflow: hidden;
+      content-visibility: allow-discrete;
+      transition: block-size 260ms var(--ease-out), opacity 220ms ease, content-visibility 260ms allow-discrete;
+    }
+    details[open]::details-content { block-size: auto; opacity: 1; }
+    .faq-body {
+      padding-bottom: 20px;
+      font-size: var(--text-body);
+      color: var(--muted);
+      max-width: 65ch;
+    }
+
+    /* Contact & Footer */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      margin-top: 24px;
+    }
+    @media (min-width: 860px) {
+      .contact-grid { grid-template-columns: 1.2fr 0.8fr; }
+    }
+    .address-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .btn-copy {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 10px 18px;
+      border-radius: 3px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 180ms var(--ease-out), scale 150ms ease-out;
+    }
+    .btn-copy:hover { background: var(--surface-elevated); }
+    .btn-copy:active { scale: 0.97; }
+    .icon-swap {
+      position: relative;
+      width: 18px;
+      height: 18px;
+      display: inline-block;
+    }
+    .icon-swap svg {
+      position: absolute;
+      inset: 0;
+      transition: opacity 200ms ease, transform 200ms ease, filter 200ms ease;
+    }
+    .icon-swap .icon-active { opacity: 0; transform: scale(0.85); filter: blur(4px); }
+    [data-copied="true"] .icon-swap .icon-default { opacity: 0; transform: scale(0.85); filter: blur(4px); }
+    [data-copied="true"] .icon-swap .icon-active { opacity: 1; transform: scale(1); filter: blur(0); }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      padding-inline: 6px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: var(--accent);
+    }
+    .text-link:hover { color: var(--accent); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-block: 28px 96px;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    @media (min-width: 860px) {
+      footer { padding-bottom: 36px; }
+    }
+
+    .mobile-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      background: rgb(244 244 240 / 0.94);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+    }
+    .mobile-bar .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      border-radius: 3px;
+      border: 1px solid var(--border);
+      background: var(--surface-elevated);
+      color: var(--ink);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      text-decoration: none;
+      touch-action: manipulation;
+    }
+    @media (min-width: 860px) {
+      .mobile-bar { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .scroll-progress { display: none; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" data-anim="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="#top" class="brand-wordmark">AYGÜN MİMARLIK</a>
+      <nav class="nav-links" aria-label="Ana gezinme">
+        <a href="#karsilastirma">Konsept ve Uygulama</a>
+        <a href="#ic-mekan">İç Mimari</a>
+        <a href="#iletisim">İletişim</a>
+      </nav>
+      <a href="#karsilastirma" class="nav-corner-cta">Keşif Randevusu</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero wrap" style="border-top: 0;">
+      <div class="hero-header-grid" data-anim="hero-masthead">
+        <div>
+          <p class="trust-line">Odunpazarı, Eskişehir · <strong>4.9★</strong> Google (62 değerlendirme)</p>
+          <h1>Ölçülü kütle, net strüktür ve yaşayan mekanlar.</h1>
+        </div>
+        <div class="hero-sub-bar">
+          <p class="hero-copy">Eskişehir’de konut, villa ve ticari projeler için avan tasarımdan ruhsat ve şantiye uygulamasına kadar kesintisiz mimari yönetim.</p>
+          <a href="https://wa.me/905079246175?text=Merhaba%2C%20Eski%C5%9Fehir%27deki%20projemiz%20i%C3%A7in%20ke%C5%9Fif%20randevusu%20almak%20istiyoruz." target="_blank" rel="noopener noreferrer" class="btn-primary">
+            WhatsApp ile Keşif Planla
+          </a>
+        </div>
+      </div>
+
+      <div class="arch-frame">
+        <div class="arch-photo-wrap">
+          <img src="assets/hero.jpg" alt="Modern beton ve cam cepheli çağdaş mimari yapı detayı" decoding="sync" fetchpriority="high" data-anim="hero-media">
+        </div>
+        <div class="fluted-column" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <section id="karsilastirma" class="wrap" data-anim="concept-compare">
+      <h2>Konsept maketten uygulanmış cepheye</h2>
+      <p>Sürgüyü kaydırarak vaziyet planı ve maket aşamasından tamamlanmış yapıya geçişi inceleyin; ardından yapı türünü seçerek WhatsApp keşif talebi oluşturun.</p>
+
+      <div class="compare-shell">
+        <div class="compare-viewport" id="compareViewport">
+          <img src="assets/showcase-1.jpg" alt="Mimari vaziyet planı ve maket çalışması" decoding="sync">
+          <img src="assets/hero.jpg" alt="Tamamlanmış çağdaş cephe uygulaması" decoding="sync" class="compare-after" id="compareAfter">
+          <div class="compare-divider" id="compareDivider">
+            <div class="compare-handle" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 18-6-6 6-6M15 6l6 6-6 6"/></svg>
+            </div>
+          </div>
+          <input type="range" min="10" max="90" value="52" aria-label="Konsept ve uygulama karşılaştırma sürgüsü" class="compare-range" id="compareRange">
+        </div>
+
+        <div class="compare-bar">
+          <div class="compare-controls">
+            <div class="seg-inline" role="group" aria-label="Yapı Türü">
+              <button type="button" class="seg-btn" data-group="type" data-value="Konut" aria-pressed="true">Konut</button>
+              <button type="button" class="seg-btn" data-group="type" data-value="Villa" aria-pressed="false">Villa</button>
+              <button type="button" class="seg-btn" data-group="type" data-value="Ticari" aria-pressed="false">Ticari</button>
+            </div>
+            <div class="seg-inline" role="group" aria-label="Alan Aralığı">
+              <button type="button" class="seg-btn" data-group="area" data-value="80–150 m²" aria-pressed="false">80–150 m²</button>
+              <button type="button" class="seg-btn" data-group="area" data-value="150–300 m²" aria-pressed="true">150–300 m²</button>
+              <button type="button" class="seg-btn" data-group="area" data-value="300+ m²" aria-pressed="false">300+ m²</button>
+            </div>
+          </div>
+          <a id="compareCta" href="https://wa.me/905079246175?text=Merhaba%2C%20150%E2%80%93300%20m%C2%B2%20Konut%20projemiz%20i%C3%A7in%20konsept%20ve%20uygulama%20ke%C5%9Fif%20randevusu%20almak%20istiyoruz." target="_blank" rel="noopener noreferrer" class="btn-primary">
+            Seçili Kapsamla Randevu Al
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="ic-mekan" class="wrap">
+      <h2>İç Mekan Kurgusu ve Malzeme Seçimi</h2>
+      <div class="portfolio-split">
+        <div class="portfolio-media">
+          <img src="assets/showcase-2.jpg" alt="Doğal ahşap mobilyalar ve gün ışığı alan yalın iç mekan salonu" decoding="sync" data-anim="editorial-media">
+        </div>
+        <div>
+          <h3>İşlevsel Planlama ve Şeffaf İlerleme</h3>
+          <p>İç mekan tasarımında doğal dokuları, akustik konforu ve uzun ömürlü malzeme detaylarını bir araya getiriyor; bütçe ve termin takvimini iş başlangıcında netleştiriyoruz.</p>
+          <ul class="spec-list">
+            <li><span>Proje Hizmetleri</span><span>Mimari, İç Mimari, 3D Sunum</span></li>
+            <li><span>Ruhsat ve Resmi Süreç</span><span>Odunpazarı ve Tepebaşı Mevzuatı</span></li>
+            <li><span>Uygulama Takibi</span><span>Saha Kontrolü ve İş Programı</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <h2>Sıkça Sorulan Sorular</h2>
+      <div class="faq-list">
+        <details>
+          <summary>
+            <span>Eskişehir’de ruhsat ve belediye proje onay süreçlerini yönetiyor musunuz?</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </summary>
+          <div class="faq-body">Evet. Odunpazarı ve Tepebaşı belediyelerinin güncel imar yönetmeliklerine uygun mimari ruhsat projelerini hazırlıyor ve onay takibini yürütüyoruz.</div>
+        </details>
+        <details>
+          <summary>
+            <span>Sadece iç mimari proje veya mağaza tadilatı için çalışabilir miyiz?</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </summary>
+          <div class="faq-body">Elbette. Mevcut konut, ofis ve ticari mekanlar için yalnızca iç mimari tasarım, 3D görselleştirme ve uygulama danışmanlığı hizmeti de sunuyoruz.</div>
+        </details>
+        <details>
+          <summary>
+            <span>Ön görüşme için hangi bilgileri paylaşmamız yeterli olur?</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </summary>
+          <div class="faq-body">Arsa veya mevcut mekanın ada/parsel bilgisi, yaklaşık metrekare ve ihtiyaç listenizi paylaşmanız ilk değerlendirme için yeterlidir.</div>
+        </details>
+      </div>
+    </section>
+
+    <section id="iletisim" class="wrap">
+      <h2>Odunpazarı Ofis ve İletişim</h2>
+      <div class="contact-grid">
+        <div>
+          <p>71 Evler, Tarih Blv No:43/C, 26130 Odunpazarı/Eskişehir</p>
+          <p>Telefon ve WhatsApp: <strong>0507 924 61 75</strong> · E-posta: <strong>sinapmimarlik@gmail.com</strong> · Instagram: <strong>@aygunmimarlik</strong></p>
+          <div class="address-row">
+            <button type="button" class="btn-copy" id="copyAddressBtn" data-address="71 Evler, Tarih Blv No:43/C, 26130 Odunpazarı/Eskişehir" data-copied="false">
+              <span class="icon-swap" aria-hidden="true">
+                <svg class="icon-default" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="icon-active" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+              </span>
+              <span id="copyLabel">Adresi Kopyala</span>
+            </button>
+            <a href="https://maps.google.com/?cid=39109772649960212" target="_blank" rel="noopener noreferrer" class="text-link">Google Haritalar’da Aç</a>
+          </div>
+        </div>
+        <div>
+          <ul class="spec-list" style="margin-top: 0;">
+            <li><span>Pazartesi - Cumartesi</span><span>09:00–18:30</span></li>
+            <li><span>Pazar</span><span>Kapalı</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div class="footer-inner">
+      <span>AYGÜN MİMARLIK · Odunpazarı, Eskişehir</span>
+      <span>@aygunmimarlik · 0507 924 61 75</span>
+    </div>
+  </footer>
+
+  <div class="mobile-bar">
+    <a href="https://maps.google.com/?cid=39109772649960212" target="_blank" rel="noopener noreferrer" class="btn-secondary">Yol Tarifi</a>
+    <a href="https://wa.me/905079246175?text=Merhaba%2C%20Eski%C5%9Fehir%27deki%20projemiz%20i%C3%A7in%20ke%C5%9Fif%20randevusu%20almak%20istiyoruz." target="_blank" rel="noopener noreferrer" class="btn-primary">WhatsApp</a>
+  </div>
+
+  <!-- ANIMATION_PLAN: { "tier": "stage_1_scrolltide_hybrid", "progressBar": "scroll-progress", "scrollLinked": ["hero-media", "editorial-media"], "interactive": ["concept-compare"], "reducedMotion": "prefers-reduced-motion: reduce" } -->
+  <script>
+    (function () {
+      const range = document.getElementById('compareRange');
+      const afterImg = document.getElementById('compareAfter');
+      const divider = document.getElementById('compareDivider');
+
+      function updateCompare(val) {
+        const pct = Math.min(90, Math.max(10, Number(val)));
+        afterImg.style.clipPath = 'inset(0 0 0 ' + pct + '%)';
+        divider.style.left = pct + '%';
+      }
+      range.addEventListener('input', function () {
+        updateCompare(range.value);
+      });
+
+      const state = { type: 'Konut', area: '150–300 m²' };
+      const ctaEl = document.getElementById('compareCta');
+      function updateWa() {
+        const msg = 'Merhaba, ' + state.area + ' ' + state.type + ' projemiz için konsept ve uygulama keşif randevusu almak istiyoruz.';
+        ctaEl.href = 'https://wa.me/905079246175?text=' + encodeURIComponent(msg);
+      }
+
+      document.querySelectorAll('.seg-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const group = btn.dataset.group;
+          state[group] = btn.dataset.value;
+          document.querySelectorAll('.seg-btn[data-group="' + group + '"]').forEach(function (peer) {
+            peer.setAttribute('aria-pressed', peer === btn ? 'true' : 'false');
+          });
+          updateWa();
+        });
+      });
+
+      const copyBtn = document.getElementById('copyAddressBtn');
+      const copyLabel = document.getElementById('copyLabel');
+      copyBtn.addEventListener('click', function () {
+        const addr = copyBtn.dataset.address;
+        const done = function () {
+          copyBtn.dataset.copied = 'true';
+          copyLabel.textContent = 'Adres Kopyalandı';
+          setTimeout(function () {
+            copyBtn.dataset.copied = 'false';
+            copyLabel.textContent = 'Adresi Kopyala';
+          }, 2200);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(addr).then(done).catch(done);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = addr;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          done();
+        }
+      });
+
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const progressBar = document.querySelector('[data-anim="scroll-progress"]');
+        const heroMedia = document.querySelector('[data-anim="hero-media"]');
+        const editorialMedia = Array.from(document.querySelectorAll('[data-anim="editorial-media"]'));
+        let ticking = false;
+
+        function onScrollFrame() {
+          ticking = false;
+          const docH = document.documentElement.scrollHeight - window.innerHeight;
+          const p = docH > 0 ? Math.min(1, Math.max(0, window.scrollY / docH)) : 0;
+          if (progressBar) {
+            progressBar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+          }
+          if (heroMedia) {
+            const heroShift = Math.min(1, window.scrollY / Math.max(1, window.innerHeight));
+            const scale = 1 + heroShift * 0.045;
+            heroMedia.style.transform = 'scale(' + scale.toFixed(4) + ')';
+          }
+          const vh = window.innerHeight;
+          editorialMedia.forEach(function (img) {
+            const rect = img.getBoundingClientRect();
+            if (rect.bottom > 0 && rect.top < vh) {
+              const center = (rect.top + rect.height / 2) / vh - 0.5;
+              const ty = center * -14;
+              img.style.transform = 'translate3d(0, ' + ty.toFixed(2) + 'px, 0) scale(1.04)';
+            }
+          });
+        }
+
+        window.addEventListener('scroll', function () {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(onScrollFrame);
+          }
+        }, { passive: true });
+      }
+    })();
+  </script>
+</body>
+</html>

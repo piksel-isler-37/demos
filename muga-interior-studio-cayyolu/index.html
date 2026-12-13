@@ -1,0 +1,878 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Muga Dekorasyon İç Mimari | Çayyolu Ankara İç Mimarlık Stüdyosu</title>
+  <meta name="description" content="Çayyolu, Ankara merkezli Muga Dekorasyon İç Mimari; konut, villa ve ticari mekanlarda özel üretim mobilya, aydınlatma ve anahtar teslim iç mimari uygulama sunar.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      interpolate-size: allow-keywords;
+      --bg: #120F0D;
+      --bg: oklch(0.17 0.012 45);
+      --surface: #1C1714;
+      --surface: oklch(0.21 0.014 45);
+      --surface-elevated: #26201B;
+      --surface-elevated: oklch(0.25 0.016 45);
+      --ink: #EFEAE2;
+      --ink: oklch(0.93 0.012 75);
+      --muted: #B8AFA4;
+      --muted: oklch(0.75 0.016 70);
+      --accent: #C89D5C;
+      --accent: oklch(0.73 0.10 75);
+      --accent-hover: #D6AF72;
+      --accent-hover: oklch(0.78 0.10 75);
+      --accent-ink: #120F0D;
+      --accent-ink: oklch(0.17 0.012 45);
+      --border: rgb(239 234 226 / 0.14);
+      --border: oklch(0.93 0.012 75 / 0.14);
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --text-h2: clamp(2rem, 3.5vw, 3rem);
+      --text-body: 1.0625rem;
+      --text-sm: 0.9375rem;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --r-outer: 16px;
+      --pad: 6px;
+      --r-inner: calc(var(--r-outer) - var(--pad));
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      overflow-x: clip;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--accent);
+      transform-origin: 0 50%;
+      transform: scaleX(0);
+      z-index: 90;
+      pointer-events: none;
+    }
+
+    .wrap {
+      width: min(1240px, 100% - 40px);
+      margin-inline: auto;
+    }
+
+    /* Navbar (B) Floating Frosted-Glass Capsule Dock */
+    .dock-header {
+      position: fixed;
+      top: 16px;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      padding-inline: 16px;
+      pointer-events: none;
+    }
+    .dock-pill {
+      pointer-events: auto;
+      width: min(1180px, 100%);
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 6px 8px 6px 18px;
+      border-radius: 999px;
+      background: rgb(18 15 13 / 0.74);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+    }
+    .brand-wordmark {
+      font-family: var(--font-display);
+      font-size: clamp(0.9375rem, 1.7vw, 1.3125rem);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: var(--ink);
+      text-decoration: none;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 26px;
+    }
+    .nav-links a {
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 180ms var(--ease-out);
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .dock-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: var(--accent-ink);
+      font-size: 0.875rem;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      touch-action: manipulation;
+      transition: background-color 180ms var(--ease-out), scale 150ms ease-out;
+    }
+    .dock-cta:hover { background: var(--accent-hover); }
+    .dock-cta:active { scale: 0.97; }
+    @media (min-width: 860px) {
+      .nav-links { display: flex; }
+    }
+
+    /* Hero (B) Asymmetric Full-Bleed Cinematic */
+    .hero {
+      position: relative;
+      min-height: 100dvh;
+      display: flex;
+      align-items: flex-end;
+      padding-top: 104px;
+      padding-bottom: 92px;
+      overflow: hidden;
+      overflow-x: clip;
+    }
+    @media (min-width: 860px) {
+      .hero {
+        padding-bottom: clamp(48px, 6vw, 76px);
+      }
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+    .hero-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 60% 45%;
+      display: block;
+      will-change: transform;
+    }
+    @media (max-width: 640px) {
+      .hero-bg img { object-position: 52% 40%; }
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(15deg, rgb(18 15 13 / 0.92) 0%, rgb(18 15 13 / 0.58) 48%, rgb(18 15 13 / 0.18) 100%);
+      background: linear-gradient(15deg in oklch, oklch(0.15 0.012 45 / 0.93) 0%, oklch(0.15 0.012 45 / 0.60) 48%, oklch(0.15 0.012 45 / 0.18) 100%);
+    }
+    .hero-lockup {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+    }
+    .trust-line {
+      margin: 0 0 14px;
+      font-size: var(--text-sm);
+      font-weight: 500;
+      color: var(--muted);
+    }
+    .trust-line strong { color: var(--ink); font-weight: 700; }
+    h1 {
+      margin: 0 0 16px;
+      font-family: var(--font-display);
+      font-size: clamp(2.65rem, 5.8vw, 5.15rem);
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
+      color: var(--ink);
+    }
+    .hero-copy {
+      margin: 0 0 26px;
+      max-width: 54ch;
+      font-size: var(--text-body);
+      color: var(--muted);
+      text-wrap: pretty;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      background-color: var(--accent);
+      color: var(--accent-ink);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 700;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      touch-action: manipulation;
+      white-space: nowrap;
+      transition: background-color 180ms var(--ease-out), scale 150ms ease-out;
+    }
+    .btn-primary:hover { background-color: var(--accent-hover); }
+    .btn-primary:active { scale: 0.97; }
+
+    /* Sections */
+    section {
+      padding-block: clamp(56px, 7vw, 96px);
+      border-top: 1px solid var(--border);
+      scroll-margin-top: 92px;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-family: var(--font-display);
+      font-size: var(--text-h2);
+      font-weight: 600;
+      line-height: 1.16;
+      letter-spacing: -0.015em;
+      text-wrap: balance;
+      color: var(--ink);
+    }
+    h3 {
+      margin: 0 0 10px;
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.2vw, 1.875rem);
+      font-weight: 600;
+      line-height: 1.2;
+      text-wrap: balance;
+      color: var(--ink);
+    }
+    p {
+      margin: 0 0 14px;
+      font-size: var(--text-body);
+      color: var(--muted);
+      max-width: 62ch;
+      text-wrap: pretty;
+    }
+    p:last-child { margin-bottom: 0; }
+
+    /* Portfolio Gallery */
+    .gallery-pair {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      margin-top: 36px;
+    }
+    @media (min-width: 860px) {
+      .gallery-pair {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 44px;
+        align-items: start;
+      }
+    }
+    .gallery-item figure {
+      margin: 0;
+    }
+    .gallery-frame {
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      aspect-ratio: 3 / 2;
+    }
+    .gallery-frame.square-cut {
+      aspect-ratio: 4 / 3;
+    }
+    .gallery-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      will-change: transform;
+    }
+    .gallery-caption {
+      margin-top: 18px;
+    }
+    .spec-list {
+      list-style: none;
+      margin: 18px 0 0;
+      padding: 0;
+      border-top: 1px solid var(--border);
+    }
+    .spec-list li {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding-block: 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: var(--text-body);
+    }
+    .spec-list li span:first-child { color: var(--muted); }
+    .spec-list li span:last-child { color: var(--ink); font-weight: 500; text-align: right; }
+
+    /* Interactive Planner */
+    .planner-panel {
+      margin-top: 32px;
+      padding: clamp(22px, 3.5vw, 40px);
+      border-radius: var(--r-outer);
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .planner-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    @media (min-width: 860px) {
+      .planner-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 44px;
+      }
+    }
+    .control-group + .control-group { margin-top: 24px; }
+    .control-label {
+      display: block;
+      margin-bottom: 10px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .segmented {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: var(--pad);
+      border-radius: var(--r-outer);
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+    .seg-btn {
+      min-height: 48px;
+      padding: 10px 12px;
+      border: 0;
+      border-radius: var(--r-inner);
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), scale 150ms ease-out;
+    }
+    .seg-btn:hover { color: var(--ink); }
+    .seg-btn:active { scale: 0.97; }
+    .seg-btn[aria-pressed="true"] {
+      background: var(--surface-elevated);
+      color: var(--ink);
+      font-weight: 600;
+      border: 1px solid var(--border);
+    }
+
+    .planner-output {
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    @media (min-width: 860px) {
+      .planner-output {
+        padding-top: 0;
+        padding-left: 36px;
+        border-top: 0;
+        border-left: 1px solid var(--border);
+      }
+    }
+    .output-rows {
+      margin: 18px 0 24px;
+      border-top: 1px solid var(--border);
+    }
+    .output-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding-block: 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: var(--text-body);
+    }
+    .output-row span { color: var(--muted); }
+    .output-row strong { color: var(--ink); font-weight: 600; text-align: right; }
+
+    /* FAQ */
+    .faq-list {
+      margin-top: 28px;
+      border-top: 1px solid var(--border);
+    }
+    details { border-bottom: 1px solid var(--border); }
+    summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 48px;
+      padding-block: 18px;
+      font-size: var(--text-body);
+      font-weight: 600;
+      color: var(--ink);
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary svg { flex-shrink: 0; transition: transform 240ms var(--ease-out); }
+    details[open] summary svg { transform: rotate(45deg); }
+    details::details-content {
+      block-size: 0;
+      opacity: 0;
+      overflow: hidden;
+      content-visibility: allow-discrete;
+      transition: block-size 260ms var(--ease-out), opacity 220ms ease, content-visibility 260ms allow-discrete;
+    }
+    details[open]::details-content { block-size: auto; opacity: 1; }
+    .faq-body {
+      padding-bottom: 20px;
+      font-size: var(--text-body);
+      color: var(--muted);
+      max-width: 65ch;
+    }
+
+    /* Contact & Footer */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      margin-top: 24px;
+    }
+    @media (min-width: 860px) {
+      .contact-grid { grid-template-columns: 1.2fr 0.8fr; }
+    }
+    .address-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .btn-copy {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      font-family: var(--font-body);
+      font-size: var(--text-sm);
+      font-weight: 500;
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: background-color 180ms var(--ease-out), scale 150ms ease-out;
+    }
+    .btn-copy:hover { background: var(--surface-elevated); }
+    .btn-copy:active { scale: 0.97; }
+    .icon-swap {
+      position: relative;
+      width: 18px;
+      height: 18px;
+      display: inline-block;
+    }
+    .icon-swap svg {
+      position: absolute;
+      inset: 0;
+      transition: opacity 200ms ease, transform 200ms ease, filter 200ms ease;
+    }
+    .icon-swap .icon-active { opacity: 0; transform: scale(0.85); filter: blur(4px); }
+    [data-copied="true"] .icon-swap .icon-default { opacity: 0; transform: scale(0.85); filter: blur(4px); }
+    [data-copied="true"] .icon-swap .icon-active { opacity: 1; transform: scale(1); filter: blur(0); }
+
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      min-height: 48px;
+      padding-inline: 6px;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: var(--accent);
+    }
+    .text-link:hover { color: var(--accent); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-block: 28px 96px;
+      font-size: var(--text-sm);
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    @media (min-width: 860px) {
+      footer { padding-bottom: 36px; }
+    }
+
+    .mobile-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+      background: rgb(18 15 13 / 0.94);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+    }
+    .mobile-bar .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: var(--text-sm);
+      font-weight: 600;
+      text-decoration: none;
+      touch-action: manipulation;
+    }
+    @media (min-width: 860px) {
+      .mobile-bar { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .scroll-progress { display: none; }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" data-anim="scroll-progress" aria-hidden="true"></div>
+
+  <header class="dock-header">
+    <div class="dock-pill">
+      <a href="#top" class="brand-wordmark">Muga Dekorasyon İç Mimari</a>
+      <nav class="nav-links" aria-label="Ana gezinme">
+        <a href="#portfolyo">Uygulamalar</a>
+        <a href="#planlayici">Mekan Planlayıcı</a>
+        <a href="#iletisim">İletişim</a>
+      </nav>
+      <a href="#planlayici" class="dock-cta">Keşif Randevusu</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" style="border-top: 0;">
+      <div class="hero-bg">
+        <img src="assets/hero.jpg" alt="Çayyolu'nda sıcak aydınlatmalı mermer ada mutfak ve bukle oturma grubu iç mekan tasarımı" decoding="sync" fetchpriority="high" data-anim="hero-media">
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="wrap">
+        <div class="hero-lockup" data-anim="hero-masthead">
+          <p class="trust-line">Çayyolu, Ankara · <strong>5.0★</strong> Google (24 değerlendirme)</p>
+          <h1>Sessiz lüks, sıcak doku ve kusursuz işçilik.</h1>
+          <p class="hero-copy">Ankara Çayyolu’nda konut, villa ve ticari mekanlar için özel üretim mobilya, aydınlatma senaryosu ve anahtar teslim iç mimari uygulama sunuyoruz.</p>
+          <a href="https://wa.me/905327845142?text=Merhaba%2C%20%C3%87ayyolu%27ndaki%20mekan%C4%B1m%C4%B1z%20i%C3%A7in%20i%C3%A7%20mimari%20ke%C5%9Fif%20randevusu%20almak%20istiyoruz." target="_blank" rel="noopener noreferrer" class="btn-primary">
+            WhatsApp ile Keşif Planla
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolyo" class="wrap">
+      <h2>Mekanın ruhuna özel malzeme ve ışık kurgusu</h2>
+      <p>Her projede mermer, doğal ahşap kaplama, pirinç detaylar ve gizli ışık hatlarını milimetrik marangozluk işçiliğiyle bir araya getiriyoruz.</p>
+
+      <div class="gallery-pair">
+        <div class="gallery-item">
+          <figure>
+            <div class="gallery-frame">
+              <img src="assets/showcase-1.jpg" alt="Damarlı mermer ada tezgah ve koyu meşe kaplamalı özel üretim mutfak" decoding="sync" data-anim="editorial-media">
+            </div>
+            <figcaption class="gallery-caption">
+              <h3>Özel Üretim Mutfak ve Mobilya Detayları</h3>
+              <p>Doğal taş tezgahlar, kulp detayları gizlenmiş ahşap dolap cepheleri ve ankastre entegrasyonuyla mutfağı evin odak noktasına dönüştürüyoruz.</p>
+              <ul class="spec-list">
+                <li><span>Tezgah ve Yüzey</span><span>Doğal Mermer ve Porselen</span></li>
+                <li><span>Mobilya Üretimi</span><span>Ölçüye Özel Atölye İmalatı</span></li>
+              </ul>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="gallery-item">
+          <figure>
+            <div class="gallery-frame square-cut">
+              <img src="assets/showcase-2.jpg" alt="Antrasit duvar ve pirinç avize ile tamamlanan yatak odası iç mekanı" decoding="sync" data-anim="editorial-media">
+            </div>
+            <figcaption class="gallery-caption">
+              <h3>Yatak Odası ve Işık Senaryosu</h3>
+              <p>Pirinç aydınlatmalar, dokulu duvar yüzeyleri ve akustik tekstil seçimleriyle dinlenme alanlarında sıcak bir denge kuruyoruz.</p>
+              <ul class="spec-list">
+                <li><span>Aydınlatma</span><span>Katmanlı ve Dimmerli Senaryo</span></li>
+                <li><span>Teslim Modeli</span><span>Proje + Anahtar Teslim Uygulama</span></li>
+              </ul>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="planlayici" class="wrap" data-anim="scope-planner">
+      <h2>Mekan Kurgu ve Keşif Planlayıcısı</h2>
+      <p>Mekan türünü, alan aralığını ve tasarım odağını seçerek Çayyolu ekibimizle yapacağınız ön keşif görüşmesini anında planlayın.</p>
+
+      <div class="planner-panel">
+        <div class="planner-grid">
+          <div>
+            <div class="control-group">
+              <span class="control-label">Mekan Türü</span>
+              <div class="segmented" role="group" aria-label="Mekan Türü">
+                <button type="button" class="seg-btn" data-group="type" data-value="Konut" aria-pressed="true">Konut</button>
+                <button type="button" class="seg-btn" data-group="type" data-value="Villa" aria-pressed="false">Villa</button>
+                <button type="button" class="seg-btn" data-group="type" data-value="Ticari" aria-pressed="false">Ticari</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">Alan Aralığı</span>
+              <div class="segmented" role="group" aria-label="Alan Aralığı">
+                <button type="button" class="seg-btn" data-group="area" data-value="80–150 m²" aria-pressed="false">80–150 m²</button>
+                <button type="button" class="seg-btn" data-group="area" data-value="150–300 m²" aria-pressed="true">150–300 m²</button>
+                <button type="button" class="seg-btn" data-group="area" data-value="300+ m²" aria-pressed="false">300+ m²</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">Tasarım Odağı</span>
+              <div class="segmented" role="group" aria-label="Tasarım Odağı">
+                <button type="button" class="seg-btn" data-group="focus" data-value="Mutfak & Yaşam" aria-pressed="true">Mutfak & Yaşam</button>
+                <button type="button" class="seg-btn" data-group="focus" data-value="Yatak Odası" aria-pressed="false">Yatak Odası</button>
+                <button type="button" class="seg-btn" data-group="focus" data-value="Komple Anahtar Teslim" aria-pressed="false">Komple Teslim</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="planner-output">
+            <h3>Ön Keşif Özeti</h3>
+            <p id="plannerSummary">150–300 m² Konut için Mutfak & Yaşam odaklı iç mimari keşif planı.</p>
+            <div class="output-rows">
+              <div class="output-row"><span>3D Konsept Süresi</span><strong id="plannerDuration">2–3 Hafta</strong></div>
+              <div class="output-row"><span>Uygulama Kapsamı</span><strong id="plannerScope">Özel Mobilya + Aydınlatma</strong></div>
+              <div class="output-row"><span>Hizmet Bölgesi</span><strong>Çayyolu, İncek, Çankaya</strong></div>
+            </div>
+            <a id="plannerCta" href="https://wa.me/905327845142?text=Merhaba%2C%20150%E2%80%93300%20m%C2%B2%20Konut%20mekan%C4%B1m%C4%B1z%20i%C3%A7in%20Mutfak%20%26%20Ya%C5%9Fam%20oda%C4%9F%C4%B1nda%20i%C3%A7%20mimari%20ke%C5%9Fif%20randevusu%20almak%20istiyoruz." target="_blank" rel="noopener noreferrer" class="btn-primary">
+              Seçili Kapsamla Randevu Al
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap">
+      <h2>Sıkça Sorulan Sorular</h2>
+      <div class="faq-list">
+        <details>
+          <summary>
+            <span>Özel üretim mobilya ve dekorasyon işlerini kendi ekibinizle mi yapıyorsunuz?</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </summary>
+          <div class="faq-body">Evet. Tasarım onayının ardından tüm marangozluk, mermer, boya, aydınlatma ve ince yapı kalemlerini kendi uygulama ekiplerimizle yönetiyoruz.</div>
+        </details>
+        <details>
+          <summary>
+            <span>Uygulamaya geçmeden önce 3 boyutlu görselleştirme ve malzeme kartelası sunuyor musunuz?</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </summary>
+          <div class="faq-body">Evet. Seçilen ahşap kaplama, taş, kumaş ve metal numunelerini birebir inceleyebileceğiniz malzeme panosu ve fotogerçekçi 3D görsellerle onay alıyoruz.</div>
+        </details>
+        <details>
+          <summary>
+            <span>Çayyolu ve Ankara genelinde yerinde keşif randevusu nasıl oluşturuluyor?</span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          </summary>
+          <div class="faq-body">Pazartesi–Cumartesi 09:30–19:00 saatleri arasında WhatsApp üzerinden mekan ölçülerinizi paylaşarak yerinde keşif randevusu oluşturabilirsiniz.</div>
+        </details>
+      </div>
+    </section>
+
+    <section id="iletisim" class="wrap">
+      <h2>Çayyolu Stüdyo ve İletişim</h2>
+      <div class="contact-grid">
+        <div>
+          <p>Çayyolu Mah., 06662 Çankaya/Ankara</p>
+          <p>Telefon ve WhatsApp: <strong>0532 784 51 42</strong> · Instagram: <a href="https://www.instagram.com/mugainteriorstudio/" target="_blank" rel="noopener noreferrer" class="text-link">@mugainteriorstudio</a></p>
+          <div class="address-row">
+            <button type="button" class="btn-copy" id="copyAddressBtn" data-address="Çayyolu Mah., 06662 Çankaya/Ankara" data-copied="false">
+              <span class="icon-swap" aria-hidden="true">
+                <svg class="icon-default" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <svg class="icon-active" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6 9 17l-5-5"/></svg>
+              </span>
+              <span id="copyLabel">Adresi Kopyala</span>
+            </button>
+            <a href="https://www.google.com/maps/search/?api=1&query=Muga+Dekorasyon+%C4%B0%C3%A7+Mimari+%C3%87ayyolu+%C3%87ankaya+Ankara" target="_blank" rel="noopener noreferrer" class="text-link">Google Haritalar’da Aç</a>
+          </div>
+        </div>
+        <div>
+          <ul class="spec-list" style="margin-top: 0;">
+            <li><span>Pazartesi - Cumartesi</span><span>09:30–19:00</span></li>
+            <li><span>Pazar</span><span>Kapalı</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div class="footer-inner">
+      <span>Muga Dekorasyon İç Mimari · Çayyolu, Ankara</span>
+      <span>@mugainteriorstudio · 0532 784 51 42</span>
+    </div>
+  </footer>
+
+  <div class="mobile-bar">
+    <a href="https://www.google.com/maps/search/?api=1&query=Muga+Dekorasyon+%C4%B0%C3%A7+Mimari+%C3%87ayyolu+%C3%87ankaya+Ankara" target="_blank" rel="noopener noreferrer" class="btn-secondary">Yol Tarifi</a>
+    <a href="https://wa.me/905327845142?text=Merhaba%2C%20%C3%87ayyolu%27ndaki%20mekan%C4%B1m%C4%B1z%20i%C3%A7in%20ke%C5%9Fif%20randevusu%20almak%20istiyoruz." target="_blank" rel="noopener noreferrer" class="btn-primary">WhatsApp</a>
+  </div>
+
+  <!-- ANIMATION_PLAN: { "tier": "stage_1_scrolltide_hybrid", "progressBar": "scroll-progress", "scrollLinked": ["hero-media", "editorial-media"], "interactive": ["scope-planner"], "reducedMotion": "prefers-reduced-motion: reduce" } -->
+  <script>
+    (function () {
+      const state = {
+        type: 'Konut',
+        area: '150–300 m²',
+        focus: 'Mutfak & Yaşam'
+      };
+
+      const durations = {
+        '80–150 m²': '1–2 Hafta',
+        '150–300 m²': '2–3 Hafta',
+        '300+ m²': '3–4 Hafta'
+      };
+
+      const scopes = {
+        'Mutfak & Yaşam': 'Özel Mobilya + Aydınlatma',
+        'Yatak Odası': 'Duvar Dokusu + Tekstil + Işık',
+        'Komple Anahtar Teslim': 'Tasarım + İnce Yapı + Teslim'
+      };
+
+      const summaryEl = document.getElementById('plannerSummary');
+      const durationEl = document.getElementById('plannerDuration');
+      const scopeEl = document.getElementById('plannerScope');
+      const ctaEl = document.getElementById('plannerCta');
+
+      function updatePlanner() {
+        summaryEl.textContent = state.area + ' ' + state.type + ' için ' + state.focus + ' odaklı iç mimari keşif planı.';
+        durationEl.textContent = durations[state.area] || '2–3 Hafta';
+        scopeEl.textContent = scopes[state.focus] || 'Özel Mobilya + Aydınlatma';
+        const msg = 'Merhaba, ' + state.area + ' ' + state.type + ' mekanımız için ' + state.focus + ' odağında iç mimari keşif randevusu almak istiyoruz.';
+        ctaEl.href = 'https://wa.me/905327845142?text=' + encodeURIComponent(msg);
+      }
+
+      document.querySelectorAll('.seg-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          const group = btn.dataset.group;
+          state[group] = btn.dataset.value;
+          document.querySelectorAll('.seg-btn[data-group="' + group + '"]').forEach(function (peer) {
+            peer.setAttribute('aria-pressed', peer === btn ? 'true' : 'false');
+          });
+          updatePlanner();
+        });
+      });
+
+      const copyBtn = document.getElementById('copyAddressBtn');
+      const copyLabel = document.getElementById('copyLabel');
+      copyBtn.addEventListener('click', function () {
+        const addr = copyBtn.dataset.address;
+        const done = function () {
+          copyBtn.dataset.copied = 'true';
+          copyLabel.textContent = 'Adres Kopyalandı';
+          setTimeout(function () {
+            copyBtn.dataset.copied = 'false';
+            copyLabel.textContent = 'Adresi Kopyala';
+          }, 2200);
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(addr).then(done).catch(done);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = addr;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          done();
+        }
+      });
+
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const progressBar = document.querySelector('[data-anim="scroll-progress"]');
+        const heroMedia = document.querySelector('[data-anim="hero-media"]');
+        const editorialMedia = Array.from(document.querySelectorAll('[data-anim="editorial-media"]'));
+        let ticking = false;
+
+        function onScrollFrame() {
+          ticking = false;
+          const docH = document.documentElement.scrollHeight - window.innerHeight;
+          const p = docH > 0 ? Math.min(1, Math.max(0, window.scrollY / docH)) : 0;
+          if (progressBar) {
+            progressBar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+          }
+          if (heroMedia) {
+            const heroShift = Math.min(1, window.scrollY / Math.max(1, window.innerHeight));
+            const scale = 1 + heroShift * 0.05;
+            heroMedia.style.transform = 'scale(' + scale.toFixed(4) + ')';
+          }
+          const vh = window.innerHeight;
+          editorialMedia.forEach(function (img) {
+            const rect = img.getBoundingClientRect();
+            if (rect.bottom > 0 && rect.top < vh) {
+              const center = (rect.top + rect.height / 2) / vh - 0.5;
+              const ty = center * -14;
+              img.style.transform = 'translate3d(0, ' + ty.toFixed(2) + 'px, 0) scale(1.04)';
+            }
+          });
+        }
+
+        window.addEventListener('scroll', function () {
+          if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(onScrollFrame);
+          }
+        }, { passive: true });
+      }
+    })();
+  </script>
+</body>
+</html>

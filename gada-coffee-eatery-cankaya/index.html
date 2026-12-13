@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>GADA Coffee &amp; Eatery · Çankaya, Ankara</title>
+  <meta name="description" content="Güvenevler, Çankaya'da ekşi maya sandviçler, nitelikli kahve ve Coffict dijital sadakat kartı. GADA Coffee &amp; Eatery." />
+  <meta name="theme-color" content="#ECECE5" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..500&family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet" />
+
+  <!-- ANIMATION_PLAN: {
+    "stage": 2,
+    "references": [
+      "scrolltide-ai-studio/patterns/reel.md",
+      "scrolltide-ai-studio/patterns/type.md",
+      "scrolltide-ai-studio/house-style.md"
+    ],
+    "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "durationRangeMs": [140, 240],
+    "gpuPropertiesOnly": ["transform", "opacity", "scale", "filter"],
+    "hooks": {
+      "hero-photo": "Stage 2 hero photograph (assets/hero.jpg) with passive translate3d scroll-depth parallax and directional sunlit #ECECE5 OKLCH scrim",
+      "hero-title": "Type resolve entrance on load (opacity + translateY/scale 0.97 to 1, 240ms cubic-bezier(0.22, 1, 0.36, 1)) inspired by patterns/type.md",
+      "menu-track": "Category filter transition across GADA Günlük Menü rows (opacity + translateY, 200ms cubic-bezier(0.22, 1, 0.36, 1)) adapted from patterns/reel.md",
+      "loyalty-card": "Interactive Coffict 6-stamp counter with tactile stamp scale-in (180ms cubic-bezier(0.22, 1, 0.36, 1))",
+      "location-section": "Lower section editorial reveal on scroll intersection (GPU opacity + translateY, 220ms cubic-bezier(0.22, 1, 0.36, 1))",
+      "copy-address": "1-tap clipboard copy with filter: blur(4px) icon-swap (200ms cubic-bezier(0.22, 1, 0.36, 1))",
+      "faq-accordion": "Smooth <details> disclosure via interpolate-size: allow-keywords + section reveal (240ms cubic-bezier(0.22, 1, 0.36, 1))",
+      "mobile-bar": "Sticky mobile thumb-zone bar with tactile button press scale 0.97 (140ms cubic-bezier(0.22, 1, 0.36, 1))"
+    }
+  } -->
+
+  <style>
+    :root {
+      interpolate-size: allow-keywords;
+
+      --canvas: #ECECE5;
+      --canvas: oklch(0.935 0.011 98);
+      --surface: #E1E0D6;
+      --surface: oklch(0.896 0.014 96);
+      --surface-elevated: #F4F3EE;
+      --surface-elevated: oklch(0.962 0.008 98);
+      --ink: #1E1915;
+      --ink: oklch(0.215 0.015 58);
+      --ink-muted: rgb(30 25 21 / 0.74);
+      --ink-soft: rgb(30 25 21 / 0.58);
+      --border-hairline: rgb(30 25 21 / 0.12);
+      --border-strong: rgb(30 25 21 / 0.24);
+      --sage: #2E6146;
+      --sage: oklch(0.448 0.072 155);
+      --sage-hover: #244F38;
+      --sage-soft: rgb(46 97 70 / 0.11);
+      --pepper: #C83E26;
+      --pepper: oklch(0.545 0.175 29);
+      --on-accent: #FAF9F5;
+
+      --font-display: "Fraunces", Georgia, serif;
+      --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+      --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
+      --t-fast: 150ms;
+      --t-mid: 220ms;
+
+      --shadow-card: 0 1px 2px rgb(30 25 21 / 0.05), 0 12px 28px -8px rgb(30 25 21 / 0.07);
+      --container: 1120px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--canvas);
+      color: var(--ink);
+      overflow-x: clip;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.55;
+      font-variant-numeric: tabular-nums;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: clip;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 500;
+      text-wrap: balance;
+      letter-spacing: -0.025em;
+    }
+
+    p {
+      margin: 0;
+      text-wrap: pretty;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: 0;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--sage);
+      outline-offset: 3px;
+      border-radius: 4px;
+    }
+
+    /* Header: single-line, borderless, translucent, zero wrapping at 390px */
+    .site-header {
+      position: fixed;
+      inset-block-start: 0;
+      inset-inline: 0;
+      z-index: 40;
+      background: rgb(236 236 229 / 0.80);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+    }
+
+    .header-inner {
+      max-width: var(--container);
+      margin-inline: auto;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 60px;
+    }
+
+    .brand-mark {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 1.125rem;
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      white-space: nowrap;
+    }
+
+    .header-nav a {
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      padding-block: 6px;
+      transition: color var(--t-fast) var(--ease-studio);
+    }
+
+    .header-nav a:hover {
+      color: var(--ink);
+    }
+
+    .header-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: 999px;
+      background-color: var(--sage);
+      color: var(--on-accent);
+      font-size: 0.875rem;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+      touch-action: manipulation;
+      transition: scale var(--t-fast) var(--ease-studio), background-color var(--t-fast) var(--ease-studio);
+    }
+
+    .header-cta:hover {
+      background-color: var(--sage-hover);
+    }
+
+    .header-cta:active {
+      scale: 0.97;
+    }
+
+    @media (min-width: 768px) {
+      .header-inner {
+        padding: 14px 32px;
+      }
+      .header-nav {
+        gap: 28px;
+      }
+      .header-nav a {
+        font-size: 0.9375rem;
+      }
+      .header-cta {
+        min-height: 42px;
+        padding: 0 18px;
+      }
+    }
+
+    /* Monumental Full-Bleed Editorial Hero Stage (no border box) */
+    .hero {
+      position: relative;
+      min-height: 100dvh;
+      display: flex;
+      align-items: flex-end;
+      padding: 96px 20px 84px;
+      overflow: clip;
+    }
+
+    .hero-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 65% center;
+      display: block;
+      pointer-events: none;
+      z-index: 0;
+      will-change: transform;
+      transform: scale(1.06) translate3d(0, var(--hero-depth, 0px), 0);
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background: linear-gradient(
+        0deg,
+        rgb(236 236 229 / 0.94) 0%,
+        rgb(236 236 229 / 0.76) 54%,
+        rgb(236 236 229 / 0.16) 100%
+      );
+      background: linear-gradient(
+        0deg in oklch,
+        oklch(0.935 0.011 98 / 0.94) 0%,
+        oklch(0.935 0.011 98 / 0.76) 54%,
+        oklch(0.935 0.011 98 / 0.16) 100%
+      );
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      gap: 20px;
+      padding: clamp(16px, 3vw, 28px) clamp(16px, 3vw, 28px) clamp(16px, 3vw, 28px) 0;
+    }
+
+    @media (min-width: 768px) {
+      .hero {
+        align-items: center;
+        padding: 112px 32px 72px;
+      }
+      .hero-scrim {
+        background: linear-gradient(
+          90deg,
+          rgb(236 236 229 / 0.92) 0%,
+          rgb(236 236 229 / 0.70) 48%,
+          rgb(236 236 229 / 0.15) 100%
+        );
+        background: linear-gradient(
+          90deg in oklch,
+          oklch(0.935 0.011 98 / 0.92) 0%,
+          oklch(0.935 0.011 98 / 0.70) 48%,
+          oklch(0.935 0.011 98 / 0.15) 100%
+        );
+      }
+    }
+
+    .hero-accent-rule {
+      width: 44px;
+      height: 2px;
+      background-color: var(--pepper);
+    }
+
+    .trust-line {
+      font-size: 0.9375rem;
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .trust-star {
+      color: var(--pepper);
+    }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 8vw, 6.5rem);
+      line-height: 0.96;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+      max-width: 11ch;
+      animation: gadaTitleIn 240ms var(--ease-studio) backwards;
+    }
+
+    .hero-lead {
+      font-size: clamp(1.0625rem, 1.9vw, 1.25rem);
+      line-height: 1.5;
+      color: var(--ink-muted);
+      max-width: 38ch;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 26px;
+      border-radius: 999px;
+      background-color: var(--sage);
+      color: var(--on-accent);
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      touch-action: manipulation;
+      transition: scale var(--t-fast) var(--ease-studio), background-color var(--t-fast) var(--ease-studio);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--sage-hover);
+    }
+
+    .btn-primary:active {
+      scale: 0.97;
+    }
+
+    .hero-meta-line {
+      font-size: 0.875rem;
+      color: var(--ink-soft);
+      padding-top: 2px;
+    }
+
+    @keyframes gadaTitleIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.97);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* Sections: Flat editorial grouping, 3 body sizes max below hero (14px, 16px, 18px) */
+    .section {
+      max-width: var(--container);
+      margin-inline: auto;
+      padding: clamp(52px, 8vw, 88px) 20px;
+      border-top: 1px solid var(--border-hairline);
+      scroll-margin-top: 84px;
+    }
+
+    @media (min-width: 768px) {
+      .section {
+        padding-inline: 32px;
+      }
+    }
+
+    .section-reveal {
+      transition: opacity 220ms var(--ease-studio), transform 220ms var(--ease-studio);
+    }
+
+    .section-head {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .section-title {
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      line-height: 1.08;
+    }
+
+    .section-sub {
+      font-size: 1rem;
+      color: var(--ink-muted);
+      max-width: 54ch;
+    }
+
+    /* Interactive 1: Filterable GADA Günlük Menü */
+    .menu-controls {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 24px;
+      overflow-x: auto;
+      scroll-snap-type: x proximity;
+      padding-bottom: 4px;
+      -webkit-mask-image: linear-gradient(90deg, black 0%, black 94%, transparent 100%);
+      mask-image: linear-gradient(90deg, black 0%, black 94%, transparent 100%);
+    }
+
+    .menu-tab {
+      min-height: 48px;
+      padding: 0 18px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: transparent;
+      color: var(--ink);
+      font-size: 0.875rem;
+      font-weight: 600;
+      white-space: nowrap;
+      scroll-snap-align: start;
+      transition: scale var(--t-fast) var(--ease-studio), background-color var(--t-fast) var(--ease-studio), color var(--t-fast) var(--ease-studio), border-color var(--t-fast) var(--ease-studio);
+    }
+
+    .menu-tab:hover {
+      background-color: var(--surface);
+    }
+
+    .menu-tab:active {
+      scale: 0.97;
+    }
+
+    .menu-tab[aria-selected="true"] {
+      background-color: var(--ink);
+      border-color: var(--ink);
+      color: var(--canvas);
+    }
+
+    .menu-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--border-hairline);
+      transition: opacity var(--t-mid) var(--ease-studio), transform var(--t-mid) var(--ease-studio);
+    }
+
+    .menu-list.is-switching {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+
+    .menu-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 6px 24px;
+      align-items: baseline;
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .menu-item-name {
+      font-size: 1.125rem;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .menu-item-note {
+      font-size: 0.875rem;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      text-align: right;
+    }
+
+    .menu-item-desc {
+      grid-column: 1 / -1;
+      font-size: 1rem;
+      color: var(--ink-muted);
+      max-width: 60ch;
+    }
+
+    @media (max-width: 640px) {
+      .menu-row {
+        grid-template-columns: 1fr;
+      }
+      .menu-item-note {
+        text-align: left;
+      }
+    }
+
+    /* Interactive 2: Coffict Dijital Sadakat Kartı */
+    .coffict-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+
+    @media (min-width: 820px) {
+      .coffict-layout {
+        grid-template-columns: 1fr 1.05fr;
+        gap: 48px;
+      }
+    }
+
+    .coffict-card {
+      background-color: var(--surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 18px;
+      padding: clamp(22px, 4vw, 32px);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .coffict-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border-hairline);
+      padding-bottom: 14px;
+    }
+
+    .coffict-brand {
+      font-family: var(--font-display);
+      font-size: 1.375rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .coffict-counter {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--sage);
+    }
+
+    .stamp-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 480px) {
+      .stamp-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+    }
+
+    .stamp-slot {
+      aspect-ratio: 1;
+      min-height: 48px;
+      border-radius: 999px;
+      border: 1.5px dashed var(--border-strong);
+      background-color: var(--surface-elevated);
+      display: grid;
+      place-items: center;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      transition: scale var(--t-fast) var(--ease-studio), background-color var(--t-mid) var(--ease-studio), border-color var(--t-mid) var(--ease-studio), color var(--t-mid) var(--ease-studio);
+    }
+
+    .stamp-slot:active {
+      scale: 0.94;
+    }
+
+    .stamp-slot[data-stamped="true"] {
+      border-style: solid;
+      border-color: var(--sage);
+      background-color: var(--sage);
+      color: var(--on-accent);
+      animation: stampPop 190ms var(--ease-studio);
+    }
+
+    .stamp-slot[data-reward="true"][data-stamped="true"] {
+      border-color: var(--pepper);
+      background-color: var(--pepper);
+    }
+
+    @keyframes stampPop {
+      0% { transform: scale(0.86); }
+      60% { transform: scale(1.06); }
+      100% { transform: scale(1); }
+    }
+
+    .coffict-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .coffict-status {
+      font-size: 0.875rem;
+      color: var(--ink-muted);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface-elevated);
+      color: var(--ink);
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: scale var(--t-fast) var(--ease-studio), background-color var(--t-fast) var(--ease-studio);
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--canvas);
+    }
+
+    .btn-secondary:active {
+      scale: 0.97;
+    }
+
+    /* Location & Hours */
+    .location-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    @media (min-width: 768px) {
+      .location-grid {
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 48px;
+      }
+    }
+
+    .info-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .info-row {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .info-label {
+      font-size: 0.875rem;
+      color: var(--ink-soft);
+      font-weight: 500;
+    }
+
+    .info-value {
+      font-size: 1rem;
+      color: var(--ink);
+      font-weight: 500;
+    }
+
+    .info-link {
+      text-decoration: underline;
+      text-decoration-color: var(--border-strong);
+      text-underline-offset: 4px;
+      transition: text-decoration-color var(--t-fast) var(--ease-studio);
+    }
+
+    .info-link:hover {
+      text-decoration-color: var(--sage);
+    }
+
+    .location-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    /* 1-tap Copy Address with blurred icon-swap */
+    .copy-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 22px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface);
+      color: var(--ink);
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: scale var(--t-fast) var(--ease-studio), background-color var(--t-fast) var(--ease-studio), border-color var(--t-fast) var(--ease-studio);
+    }
+
+    .copy-btn:hover {
+      background-color: var(--surface-elevated);
+    }
+
+    .copy-btn:active {
+      scale: 0.97;
+    }
+
+    .copy-btn[data-copied="true"] {
+      border-color: var(--sage);
+      background-color: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    .icon-swap {
+      position: relative;
+      width: 18px;
+      height: 18px;
+      display: inline-grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .icon-swap svg {
+      position: absolute;
+      inset: 0;
+      width: 18px;
+      height: 18px;
+      transition: opacity 200ms var(--ease-studio), transform 200ms var(--ease-studio), filter 200ms var(--ease-studio);
+    }
+
+    .icon-swap .icon-active {
+      opacity: 0;
+      transform: scale(0.85);
+      filter: blur(4px);
+    }
+
+    .copy-btn[data-copied="true"] .icon-swap .icon-default {
+      opacity: 0;
+      transform: scale(0.85);
+      filter: blur(4px);
+    }
+
+    .copy-btn[data-copied="true"] .icon-swap .icon-active {
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0);
+    }
+
+    /* FAQ Accordion (<details> + interpolate-size: allow-keywords) */
+    .faq-list {
+      border-top: 1px solid var(--border-hairline);
+    }
+
+    .faq-item {
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .faq-item summary {
+      list-style: none;
+      min-height: 54px;
+      padding: 16px 0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      cursor: pointer;
+      font-size: 1.125rem;
+      font-weight: 500;
+      color: var(--ink);
+      touch-action: manipulation;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-plus {
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+      transition: transform 240ms var(--ease-studio);
+      color: var(--ink-muted);
+    }
+
+    .faq-item[open] .faq-plus {
+      transform: rotate(45deg);
+      color: var(--sage);
+    }
+
+    .faq-item::details-content {
+      block-size: 0;
+      opacity: 0;
+      overflow: clip;
+      transition: block-size 240ms var(--ease-studio), opacity 220ms var(--ease-studio), content-visibility 240ms allow-discrete;
+    }
+
+    .faq-item[open]::details-content {
+      block-size: auto;
+      opacity: 1;
+    }
+
+    .faq-body {
+      padding-bottom: 20px;
+      font-size: 1rem;
+      color: var(--ink-muted);
+      max-width: 64ch;
+    }
+
+    /* Footer */
+    .site-footer {
+      max-width: var(--container);
+      margin-inline: auto;
+      padding: 36px 20px 96px;
+      border-top: 1px solid var(--border-hairline);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      font-size: 0.875rem;
+      color: var(--ink-soft);
+    }
+
+    @media (min-width: 768px) {
+      .site-footer {
+        padding: 40px 32px 56px;
+      }
+    }
+
+    /* Sticky Mobile Thumb-Zone Action Bar */
+    .mobile-bar {
+      position: fixed;
+      inset-block-end: 0;
+      inset-inline: 0;
+      z-index: 45;
+      background: rgb(236 236 229 / 0.92);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border-hairline);
+      padding: 10px 16px max(12px, env(safe-area-inset-bottom));
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 10px;
+    }
+
+    .mobile-bar-secondary {
+      min-height: 48px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background-color: var(--surface-elevated);
+      color: var(--ink);
+      font-size: 0.875rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      touch-action: manipulation;
+      transition: scale 140ms var(--ease-studio);
+    }
+
+    .mobile-bar-primary {
+      min-height: 48px;
+      border-radius: 999px;
+      background-color: var(--sage);
+      color: var(--on-accent);
+      font-size: 0.875rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      touch-action: manipulation;
+      transition: scale 140ms var(--ease-studio), background-color 140ms var(--ease-studio);
+    }
+
+    .mobile-bar-secondary:active,
+    .mobile-bar-primary:active {
+      scale: 0.97;
+    }
+
+    @media (min-width: 768px) {
+      .mobile-bar {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .hero-title {
+        animation: none;
+      }
+      .hero-photo {
+        transform: none;
+      }
+      .stamp-slot[data-stamped="true"] {
+        animation: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" class="brand-mark">GADA</a>
+      <nav class="header-nav" aria-label="Ana gezinme">
+        <a href="#menu">Menü</a>
+        <a href="#coffict">Coffict</a>
+        <a href="#konum">Konum</a>
+      </nav>
+      <a
+        class="header-cta"
+        href="https://wa.me/905068447976?text=Merhaba%2C%20GADA%20Coffee%20%26%20Eatery%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        WhatsApp
+      </a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Full-Bleed Architectural Editorial Hero Stage -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <img
+        src="assets/hero.jpg"
+        alt="GADA Coffee &amp; Eatery taze kruvasan ve nitelikli kahve"
+        class="hero-photo"
+        id="heroPhoto"
+        data-anim="hero-photo"
+        loading="eager"
+        decoding="async"
+      />
+      <div class="hero-scrim" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <span class="hero-accent-rule" aria-hidden="true"></span>
+        <p class="trust-line">
+          Çankaya · 4.9 <span class="trust-star" aria-hidden="true">★</span> (162 Google Yorumu)
+        </p>
+        <h1 id="hero-heading" class="hero-title" data-anim="hero-title">
+          GADA Coffee &amp; Eatery
+        </h1>
+        <p class="hero-lead">
+          Güvenevler'de günlük ekşi maya sandviçler, nitelikli kahve ve Coffict dijital sadakat kartı.
+        </p>
+        <a
+          class="btn-primary"
+          href="https://wa.me/905068447976?text=Merhaba%2C%20GADA%20Coffee%20%26%20Eatery%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z" />
+          </svg>
+          WhatsApp ile Masa &amp; Paket
+        </a>
+        <p class="hero-meta-line">
+          Pazartesi, Cumartesi 09:00–21:00 · Pazar 10:00–19:00
+        </p>
+      </div>
+    </section>
+
+    <!-- 1. Filterable GADA Günlük Menü -->
+    <section id="menu" class="section" aria-labelledby="menu-heading">
+      <div class="section-head">
+        <h2 id="menu-heading" class="section-title">GADA Günlük Menü</h2>
+        <p class="section-sub">
+          Mevsimsel çekirdekler ve her sabah tezgahta hazırlanan ekşi maya eşlikçiler. Güncel fiyatlar tezgahta.
+        </p>
+      </div>
+
+      <div class="menu-controls" role="tablist" aria-label="Menü kategorileri">
+        <button type="button" class="menu-tab" role="tab" aria-selected="true" data-cat="kahve">
+          Kahve
+        </button>
+        <button type="button" class="menu-tab" role="tab" aria-selected="false" data-cat="sandvic">
+          Ekşi Maya &amp; Kahvaltı
+        </button>
+        <button type="button" class="menu-tab" role="tab" aria-selected="false" data-cat="tatli">
+          Tatlılar
+        </button>
+      </div>
+
+      <ul class="menu-list" id="menuList" data-anim="menu-track" aria-live="polite">
+        <li class="menu-row">
+          <span class="menu-item-name">V60 &amp; Pour Over</span>
+          <span class="menu-item-note">Tek kökenli çekirdek · Taze demleme</span>
+          <p class="menu-item-desc">Günün tek kökenli çekirdeğinden taze öğütülüp demlenen filtre kahve.</p>
+        </li>
+        <li class="menu-row">
+          <span class="menu-item-name">Flat White</span>
+          <span class="menu-item-note">Çift shot espresso · Mikro süt köpüğü</span>
+          <p class="menu-item-desc">Çift shot espresso ve ince dokulu mikro süt köpüğü dengesi.</p>
+        </li>
+        <li class="menu-row">
+          <span class="menu-item-name">Cortado</span>
+          <span class="menu-item-note">Eşit espresso · Sıcak süt</span>
+          <p class="menu-item-desc">Eşit oranda espresso ve sıcak süt ile kısa, yoğun içim.</p>
+        </li>
+        <li class="menu-row">
+          <span class="menu-item-name">Cold Brew</span>
+          <span class="menu-item-note">Uzun soğuk demleme · Düşük asidite</span>
+          <p class="menu-item-desc">Uzun saatler soğuk demlenen, düşük asiditeli ferah kahve.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 2. Coffict Dijital Sadakat Kartı -->
+    <section id="coffict" class="section" aria-labelledby="coffict-heading">
+      <div class="coffict-layout">
+        <div class="section-head" style="margin-bottom: 0;">
+          <h2 id="coffict-heading" class="section-title">Coffict Dijital Sadakat Kartı</h2>
+          <p class="section-sub">
+            Kağıt kart taşımadan tezgahta QR kodunuzu okutun, her nitelikli kahvede damganızı anında biriktirin.
+          </p>
+        </div>
+
+        <div class="coffict-card" data-anim="loyalty-card">
+          <div class="coffict-top">
+            <span class="coffict-brand">Coffict · GADA</span>
+            <span class="coffict-counter" id="stampCountText">3 / 6 Damga</span>
+          </div>
+
+          <div class="stamp-grid" id="stampGrid" role="group" aria-label="Coffict 6 damgalı sadakat kartı önizlemesi">
+            <button type="button" class="stamp-slot" data-index="1" data-stamped="true" aria-label="1. damga">1</button>
+            <button type="button" class="stamp-slot" data-index="2" data-stamped="true" aria-label="2. damga">2</button>
+            <button type="button" class="stamp-slot" data-index="3" data-stamped="true" aria-label="3. damga">3</button>
+            <button type="button" class="stamp-slot" data-index="4" data-stamped="false" aria-label="4. damga">4</button>
+            <button type="button" class="stamp-slot" data-index="5" data-stamped="false" aria-label="5. damga">5</button>
+            <button type="button" class="stamp-slot" data-index="6" data-stamped="false" data-reward="true" aria-label="6. damga ikram">6</button>
+          </div>
+
+          <div class="coffict-actions">
+            <span class="coffict-status" id="coffictStatus">Önizleme: Damga eklemek için dokun</span>
+            <button type="button" class="btn-secondary" id="addStampBtn">
+              Damga Ekle
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Konum, Saatler ve Adres Kopyala -->
+    <section id="konum" class="section section-reveal" data-anim="location-section" aria-labelledby="konum-heading">
+      <div class="section-head">
+        <h2 id="konum-heading" class="section-title">Konum &amp; Saatler</h2>
+        <p class="section-sub">
+          Kıbrıs Sokak'ta sessiz çalışma köşeleri ve taze kahve kokusuyla bekliyoruz.
+        </p>
+      </div>
+
+      <div class="location-grid">
+        <ul class="info-list">
+          <li class="info-row">
+            <span class="info-label">Adres</span>
+            <span class="info-value" id="addressText">Güvenevler, Kıbrıs Sk. 29-B, 06690 Çankaya/Ankara, Türkiye</span>
+          </li>
+          <li class="info-row">
+            <span class="info-label">Çalışma Saatleri</span>
+            <span class="info-value">Pazartesi, Cumartesi 09:00–21:00 · Pazar 10:00–19:00</span>
+          </li>
+          <li class="info-row">
+            <span class="info-label">Telefon / WhatsApp</span>
+            <span class="info-value">
+              <a class="info-link" href="tel:+905068447976">+90 506 844 79 76</a>
+            </span>
+          </li>
+          <li class="info-row">
+            <span class="info-label">Instagram</span>
+            <span class="info-value">
+              <a class="info-link" href="https://www.instagram.com/gada.coffee/" target="_blank" rel="noopener noreferrer">@gada.coffee</a>
+            </span>
+          </li>
+        </ul>
+
+        <div class="location-actions">
+          <button type="button" class="copy-btn" id="copyAddressBtn" data-copied="false" data-anim="copy-address">
+            <span class="icon-swap" aria-hidden="true">
+              <svg class="icon-default" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <svg class="icon-active" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </span>
+            <span id="copyBtnLabel">Adresi Kopyala</span>
+          </button>
+
+          <a
+            class="btn-secondary"
+            href="https://maps.google.com/?cid=13155918577070021735"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+              <circle cx="12" cy="10" r="3"></circle>
+            </svg>
+            Google Haritalar'da Aç
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Sıkça Sorulan Sorular -->
+    <section id="sss" class="section section-reveal" aria-labelledby="sss-heading">
+      <div class="section-head">
+        <h2 id="sss-heading" class="section-title">Sıkça Sorulan Sorular</h2>
+      </div>
+
+      <div class="faq-list" data-anim="faq-accordion">
+        <details class="faq-item">
+          <summary>
+            <span>Coffict dijital sadakat kartı nasıl kullanılır?</span>
+            <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </summary>
+          <div class="faq-body">
+            Sipariş sırasında tezgahtaki Coffict QR kodunu telefonunuzla okutarak her nitelikli kahvede dijital damganızı toplayabilirsiniz. Fiziksel kart taşımanıza gerek kalmaz.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>Ekşi maya sandviçler günün hangi saatlerinde bulunuyor?</span>
+            <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </summary>
+          <div class="faq-body">
+            Ekşi maya sandviçlerimiz her gün açılış saatiyle birlikte tezgahta yerini alır. Günlük stok durumunu öğrenmek veya paket ayırtmak için WhatsApp üzerinden yazabilirsiniz.
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>Çalışma saatleriniz nedir?</span>
+            <svg class="faq-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </summary>
+          <div class="faq-body">
+            Pazartesi, Cumartesi 09:00–21:00 saatleri arasında, Pazar günleri ise 10:00–19:00 saatleri arasında hizmet veriyoruz.
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>GADA Coffee &amp; Eatery · Güvenevler, Çankaya / Ankara</span>
+    <span>4.9 ★ (162 Google Yorumu)</span>
+  </footer>
+
+  <!-- Sticky Mobile Thumb-Zone Action Bar -->
+  <div class="mobile-bar" data-anim="mobile-bar" role="region" aria-label="Hızlı işlemler">
+    <a
+      class="mobile-bar-secondary"
+      href="https://maps.google.com/?cid=13155918577070021735"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      Yol Tarifi
+    </a>
+    <a
+      class="mobile-bar-primary"
+      href="https://wa.me/905068447976?text=Merhaba%2C%20GADA%20Coffee%20%26%20Eatery%20hakk%C4%B1nda%20bilgi%20almak%20istiyorum."
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      WhatsApp
+    </a>
+  </div>
+
+  <script>
+    (function () {
+      /* 1. Stage 2 Scroll-Depth Parallax for hero-photo */
+      var heroPhoto = document.getElementById("heroPhoto");
+      var prefersReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (heroPhoto && !prefersReduced) {
+        var ticking = false;
+        window.addEventListener("scroll", function () {
+          if (ticking) return;
+          ticking = true;
+          requestAnimationFrame(function () {
+            var y = Math.min(window.scrollY || 0, 720);
+            heroPhoto.style.setProperty("--hero-depth", (y * 0.04).toFixed(1) + "px");
+            ticking = false;
+          });
+        }, { passive: true });
+      }
+
+      /* 2. Filterable GADA Günlük Menü */
+      var MENU_DATA = {
+        kahve: [
+          { name: "V60 & Pour Over", note: "Tek kökenli çekirdek · Taze demleme", desc: "Günün tek kökenli çekirdeğinden taze öğütülüp demlenen filtre kahve." },
+          { name: "Flat White", note: "Çift shot espresso · Mikro süt köpüğü", desc: "Çift shot espresso ve ince dokulu mikro süt köpüğü dengesi." },
+          { name: "Cortado", note: "Eşit espresso · Sıcak süt", desc: "Eşit oranda espresso ve sıcak süt ile kısa, yoğun içim." },
+          { name: "Cold Brew", note: "Uzun soğuk demleme · Düşük asidite", desc: "Uzun saatler soğuk demlenen, düşük asiditeli ferah kahve." }
+        ],
+        sandvic: [
+          { name: "Ekşi Maya Tost & Peynirli", note: "Uzun fermente ekşi maya · Seçili peynirler", desc: "Uzun fermente ekşi maya dilimleri arasında seçili peynir çeşitleri." },
+          { name: "Füme Etli Ekşi Maya Sandviç", note: "Taze yeşillikler · Hardal sos", desc: "Taze yeşillikler ve hardal sos ile günlük hazırlanan doyurucu sandviç." },
+          { name: "Avokadolu & Poşe Yumurtalı Dilim", note: "Kızarmış ekşi maya · Ezilmiş avokado", desc: "Kızarmış ekşi maya ekmeği üzerinde ezilmiş avokado ve mevsim baharatları." },
+          { name: "Granola & Yoğurt Kasesi", note: "Fırınlanmış granola · Mevsim meyveleri", desc: "Ev yapımı fırınlanmış granola, mevsim meyveleri ve bal eşliğinde." }
+        ],
+        tatli: [
+          { name: "San Sebastian Cheesecake", note: "Akışkan iç doku · Günlük dilim", desc: "Akışkan iç dokusuyla günlük dilimlenen klasik fırın cheesecake." },
+          { name: "Havuçlu & Cevizli Kek", note: "Tarçın ve muskat · Krem peynir", desc: "Tarçın ve muskat aromalı nemli kek, krem peynir katmanıyla." },
+          { name: "Sade & Bademli Kruvasan", note: "Tereyağlı katman · Sabah fırını", desc: "Kat kat tereyağlı hamuruyla sabah kahvesine eşlik eden taze kruvasan." },
+          { name: "Bitter Çikolatalı Brownie", note: "Yoğun kakao · Kahve eşlikçisi", desc: "Yoğun kakao dokusuyla kahve yanında hafif tatlı eşlikçi." }
+        ]
+      };
+
+      var tabs = document.querySelectorAll(".menu-tab");
+      var menuList = document.getElementById("menuList");
+
+      function renderMenu(cat) {
+        var items = MENU_DATA[cat] || MENU_DATA.kahve;
+        menuList.classList.add("is-switching");
+        setTimeout(function () {
+          menuList.innerHTML = items.map(function (item) {
+            return (
+              '<li class="menu-row">' +
+                '<span class="menu-item-name">' + item.name + '</span>' +
+                '<span class="menu-item-note">' + item.note + '</span>' +
+                '<p class="menu-item-desc">' + item.desc + '</p>' +
+              '</li>'
+            );
+          }).join("");
+          menuList.classList.remove("is-switching");
+        }, 140);
+      }
+
+      tabs.forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          if (tab.getAttribute("aria-selected") === "true") return;
+          tabs.forEach(function (t) { t.setAttribute("aria-selected", "false"); });
+          tab.setAttribute("aria-selected", "true");
+          renderMenu(tab.getAttribute("data-cat"));
+        });
+      });
+
+      /* 3. Coffict 6-Stamp Interactive Preview */
+      var stampSlots = document.querySelectorAll(".stamp-slot");
+      var stampCountText = document.getElementById("stampCountText");
+      var coffictStatus = document.getElementById("coffictStatus");
+      var addStampBtn = document.getElementById("addStampBtn");
+      var currentStamps = 3;
+
+      function updateStamps(count) {
+        currentStamps = Math.max(0, Math.min(6, count));
+        stampSlots.forEach(function (slot, idx) {
+          slot.setAttribute("data-stamped", idx < currentStamps ? "true" : "false");
+        });
+        stampCountText.textContent = currentStamps + " / 6 Damga";
+        if (currentStamps >= 6) {
+          coffictStatus.textContent = "6 damga tamamlandı, tezgah ikramı hazır";
+          addStampBtn.textContent = "Kartı Sıfırla";
+        } else {
+          coffictStatus.textContent = "Önizleme: Damga eklemek için dokun";
+          addStampBtn.textContent = "Damga Ekle";
+        }
+      }
+
+      stampSlots.forEach(function (slot) {
+        slot.addEventListener("click", function () {
+          var idx = parseInt(slot.getAttribute("data-index"), 10);
+          if (idx === currentStamps) {
+            updateStamps(idx - 1);
+          } else {
+            updateStamps(idx);
+          }
+        });
+      });
+
+      if (addStampBtn) {
+        addStampBtn.addEventListener("click", function () {
+          if (currentStamps >= 6) {
+            updateStamps(1);
+          } else {
+            updateStamps(currentStamps + 1);
+          }
+        });
+      }
+
+      /* 4. 1-tap Adresi Kopyala with blurred icon-swap + textarea fallback */
+      var copyBtn = document.getElementById("copyAddressBtn");
+      var copyLabel = document.getElementById("copyBtnLabel");
+      var addressTextEl = document.getElementById("addressText");
+      var copyResetTimer;
+
+      function fallbackCopy(text) {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+        } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      if (copyBtn && addressTextEl) {
+        copyBtn.addEventListener("click", function () {
+          var text = addressTextEl.textContent.trim();
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).catch(function () {
+              fallbackCopy(text);
+            });
+          } else {
+            fallbackCopy(text);
+          }
+          copyBtn.setAttribute("data-copied", "true");
+          copyLabel.textContent = "Adres Kopyalandı";
+          clearTimeout(copyResetTimer);
+          copyResetTimer = setTimeout(function () {
+            copyBtn.setAttribute("data-copied", "false");
+            copyLabel.textContent = "Adresi Kopyala";
+          }, 2200);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
